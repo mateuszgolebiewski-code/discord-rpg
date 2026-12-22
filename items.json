@@ -1,0 +1,710 @@
+{
+  "piesci": {
+    "nazwa": "Pięści",
+    "typ": "bron",
+    "cena": 0,
+    "opis": "Walka wręcz bez broni.",
+    "umiejetnosc": "walka_wrecz",
+    "kosci": 1,
+    "mod": 0,
+    "koszt_pa": 3,
+    "stan": "ogluszenie",
+    "amunicja": null
+  },
+  "noz": {
+    "nazwa": "Nóż",
+    "typ": "bron",
+    "cena": 30,
+    "opis": "Prosty nóż bojowy lub myśliwski. Cichy i nie wymaga amunicji.",
+    "umiejetnosc": "bron_biala",
+    "kosci": 1,
+    "mod": 2,
+    "koszt_pa": 3,
+    "stan": "krwawienie",
+    "amunicja": null
+  },
+  "wlocznia": {
+    "nazwa": "Włócznia",
+    "typ": "bron",
+    "cena": 45,
+    "opis": "Długa broń drzewcowa, dobra do trzymania przeciwnika na dystans.",
+    "umiejetnosc": "bron_biala",
+    "kosci": 2,
+    "mod": 0,
+    "koszt_pa": 4,
+    "stan": "krwawienie",
+    "amunicja": null
+  },
+  "pistolet_10mm": {
+    "nazwa": "Pistolet 10mm",
+    "typ": "bron",
+    "cena": 150,
+    "opis": "Niezawodny pistolet samopowtarzalny kalibru 10mm. Standard pustkowi.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 2,
+    "mod": 1,
+    "koszt_pa": 4,
+    "stan": "krwawienie",
+    "amunicja": "naboje_10mm"
+  },
+  "strzelba": {
+    "nazwa": "Strzelba",
+    "typ": "bron",
+    "cena": 260,
+    "opis": "Dwururka lub pompka kal. 12. Potężna na krótkim dystansie.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 3,
+    "mod": 2,
+    "koszt_pa": 5,
+    "stan": "krwawienie",
+    "amunicja": "srut_12"
+  },
+  "karabin": {
+    "nazwa": "Karabin",
+    "typ": "bron",
+    "cena": 380,
+    "opis": "Celny karabin na amunicję 5.56mm do walki na średni i daleki dystans.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 3,
+    "mod": 3,
+    "koszt_pa": 5,
+    "stan": "krwawienie",
+    "amunicja": "naboje_556"
+  },
+  "minigun": {
+    "nazwa": "Minigun",
+    "typ": "bron",
+    "cena": 1200,
+    "opis": "Ciężka broń obrotowa kal. 5mm o ogromnej sile ognia.",
+    "umiejetnosc": "bron_ciezka",
+    "kosci": 5,
+    "mod": 0,
+    "koszt_pa": 6,
+    "stan": "krwawienie",
+    "amunicja": "naboje_5mm"
+  },
+  "pistolet_laserowy": {
+    "nazwa": "Pistolet laserowy",
+    "typ": "bron",
+    "cena": 450,
+    "opis": "Broń energetyczna zasilana ogniwami. Może oślepić trafionego.",
+    "umiejetnosc": "bron_energetyczna",
+    "kosci": 3,
+    "mod": 1,
+    "koszt_pa": 4,
+    "stan": "oslepienie",
+    "amunicja": "ogniwo"
+  },
+  "granat": {
+    "nazwa": "Granat",
+    "typ": "bron",
+    "cena": 80,
+    "opis": "Jednorazowy granat odłamkowy. Zadaje duże obrażenia i ogłusza.",
+    "umiejetnosc": "rzucanie",
+    "kosci": 4,
+    "mod": 2,
+    "koszt_pa": 4,
+    "stan": "ogluszenie",
+    "amunicja": null
+  },
+  "kurtka_skorzana": {
+    "nazwa": "Kurtka skórzana",
+    "typ": "pancerz",
+    "cena": 120,
+    "opis": "Gruba skóra chroniąca przed otarciami, nożami i słabszym ostrzałem.",
+    "redukcja": 2
+  },
+  "pancerz_metalowy": {
+    "nazwa": "Pancerz metalowy",
+    "typ": "pancerz",
+    "cena": 300,
+    "opis": "Ciężkie płyty z blachy dobrze pochłaniające pociski.",
+    "redukcja": 4
+  },
+  "pancerz_bojowy": {
+    "nazwa": "Pancerz bojowy",
+    "typ": "pancerz",
+    "cena": 600,
+    "opis": "Przedwojenny pancerz wojskowy wysokiej klasy.",
+    "redukcja": 6
+  },
+  "pancerz_wspomagany": {
+    "nazwa": "Pancerz wspomagany",
+    "typ": "pancerz",
+    "cena": 2500,
+    "opis": "Najcięższa ochrona na pustkowiach. Prawie nie do przebicia przez lekką broń.",
+    "redukcja": 9
+  },
+  "stimpak": {
+    "nazwa": "Stimpak",
+    "typ": "medykament",
+    "cena": 50,
+    "opis": "Automatyczny wstrzykiwacz medyczny. Natychmiast leczy 15 HP.",
+    "efekt": "hp",
+    "wartosc": 15
+  },
+  "bandaz": {
+    "nazwa": "Bandaż",
+    "typ": "medykament",
+    "cena": 15,
+    "opis": "Czysty opatrunek. Zatrzymuje krwawienie.",
+    "efekt": "status",
+    "wartosc": "krwawienie"
+  },
+  "antidotum": {
+    "nazwa": "Antidotum",
+    "typ": "medykament",
+    "cena": 35,
+    "opis": "Neutralizuje jad i toksyny. Usuwa stan zatrucia.",
+    "efekt": "status",
+    "wartosc": "zatrucie"
+  },
+  "radaway": {
+    "nazwa": "RadAway",
+    "typ": "medykament",
+    "cena": 60,
+    "opis": "Wlew dożylny usuwający napromieniowanie z organizmu.",
+    "efekt": "status",
+    "wartosc": "napromieniowanie"
+  },
+  "krople_do_oczu": {
+    "nazwa": "Krople do oczu",
+    "typ": "medykament",
+    "cena": 20,
+    "opis": "Płyn przemywający oczy. Usuwa stan oślepienia.",
+    "efekt": "status",
+    "wartosc": "oslepienie"
+  },
+  "naboje_10mm": {
+    "nazwa": "Naboje 10mm",
+    "typ": "amunicja",
+    "cena": 2,
+    "opis": "Standardowa amunicja do pistoletów 10mm."
+  },
+  "srut_12": {
+    "nazwa": "Śrut kal. 12",
+    "typ": "amunicja",
+    "cena": 4,
+    "opis": "Amunicja do strzelb."
+  },
+  "naboje_556": {
+    "nazwa": "Naboje 5.56mm",
+    "typ": "amunicja",
+    "cena": 5,
+    "opis": "Amunicja karabinowa 5.56mm."
+  },
+  "naboje_5mm": {
+    "nazwa": "Naboje 5mm",
+    "typ": "amunicja",
+    "cena": 2,
+    "opis": "Taśmowa amunicja 5mm do miniguna."
+  },
+  "ogniwo": {
+    "nazwa": "Ogniwo energetyczne",
+    "typ": "amunicja",
+    "cena": 8,
+    "opis": "Bateria do broni energetycznej (np. pistoletu laserowego)."
+  },
+  "wytrychy": {
+    "nazwa": "Wytrychy",
+    "typ": "narzedzie",
+    "cena": 40,
+    "opis": "Zestaw wytrychów wymagany do otwierania zamków mechanicznych."
+  },
+  "kapsle": {
+    "nazwa": "Kapsle",
+    "typ": "waluta",
+    "cena": 1,
+    "opis": "Podstawowa waluta na pustkowiach."
+  },
+  "cygaro": {
+    "nazwa": "Cygaro",
+    "typ": "inne",
+    "cena": 10,
+    "opis": "Klimatyczne cygaro. Można je zapalić dla spokoju lub użyć jako drobnej łapówki."
+  },
+  "benzyna_do_zapalniczki": {
+    "nazwa": "Benzyna do zapalniczki",
+    "typ": "inne",
+    "cena": 15,
+    "opis": "Łatwopalny płyn w małej puszce. Przydaje się do podpalania lub jako składnik."
+  },
+  "pistolet_obserwatora": {
+    "nazwa": "Pistolet obserwatora",
+    "typ": "bron",
+    "cena": 190,
+    "opis": "Zmodyfikowany, cichy pistolet zwiadowczy na amunicję 10mm. Celniejszy od standardowego pistoletu.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 2,
+    "mod": 2,
+    "koszt_pa": 4,
+    "stan": "krwawienie",
+    "amunicja": "naboje_10mm",
+    "unikat": true
+  },
+  "czerwona_bandana": {
+    "nazwa": "Czerwona bandana",
+    "typ": "inne",
+    "cena": 15,
+    "opis": "Charakterystyczna czerwona chusta. Może służyć jako maska na twarz przed pyłem lub znak rozpoznawczy.",
+    "unikat": true
+  },
+  "stary_kompas": {
+    "nazwa": "Stary kompas",
+    "typ": "narzedzie",
+    "cena": 35,
+    "opis": "Mosiężny kompas przedwojenny. Pomaga w nawigacji i orientacji w terenie podczas podróży przez pustkowia.",
+    "unikat": true
+  },
+  "przypinka_klubu_rekina": {
+    "nazwa": "Przypinka Klubu Rekina",
+    "typ": "inne",
+    "cena": 25,
+    "opis": "Metalowa odznaka lokalnego półświatka. Może ułatwić rozmowę lub wejście do wybranych lokali.",
+    "unikat": true
+  },
+  "krwawy_niesmiertelnik": {
+    "nazwa": "Krwawy nieśmiertelnik",
+    "typ": "inne",
+    "cena": 5,
+    "opis": "Zniszczony, pobrudzony zaschniętą krwią nieśmiertelnik. Pamiątka z przeszłości i potencjalny dowód lub temat do rozmowy.",
+    "unikat": true
+  },
+  "pomeczowa_luska": {
+    "nazwa": "Pomeczowa łuska",
+    "typ": "inne",
+    "cena": 2,
+    "opis": "Pusta łuska zachowana po ważnym pojedynku lub starciu. Drobiazg fabularny.",
+    "unikat": true
+  },
+  "kastet": {
+    "nazwa": "Kastet",
+    "typ": "bron",
+    "cena": 35,
+    "opis": "Mosiężny lub zespawany ze złomu ochraniacz na kłykcie. Prosta broń w bójkach barowych, łatwo ogłusza.",
+    "umiejetnosc": "walka_wrecz",
+    "kosci": 1,
+    "mod": 2,
+    "koszt_pa": 3,
+    "stan": "ogluszenie",
+    "amunicja": null
+  },
+  "ostrze_z_zadla": {
+    "nazwa": "Ostrze z żądła radskorpiona",
+    "typ": "bron",
+    "cena": 110,
+    "opis": "Rzemieślniczy sztylet zrobiony z końcówki ogona radskorpiona, z której wciąż sączy się jad. Może zatruć cel.",
+    "umiejetnosc": "bron_biala",
+    "kosci": 2,
+    "mod": 1,
+    "koszt_pa": 4,
+    "stan": "zatrucie",
+    "amunicja": null
+  },
+  "karabin_powtarzalny": {
+    "nazwa": "Karabin powtarzalny",
+    "typ": "bron",
+    "cena": 310,
+    "opis": "Klasyczny karabin z dźwignią przeładowania kal. .357 Magnum. Szybki, poręczny i ulubiony sprzęt zwiadowców pustkowi.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 3,
+    "mod": 1,
+    "koszt_pa": 4,
+    "stan": "krwawienie",
+    "amunicja": "naboje_357"
+  },
+  "prochowiec_wzmocniony": {
+    "nazwa": "Prochowiec wzmocniony",
+    "typ": "pancerz",
+    "cena": 210,
+    "opis": "Długi płaszcz ze skóry bramina podszyty kawałkami blachy i utwardzonej gumy. Chroni w trasie bez nadmiernego ciężaru.",
+    "redukcja": 3
+  },
+  "nuka_cola": {
+    "nazwa": "Nuka-Cola",
+    "typ": "medykament",
+    "cena": 15,
+    "opis": "Przedwojenny, lekko wygazowany napój gazowany. Stawia na nogi i przywraca 5 HP, a w kieszeni zostaje kapsel.",
+    "efekt": "hp",
+    "wartosc": 5
+  },
+  "sole_trzezwiace": {
+    "nazwa": "Sole trzeźwiące",
+    "typ": "medykament",
+    "cena": 20,
+    "opis": "Buteleczka z drażniącym roztworem amoniaku domowej roboty. Natychmiast usuwa stan ogłuszenia.",
+    "efekt": "status",
+    "wartosc": "ogluszenie"
+  },
+  "naboje_357": {
+    "nazwa": "Naboje .357 Magnum",
+    "typ": "amunicja",
+    "cena": 3,
+    "opis": "Popularna amunicja rewolwerowa i do karabinów z dźwignią."
+  },
+  "zestaw_naprawczy": {
+    "nazwa": "Zestaw naprawczy",
+    "typ": "narzedzie",
+    "cena": 65,
+    "opis": "Zwinięta szmata pełna kluczy, drutu i przedwojennej taśmy klejącej. Do łatania sprzętu, broni i starych silników."
+  },
+  "licznik_geigera": {
+    "nazwa": "Licznik Geigera",
+    "typ": "narzedzie",
+    "cena": 110,
+    "opis": "Stare, trzeszczące urządzenie wykrywające promieniowanie. Często ratuje życie w pobliżu ruin i kraterów."
+  },
+  "bimber_pustynny": {
+    "nazwa": "Bimber pustynny",
+    "typ": "inne",
+    "cena": 18,
+    "opis": "Mętny, zabójczo mocny bimber pędzony ze sfermentowanych mutoowoców. Przydaje się do handlu, dezynfekcji lub na łapówkę."
+  },
+  "rekawica_z_drutu": {
+    "nazwa": "Rękawica z drutu kolczastego",
+    "typ": "bron",
+    "cena": 55,
+    "opis": "Gruba rękawica robocza z kopalni owinięta rdzewiejącym drutem kolczastym. Rozrywa skórę i łatwo wywołuje krwawienie.",
+    "umiejetnosc": "walka_wrecz",
+    "kosci": 2,
+    "mod": 0,
+    "koszt_pa": 3,
+    "stan": "krwawienie",
+    "amunicja": null
+  },
+  "rekawica_wspomagana": {
+    "nazwa": "Rękawica wspomagana",
+    "typ": "bron",
+    "cena": 680,
+    "opis": "Przedwojenna rękawica hydrauliczna zasilana ogniwami energetycznymi. Jej uderzenie potrafi wgnieść pancerz metalowy.",
+    "umiejetnosc": "walka_wrecz",
+    "kosci": 3,
+    "mod": 2,
+    "koszt_pa": 4,
+    "stan": "ogluszenie",
+    "amunicja": "ogniwo"
+  },
+  "kij_bejsbolowy": {
+    "nazwa": "Kij bejsbolowy z gwoździami",
+    "typ": "bron",
+    "cena": 40,
+    "opis": "Stary, popękany kij nabity zardzewiałymi gwoździami. Ulubiony argument ulicznych zbirów z obrzeży miast.",
+    "umiejetnosc": "bron_biala",
+    "kosci": 2,
+    "mod": 0,
+    "koszt_pa": 4,
+    "stan": "ogluszenie",
+    "amunicja": null
+  },
+  "maczeta_z_resora": {
+    "nazwa": "Maczeta z resora",
+    "typ": "bron",
+    "cena": 95,
+    "opis": "Ciężka maczeta wykuta ze stalowego resora ciężarówki i owinięta taśmą. Rąbie równie dobrze zarośla, co bandytów.",
+    "umiejetnosc": "bron_biala",
+    "kosci": 2,
+    "mod": 2,
+    "koszt_pa": 4,
+    "stan": "krwawienie",
+    "amunicja": null
+  },
+  "supermlot": {
+    "nazwa": "Supermłot",
+    "typ": "bron",
+    "cena": 750,
+    "opis": "Potężny młot dwuręczny z przedwojennym układem kinetycznym w głowicy. Zamienia każdy celny zamach w gruzowisko.",
+    "umiejetnosc": "bron_biala",
+    "kosci": 4,
+    "mod": 1,
+    "koszt_pa": 5,
+    "stan": "ogluszenie",
+    "amunicja": null
+  },
+  "rewolwer_44": {
+    "nazwa": "Rewolwer .44 Magnum",
+    "typ": "bron",
+    "cena": 240,
+    "opis": "Ciężki sześciostrzałowiec kalibru .44. Głośny, nieokiełznany i ceniony przez szeryfów oraz łowców głów.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 3,
+    "mod": 1,
+    "koszt_pa": 4,
+    "stan": "krwawienie",
+    "amunicja": "naboje_44"
+  },
+  "pistolet_maszynowy_10mm": {
+    "nazwa": "Pistolet maszynowy 10mm",
+    "typ": "bron",
+    "cena": 350,
+    "opis": "Szybkostrzelny peem na popularne naboje 10mm. Sieje ołowiem w ciasnych korytarzach kasyn i bunkrów.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 4,
+    "mod": 0,
+    "koszt_pa": 5,
+    "stan": "krwawienie",
+    "amunicja": "naboje_10mm"
+  },
+  "strzelba_bojowa": {
+    "nazwa": "Strzelba bojowa",
+    "typ": "bron",
+    "cena": 460,
+    "opis": "Samopowtarzalna strzelba z magazynkiem bębnowym kal. 12. Zamienia bliskie starcie w jednostronną rzeź.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 4,
+    "mod": 1,
+    "koszt_pa": 5,
+    "stan": "krwawienie",
+    "amunicja": "srut_12"
+  },
+  "karabin_snajperski": {
+    "nazwa": "Karabin snajperski",
+    "typ": "bron",
+    "cena": 620,
+    "opis": "Precyzyjny karabin wyborowy kal. .308 wyposażony w przedwojenną lunetę. Zdejmie wroga, zanim ten usłyszy wystrzał.",
+    "umiejetnosc": "bron_lekka",
+    "kosci": 4,
+    "mod": 2,
+    "koszt_pa": 6,
+    "stan": "krwawienie",
+    "amunicja": "naboje_308"
+  },
+  "miotacz_ognia": {
+    "nazwa": "Miotacz ognia",
+    "typ": "bron",
+    "cena": 820,
+    "opis": "Ciężka broń z plecakowym zbiornikiem paliwa. Zalewa teren ścianą ognia i dymu, która oślepia przeciwników.",
+    "umiejetnosc": "bron_ciezka",
+    "kosci": 4,
+    "mod": 2,
+    "koszt_pa": 5,
+    "stan": "oslepienie",
+    "amunicja": "paliwo_miotacza"
+  },
+  "karabin_laserowy": {
+    "nazwa": "Karabin laserowy",
+    "typ": "bron",
+    "cena": 760,
+    "opis": "Wojskowy karabin energetyczny sprzed Wielkiej Wojny. Bezodrzutowy, celny i zdolny oślepić cel jednym błyskiem.",
+    "umiejetnosc": "bron_energetyczna",
+    "kosci": 4,
+    "mod": 2,
+    "koszt_pa": 5,
+    "stan": "oslepienie",
+    "amunicja": "ogniwo"
+  },
+  "pistolet_plazmowy": {
+    "nazwa": "Pistolet plazmowy",
+    "typ": "bron",
+    "cena": 690,
+    "opis": "Rzadki pistolet miotający kule przegrzanej plazmy. Pozostawia po sobie radioaktywną poświatę i napromieniowuje cel.",
+    "umiejetnosc": "bron_energetyczna",
+    "kosci": 4,
+    "mod": 1,
+    "koszt_pa": 5,
+    "stan": "napromieniowanie",
+    "amunicja": "ogniwo"
+  },
+  "pistolet_salvatore": {
+    "nazwa": "Laser Salvatore",
+    "typ": "bron",
+    "cena": 560,
+    "opis": "Zadbany, nieoznakowany pistolet laserowy z tajnych dostaw dla rodziny Salvatore w New Reno. Nieco mocniejszy od standardowego modelu.",
+    "umiejetnosc": "bron_energetyczna",
+    "kosci": 3,
+    "mod": 2,
+    "koszt_pa": 4,
+    "stan": "oslepienie",
+    "amunicja": "ogniwo",
+    "unikat": true
+  },
+  "noz_do_rzucania": {
+    "nazwa": "Nóż do rzucania",
+    "typ": "bron",
+    "cena": 20,
+    "opis": "Dobrze wyważone ostrze do cichej eliminacji z dystansu. Łatwo je schować w cholewie buta lub rękawie.",
+    "umiejetnosc": "rzucanie",
+    "kosci": 1,
+    "mod": 2,
+    "koszt_pa": 3,
+    "stan": "krwawienie",
+    "amunicja": null
+  },
+  "koktajl_molotowa": {
+    "nazwa": "Koktajl Mołotowa",
+    "typ": "bron",
+    "cena": 35,
+    "opis": "Butelka po pustynnym bimbrze napełniona paliwem i zatkana szmatą. Rozbryzg płomieni parzy i oślepia.",
+    "umiejetnosc": "rzucanie",
+    "kosci": 3,
+    "mod": 1,
+    "koszt_pa": 4,
+    "stan": "oslepienie",
+    "amunicja": null
+  },
+  "naboje_44": {
+    "nazwa": "Naboje .44 Magnum",
+    "typ": "amunicja",
+    "cena": 4,
+    "opis": "Ciężka amunicja rewolwerowa kalibru .44 o dużej sile obalającej."
+  },
+  "naboje_308": {
+    "nazwa": "Naboje .308",
+    "typ": "amunicja",
+    "cena": 6,
+    "opis": "Długodystansowa amunicja karabinowa do broni wyborowej i myśliwskiej."
+  },
+  "paliwo_miotacza": {
+    "nazwa": "Paliwo do miotacza",
+    "typ": "amunicja",
+    "cena": 10,
+    "opis": "Szczelny kanister z mieszanką benzyny i zagęszczacza do miotacza ognia."
+  },
+  "kamizelka_ochronna": {
+    "nazwa": "Kamizelka ochronna",
+    "typ": "pancerz",
+    "cena": 60,
+    "opis": "Prowizoryczna kamizelka zszyta z płótna, skóry i kawałków starych opon. Lepsze to niż sama koszula.",
+    "redukcja": 1
+  },
+  "pancerz_chitynowy": {
+    "nazwa": "Pancerz z radskorpiona",
+    "typ": "pancerz",
+    "cena": 190,
+    "opis": "Rzemieślniczy napierśnik z twardych płyt chitynowych radskorpiona. Lekki i zaskakująco odporny na cięcia.",
+    "redukcja": 3
+  },
+  "pancerz_straznika_rnk": {
+    "nazwa": "Pancerz zwiadowcy RNK",
+    "typ": "pancerz",
+    "cena": 460,
+    "opis": "Standardowy pancerz patrolowy Republiki Nowej Kalifornii łączący grubą skórę z płytami stalowymi.",
+    "redukcja": 5
+  },
+  "pancerz_bojowy_mk2": {
+    "nazwa": "Ciężki pancerz bojowy",
+    "typ": "pancerz",
+    "cena": 1050,
+    "opis": "Wzmocniona, przedwojenna wersja pancerza bojowego z dodatkowymi płytami na klatce piersiowej i ramionach.",
+    "redukcja": 7
+  },
+  "superstimpak": {
+    "nazwa": "Superstimpak",
+    "typ": "medykament",
+    "cena": 110,
+    "opis": "Wzmocniony wstrzykiwacz medyczny wojskowej produkcji. Natychmiast leczy 30 HP.",
+    "efekt": "hp",
+    "wartosc": 30
+  },
+  "torba_lekarska": {
+    "nazwa": "Torba lekarska",
+    "typ": "medykament",
+    "cena": 75,
+    "opis": "Zestaw opatrunków, nici chirurgicznych i środków odkażających. Pozwala szybko opatrzyć rany i odzyskać 20 HP.",
+    "efekt": "hp",
+    "wartosc": 20
+  },
+  "proszek_leczniczy": {
+    "nazwa": "Proszek leczniczy",
+    "typ": "medykament",
+    "cena": 24,
+    "opis": "Gorzki specyfik utarty z pustynnego korzenia xandra i kwiatu broca. Naturalnie przywraca 10 HP.",
+    "efekt": "hp",
+    "wartosc": 10
+  },
+  "suszone_mieso_bramina": {
+    "nazwa": "Suszone mięso z bramina",
+    "typ": "medykament",
+    "cena": 14,
+    "opis": "Słone i twarde jak podeszwa paski mięsa na długą trasę z karawaną. Przywraca 8 HP.",
+    "efekt": "hp",
+    "wartosc": 8
+  },
+  "oczyszczona_woda": {
+    "nazwa": "Oczyszczona woda",
+    "typ": "medykament",
+    "cena": 12,
+    "opis": "Szczelna manierka wody pozbawionej promieniowania. Gasi pragnienie i przywraca 6 HP.",
+    "efekt": "hp",
+    "wartosc": 6
+  },
+  "odtrutka_plemienna": {
+    "nazwa": "Odtrutka z gruczołów",
+    "typ": "medykament",
+    "cena": 28,
+    "opis": "Domowej roboty surowica pędzona na jadzie radskorpiona. Smakuje okropnie, ale usuwa zatrucie.",
+    "efekt": "status",
+    "wartosc": "zatrucie"
+  },
+  "spinki_do_wlosow": {
+    "nazwa": "Spinki do włosów",
+    "typ": "narzedzie",
+    "cena": 10,
+    "opis": "Garść cienkich, wygiętych spinek. Niezastąpiony awaryjny zapas każdego złodziejaszka, gdy pęknie wytrych."
+  },
+  "lina_z_hakiem": {
+    "nazwa": "Lina z hakiem",
+    "typ": "narzedzie",
+    "cena": 45,
+    "opis": "Wytrzymała lina nylonowa z metalową kotwiczką. Ułatwia wspinaczkę na dachy, skarpy i do szybów kopalń."
+  },
+  "lornetka": {
+    "nazwa": "Lornetka",
+    "typ": "narzedzie",
+    "cena": 75,
+    "opis": "Przedwojenna lornetka wojskowa z lekko porysowanymi szkłami. Pozwala wypatrzyć zasadzkę z bezpiecznej odległości."
+  },
+  "latarka_dynamo": {
+    "nazwa": "Latarka na dynamo",
+    "typ": "narzedzie",
+    "cena": 28,
+    "opis": "Stara latarka ręczna niewymagająca baterii. Świeci jasno w ruinach, choć jej rzężenie słychać z daleka."
+  },
+  "krotkofalowka": {
+    "nazwa": "Krótkofalówka",
+    "typ": "narzedzie",
+    "cena": 95,
+    "opis": "Trzeszczące radio krótkiego zasięgu z anteną. Przydaje się do łączności w drużynie i podsłuchiwania patroli."
+  },
+  "banknot_rnk": {
+    "nazwa": "Dolar RNK",
+    "typ": "waluta",
+    "cena": 1,
+    "opis": "Papierowe pieniądze emitowane przez Republikę Nowej Kalifornii. Akceptowane w miastach Republiki i Redding, choć w dziczy wolą kapsle."
+  },
+  "fiolka_jetu": {
+    "nazwa": "Inhalator Jetu",
+    "typ": "inne",
+    "cena": 35,
+    "opis": "Tani i silnie uzależniający stymulant z New Reno. Dla handlarzy cenny towar, dla policjantów RNK dowód kłopotów."
+  },
+  "paczka_papierosow": {
+    "nazwa": "Paczka papierosów",
+    "typ": "inne",
+    "cena": 12,
+    "opis": "Wyschnięte przedwojenne papierosy. Świetna drobna łapówka dla znudzonych strażników i wtyk."
+  },
+  "talia_kart": {
+    "nazwa": "Znaczona talia kart",
+    "typ": "inne",
+    "cena": 25,
+    "opis": "Wyślizgana talia z delikatnymi zadrapaniami na rewersach figur. Złota żyła albo bilet na dno pustyni w kasynach New Reno."
+  },
+  "flara_sygnalowa": {
+    "nazwa": "Flara sygnalizacyjna",
+    "typ": "inne",
+    "cena": 22,
+    "opis": "Czerwona raca chemiczna. Oświetla teren w nocy, wzywa pomoc albo odstrasza zmutowaną zwierzynę."
+  },
+  "przedwojenny_zegarek": {
+    "nazwa": "Przedwojenny zegarek",
+    "typ": "inne",
+    "cena": 55,
+    "opis": "Kieszonkowy zegarek ze stali, który wciąż tyka po nakręceniu. Handlarze w miastach płacą za takie drobiazgi."
+  },
+  "karta_dostepu": {
+    "nazwa": "Karta dostępu",
+    "typ": "inne",
+    "cena": 40,
+    "opis": "Zniszczona plastikowa karta magnetyczna z wytartym paskiem. Może otworzyć zablokowane drzwi w starym bunkrze."
+  }
+}

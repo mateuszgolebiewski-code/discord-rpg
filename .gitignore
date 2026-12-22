@@ -1,0 +1,14 @@
+# Sekrety i konfiguracja lokalna
+.env
+
+# Dane gry i backupy
+data/
+backups/
+
+# Cache Pythona i pliki tymczasowe
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.prev
+bundle.txt

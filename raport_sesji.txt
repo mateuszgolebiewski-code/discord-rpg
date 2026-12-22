@@ -1,0 +1,1201 @@
+=== POSTACIE ===
+Gregor | HP: 34/42 | Stany: {} | Bron: wlocznia | Items: {'wlocznia': 1, 'noz': 1, 'skorzana_kurtka': 1, 'stimpak': 1, 'bandaz': 1, 'kapsle': 75, 'karabin': 1, '.223': 10} | Story: None
+Dexter McFrog | HP: 16/35 | Stany: {} | Bron: piesci | Items: {'10mm': 25, 'kapsle': 50} | Story: None
+Paul Olbinson | HP: 20/32 | Stany: {} | Bron: piesci | Items: {'10mm': 2, 'kapsle': 174, 'pistolet_10mm': 1} | Story: {'bandaże': 1}
+Peter_Łolker | HP: 0/38 | Stany: {} | Bron: pistolet_10mm | Items: {'pistolet_10mm': 1, 'noz': 2, '10mm': 36, 'kapsle': 115, 'skorzana_kurtka': 1} | Story: None
+
+=== AKTUALNY STAN SCENY (scene_state) ===
+- Peter Łolker leży martwy na podłodze ratusza z rozerwaną klatką piersiową.
+- Paul krwawi z dwóch ran postrzałowych w ratuszu (20 HP).
+- Aradesh z pistoletem w dłoni stoi wstrząśnięty słowami Paula o Tandi.
+- Dexter leży nieprzytomny w lecznicy z pokaleczonymi ustami od zbitej ampułki.
+- Gregor z karabinem wygląda przez uchylone drzwi chaty Razlo na zewnątrz.
+- Razlo kuli się w kącie swej chaty przerażony brutalnością olbrzyma.
+- Zabity strażnik leży w kałuży krwi w lecznicy, ograbiony z karabinu.
+- Przyboczny strażnik Aradesha leży martwy z odstrzeloną głową w ratuszu.
+- Pistolet Dextera pozostaje w depozycie przy bramie Shady Sands.
+- Ciała Setha i Matta leżą w leżu radskorpionów.
+
+=== KRONIKA ===
+- Archiwa Krypty wspominają osadę Shady Sands na południu, ale dane są stare.
+- Za wrakiem ciężarówki przy wejściu żerują prawdopodobnie szczury, nie ludzie.
+- Cienki dym z prawej strony leży mniej więcej na kierunku szosy na południe.
+- Przy wraku ciężarówki żerowały dwa duże szczury, a nie ludzie.
+- Drużyna opuściła okolice wejścia do Krypty 13 i ruszyła poboczem przedwojennej szosy na południe, w stronę cienkiego dymu.
+- Paul zaproponował kierunek na Shady Sands jako cel podróży; drużyna sprawdza po drodze źródło dymu.
+- Kamień rzucony przez Matta w stronę ogniska nie wywołał żadnej reakcji.
+- Peter zawołał w stronę ogniska i dostał w odpowiedzi dwa metaliczne stuki, więc ktoś lub coś przy dymie wie o drużynie.
+- Przed ogniskiem, mniej więcej 30 kroków od niego, wisi drut z puszkami i blaszkami, który działa jako alarm. Matt go zahaczył i narobił hałasu.
+- Dexter ostrzegł resztę o pułapce i wezwał osobę przy ognisku, żeby wyszła z rękami w górze. Nikt nie wyszedł.
+- Zza blachy przy ognisku odezwał się ochrypły, spięty głos, który kazał stać i zapytał, ilu was jest.
+- Nieznajomy zza blach nie uwierzył, że jest was trzech. Pamięta groźbę o otwarciu ognia i każe rzucić broń, odliczając do dziesięciu.
+- Nieznajomy wskazał szosę na południe i kazał nią odejść.
+- Nieznajomy zza blach odlicza do dziesięciu i żąda, żeby drużyna rzuciła broń. Nikt jej nie rzucił.
+- Peter zawołał do nieznajomego „dzięki” i zaczął wycofywać się z Mattem.
+- Dexter otworzył ogień, zanim odliczanie nieznajomego doszło do dziesięciu. Jeden pocisk trafił go przez szparę między blachami.
+- Nieznajomy zza blach jest ranny i spanikowany, ale wciąż ma broń.
+- Paul obiecał nieznajomemu zza blach, że go oszczędzą, jeśli odłoży broń.
+- Matt chce pojmać nieznajomego żywego, bo uważa go za cenniejszego niż trupa.
+- Peter odbił lufę nieznajomego w górę, a ten nie oddał strzału i błaga, żeby go nie zabijać.
+- Peter wyrwał nieznajomemu broń, a ten oddał ją bez dalszej walki.
+- Nieznajomy twierdzi, że jest sam i wziął drużynę za rabusiów.
+- Matt wszedł za blachy z pistoletem i stanął twarzą w twarz z nieznajomym.
+- Nieznajomy twierdzi, że zbiera złom i wraca z południa, a Shady Sands stoi dzień drogi szosą.
+- Paul potwierdził nieznajomemu, że drużyna dotrzyma słowa i go oszczędzi.
+- Paul znalazł w obozowisku dwie rolki bandaży, ale pierwszy opatrunek nie powstrzymał krwawienia.
+- Peter odebrał jeńcowi 6 naboi 10 mm i 15 kapsli. Kapsle oddał Mattowi jako rekompensatę za postrzał.
+- Paul opatrzył Matta i jeńca. Kula przeszła Mattowi bokiem na wylot, a opatrunki tym razem trzymają.
+- Peter rzucił Paulowi stimpak. Nie został jeszcze użyty.
+- Peter pożegnał jeńca słowami, że ma nadzieję, że ten przeżyje, i ruszył szosą na południe do Shady Sands.
+- Paul zgodził się z Peterem, że drużyna musi ruszać, i poszedł po Dextera.
+- Dexter wbił jeńcowi własny stimpak, mimo wcześniejszego strzału, który złamał obietnicę Paula.
+- Paul oddał Peterowi stimpak, który ten wcześniej mu rzucił.
+- Drużyna jest gotowa ruszyć szosą na południe do Shady Sands.
+- Pod wieczór drużyna doszła szosą w pobliże Shady Sands, gdzie zatrzymał ją dwuosobowy patrol z karabinami.
+- Strażnicy słyszeli strzały od północy i pytają, kim są przybysze.
+- Matt zabrał jeńcowi kanister z wodą.
+- Paul przedstawił się strażnikom jako kupiec, który został napadnięty i stracił towar; Matt jest postrzelony.
+- Strażnicy Shady Sands żądają odłożenia broni i obiecują oddać ją przy bramie.
+- Strażnicy Shady Sands dali ultimatum: broń na ziemię albo zawracać szosą; w rowie jest trzeci strzelec, a na murze kolejny.
+- Peter i Paul nie odpowiedzieli, ilu było napastników ani gdzie doszło do napadu.
+- Paul przekonał strażników Shady Sands do wersji o napadzie wśród dymu i blach, a wraz z Peterem zgodził się na rozbrojenie.
+- Dexter, Paul i Peter odłożyli po jednym pistolecie na środku szosy przed Shady Sands.
+- Strażnicy przyłapali Petera na wyjmowaniu naboi z magazynka do kieszeni.
+- Matt oddał pistolet, a Peter wysypał schowane naboje na ziemię.
+- Prowokacyjne słowa Dextera rozwścieczyły strażników Shady Sands.
+- Strażnicy zebrali odłożoną broń i prowadzą drużynę pod bramę osady do pani Tandi.
+- Shady Sands to ufortyfikowana osada, w której porządku pilnuje Tandi, córka Aradesha.
+- Drużyna dotarła pod bramę Shady Sands i stanęła przed Tandi.
+- Paul przekonał Tandi, by wpuściła drużynę do Shady Sands mimo wybuchu Matta.
+- Broń oddana strażnikom pozostaje przy bramie do czasu rozmowy z Aradeshem.
+- Tandi skierowała drużynę z rannym Mattem do miejscowego medyka, Razlo.
+- Drużyna rozdzieliła się w Shady Sands: Peter, Dexter i ranny Matt poszli do medyka Razlo, a Paul z Tandi do Aradesha.
+- Medyk Razlo zażądał 20 kapsli za oczyszczenie i zszycie rany Matta.
+- Matt zapłacił Razlo 20 kapsli za oczyszczenie i zszycie rany postrzałowej.
+- Razlo w Shady Sands handluje podstawowymi medykamentami.
+- Paul wszedł z Tandi do budynku Aradesha na głównym placu.
+- Aradesh nie uwierzył w historię Paula o kupcach artefaktów i grozi wyrzuceniem drużyny z Shady Sands, jeśli nie usłyszy prawdy.
+- Broń drużyny została zdeponowana u strażników przy bramie.
+- Razlo stanowczo odmówił Mattowi sprzedaży bandaża nawet za zawyżoną cenę 40 kapsli do czasu decyzji Aradesha.
+- Paul ujawnił Aradeshowi Pip-Boya, dowodząc pochodzenia z Krypty.
+- Aradesh rozpoznał technologię Krypty i zmienił nastawienie do Paula na przyjazne.
+- Aradesh wyjawił, że mieszkańcy Shady Sands pochodzą z Krypty 15, której ruiny leżą na wschodzie.
+- Aradesh zaoferował pomoc i przewodnika w zamian za wytępienie radskorpionów atakujących osadę.
+- Paul przyjął zlecenie Aradesha na wytępienie radskorpionów w zamian za przewodnika i drogę do Krypty 15.
+- W osadzie przebywa opryskliwy najemnik o imieniu Ian.
+- Aradesh zgodził się na wydanie broni z depozytu przed wyprawą na radskorpiony.
+- Najemnik Ian zaproponował dołączenie do drużyny za opłatą 100 kapsli.
+- Ian stanowczo odrzucił próbę targowania się Paula i żąda pełnych 100 kapsli z góry za pomoc.
+- Matt zaproponował zrzutkę po 25 kapsli na wynajęcie najemnika Iana, odrzucając dzielenie się łupami.
+- Matt sprowokował Iana, stawiając sytuację na ostrzu noża pod lufą obrzyna.
+- W garkuchni Shady Sands doszło do walki: Ian postrzelił Matta z obrzyna.
+- Matt odniósł ciężką, silnie krwawiącą ranę brzucha w starciu z Ianem.
+- Matt ciężko ranił Iana metalową rurą, łamiąc mu żebra w garkuchni.
+- Ian zdzielił rrannego Matta kolbą obrzyna, pogłębiając krwotok.
+- Matt zranił Iana rzuconą rurą, pozbawiając się improwizowanej broni.
+- Strażnicy Shady Sands i Tandi wdarli się do garkuchni z wycelowaną bronią.
+- Tandi i strażnicy Shady Sands spacyfikowali bójkę w garkuchni, grożąc drużynie rozstrzelaniem.
+- Matt poddał się strażnikom Shady Sands, przerywając walkę w garkuchni.
+- Tandi powstrzymała rozlew krwi, grożąc drużynie sądem u Aradesha.
+- Tandi zarządziła natychmiastową rewizję całej drużyny po bójce w garkuchni.
+- Tandi powstrzymała rewizję drużyny po interwencji Paula i nakazała natychmiast wyruszyć na radskorpiony.
+- Drużyna opuściła Shady Sands pod eskortą i odebrała zdeponowaną broń przy bramie.
+- Zwiadowca Seth czeka przed bramą, by poprowadzić drużynę do leża radskorpionów.
+- Strażnicy Shady Sands stanowczo odmówili wydania dodatkowej broni, twierdząc, że depozyt jest pusty.
+- Zwiadowca Seth nakazał natychmiastowy wymarsz do jaskiń radskorpionów.
+- Drużyna dotarła pod wejście do jaskini radskorpionów prowadzona przez Setha.
+- Matt zmył krew z rany, by nie wabić zapachem drapieżników na pustkowiu.
+- Matt oddał swój pistolet 10 mm Dexterowi przed wejściem do jaskini radskorpionów.
+- Seth odmówił wejścia do leża jako pierwszy, żądając wybicia całego gniazda radskorpionów.
+- Seth kategorycznie odmówił wejścia do jaskini i wsparcia drużyny pochodniami lub światłem.
+- Z ciemności jaskini wyłonił się wielki radskorpion, zmuszając drużynę do natychmiastowej walki.
+- Dexter został ciężko raniony i zatruty jadem wielkiego radskorpiona.
+- Dexter zastrzelił pierwszego radskorpiona celnym strzałem w odsłoniętą głowę.
+- Z wnętrza pieczary nadchodzą kolejne radskorpiony zwabione hałasem walki.
+- Z ciemności jaskini wyłonił się drugi radskorpion i natychmiast zaatakował.
+- Drugi radskorpion padł pod wejściem do jaskini od strzału Dextera.
+- Paul przekonał Setha do współpracy w obliczu zagrożenia w jaskini.
+- Z głębi pieczary wyłonił się trzeci, masywny radskorpion.
+- Seth wyjawił, że słabymi punktami radskorpionów są głowa oraz stawy szczypiec.
+- Dexter został ponownie użądlony i zatruty przez trzeciego radskorpiona.
+- Matt został użądlony i silnie zatruty przez trzeciego radskorpiona.
+- Matt został ponownie użądlony i silnie zatruty przez trzeciego radskorpiona, będąc na skraju śmierci.
+- Dexter przezwyciężył paraliżujący jad radskorpiona.
+- Trzy radskorpiony przy wejściu do jaskini zostały zabite.
+- Matt zmarł w jaskiniach od paraliżującej neurotoksyny radskorpionów.
+- Z głębi pieczary wyłonił się czwarty radskorpion, raniąc Dextera.
+- Matt definitywnie zginął od neurotoksyny w jaskini radskorpionów.
+- Czwarty radskorpion został zabity przez Dextera i Petera.
+- Wszystkie radskorpiony przy wejściu do jaskini zostały wybite.
+- Seth potwierdził, że cztery zabite radskorpiony stanowiły całe stado nękające Shady Sands.
+- W głębi jaskini radskorpionów znajduje się opuszczone gniazdo i jaja bestii.
+- Seth uległ perswazji Paula i poprowadził drużynę do wnętrza leża radskorpionów.
+- W głębi jaskini znajduje się gniazdo pełne jaj radskorpionów oraz pozostałości po dawnych ofiarach.
+- Garbarz w Shady Sands potrafi wytwarzać pancerze z pancerzy radskorpionów, a medyk Razlo skupuje gruczoły jadowe.
+- Gniazdo radskorpionów w pieczarze zostało spalone.
+- Peter postrzelił zwiadowcę Setha prosto w twarz w jaskini radskorpionów.
+- Gregor, zmutowany olbrzym uzbrojony we włócznię, czeka przy wyjściu z jaskini.
+- Seth przeżył postrzał i leży ciężko ranny w jaskini.
+- Zmutowany olbrzym Gregor zablokował wejście do jaskini radskorpionów.
+- Zwiadowca Seth został zamordowany przez Paula i Petera w jaskini radskorpionów.
+- Zmutowany olbrzym Gregor zagrodził drużynie drogę wyjścia z pieczary.
+- Drużyna opuściła leże radskorpionów, mijając olbrzyma Gregora.
+- Zwłoki Matta leżą przed wejściem do jaskini radskorpionów.
+- Gregor pozyskał z trucheł radskorpionów dwa nienaruszone gruczoły jadowe.
+- Jaja w gnieździe radskorpionów zostały doszczętnie spalone, żadne nie przetrwało.
+- Drużyna powróciła do bram Shady Sands bez przewodnika Setha.
+- Strażnicy Shady Sands zażądali natychmiastowych wyjaśnień w sprawie zniknięcia Setha.
+- Gregor skłamał strażnikom Shady Sands, że z litości zmiażdżył głowę Setha po ataku radskorpionów.
+- Strażnicy Shady Sands wzięli drużynę i Gregora na muszkiet po wieści o śmierci zwiadowcy.
+- Paul przekonał strażników Shady Sands, że Seth zginął w męczarniach od jadu radskorpionów i błagał o dobicie.
+- Strażnicy Shady Sands zgodzili się zaprowadzić drużynę i Gregora przed oblicze Aradesha zamiast strzelać.
+- Strażnicy Shady Sands zgodzili się na rozdzielenie grupy: ranny Dexter i Gregor idą pod eskortą do medyka Razlo, a Paul i Peter przed oblicze Aradesha.
+- Paul i Peter stanęli przed obliczem Aradesha, by złożyć raport ze zwiadu.
+- Gregor dostarczył Dextera i gruczoły jadowe do chaty medyka Razlo.
+- Aradesh uwierzył w relację Paula o bohaterskiej śmierci Setha w starciu ze stadem radskorpionów.
+- Razlo zaoferował zaniżoną stawkę za gruczoły jadowe z powodu opryskliwości Gregora.
+- Aradesh uznał śmierć Setha i obiecał Paulowi wskazanie drogi do Krypty 15 po zakończeniu żałoby.
+- Medyk Razlo odmówił darmowego leczenia Dextera, żądając natychmiastowej zapłaty za antidotum.
+- Aradesh zamierza osobiście wysłać ekspedycję po ciało Setha do jaskini radskorpionów.
+- Medyk Razlo zażądał 50 kapsli z góry za ratowanie zatrutego Dextera.
+- Paul rozpoznał na mapie Aradesha przedwojenne koordynaty geodezyjne prowadzące do Krypty 15.
+- Gregor nie zdołał opłacić leczenia Dextera z powodu braku wymaganej kwoty 50 kapsli.
+- Aradesh zgodził się wydać sprzęt i opłacić leczenie Dextera w zamian za sprowadzenie ciała Setha przez drużynę.
+- Strażnik w ratuszu zdemaskował ukrytą broń Petera, wywołując stan alarmu.
+- Strażnik Aradesha zaatakował Petera za posiadanie ukrytej broni w ratuszu.
+- Strażnik u Razlo postrzelił Gregora po fiasku negocjacji za antidotum.
+- Aradesh zawahał się pod groźbą Paula o wybuchu krwawej jatki w ratuszu.
+- Strażnik Aradesha brutalnie pobił Petera, łamiąc mu żebra kolbą karabinu.
+- Gregor zatłukł drzewcem włóczni strażnika w chacie Razlo.
+
+=== PEŁNE ARCHIWUM SCEN (archive) ===
+
+--- TURA 1 ---
+**Krypta 13, rok 2161, 84 lata po Wielkiej Wojnie.**
+
+Alarm modułu wodnego wył przez całą noc. Rano komputer wydał wyrok: **150 dni wody**. Nadzorca nie wygłosił przemowy, tylko położył na stole listę czterech nazwisk: **Matt, Doopah, Paul Olbinson, Peter Łolker**.
+
+Teraz stoicie przed wielką, zębatą grodzią. Każdy ma przy sobie pistolet 10 mm, nóż i garść amunicji. Z głośnika sączy się nagranie sprzed dekad: *„Powierzchnia jest bezpieczna. Dziękujemy za cierpliwość”*. Ktoś z obsługi śmieje się nerwowo. Reszta nie.
+
+Syreny, ostrzegawcze światło, zgrzyt metalu. Z góry sypie się rdzawy pył, a grodzia z jękiem rusza po raz pierwszy od dziesięcioleci.
+
+Do środka wpada zimne powietrze, śmierdzące kurzem, spalenizną i czymś mdło-słodkim. Za progiem czeka rozległa, wypalona pustka. Pod ciężkim niebem wiją się resztki asfaltu, a w oddali sterczy szkielet zawalonego billboardu z uśmiechniętą rodziną i napisem **„JUTRO NALEŻY DO NAS!”**.
+
+Z lewej, za zardzewiałym wrakiem ciężarówki, coś zaszurało. Z prawej wiatr niesie cienki dym, być może z ogniska.
+
+Drzwi Krypty zaczynają się zamykać, a licznik wody tyka dalej.
+
+**Co robicie?**
+
+--- TURA 2 ---
+Zimne światło dnia wali w oczy jak młotek. Matt mruży powieki, łzawiąc, i w tej samej chwili przeładowuje pistolet. Metaliczny trzask niesie się po pustkowiu głośniej, niż by chciał. Rozgląda się, ale po latach sztucznego oświetlenia wszystko zlewa mu się w szarobrązową plamę. Nie umie ocenić, jak daleko jest dym ani co właściwie szura za wrakiem. Rzuca więc do reszty: „Ktoś ma pomysł, gdzie idziemy?”.
+
+Paul wywołuje na Pip-Boyu lokalną mapę. Ekran miga, szumi, w końcu wyświetla przedwojenną siatkę dróg. Paul zestawia ją z archiwalnymi zapisami z Krypty i po chwili znajduje ślad. Dawna szosa prowadzi na południe, a w starych notatkach przewija się nazwa **Shady Sands**, osada rolnicza oznaczona jako źródło żywności i wody. Przy takim wieku danych nie ma pewności, czy ktoś jeszcze tam mieszka. Cienki dym z prawej leży mniej więcej w tym kierunku.
+
+Peter nie wychodzi za próg. Zostaje przy zamykającej się grodzi z pistoletem w dłoni, ale palec trzyma poza spustem i wpatruje się we wrak ciężarówki. Jego uwagę przykuwa suchy chrobot pazurów i rzężący oddech. W pyle widać drobne, rozczapierzone ślady. Nie ma wśród nich odcisków butów, więc to raczej zwierzę, najpewniej kilka dużych szczurów. Mogą się zrobić agresywne, jeśli ktoś zbliży się do ich legowiska.
+
+Dexter, po raz pierwszy od lat bez ścian przy łokciach, bierze głęboki oddech i sprawdza ekwipunek. Zaciska dłoń na rękojeści pistoletu i unosi wzrok na poszarpany billboard z rodziną i napisem „JUTRO NALEŻY DO NAS!”. Kącik jego ust drga w suchym uśmiechu. Potem zerka przez ramię na towarzyszy, ostatni raz na Paula, i znów na horyzont.
+
+Za waszymi plecami grodzia domyka się z jękiem, sypiąc rdzą. Do całkowitego zamknięcia zostało kilka chwil, a wodomierz w Krypcie tyka dalej.
+
+**Idziecie za dymem i szosą na południe, sprawdzacie, co szura pod ciężarówką, czy robicie coś innego? I kto prowadzi?**
+
+--- TURA 3 ---
+Matt unosi pistolet i rusza do wraku powoli, krok po kroku, jak ktoś, kto wie, że przed chwilą narobił hałasu przy przeładowaniu. Nie ufa oczom po latach sztucznego światła, więc ma pewność tylko jednego: nie chce, żeby cokolwiek zaszło ich od tyłu. Półgłosem rzuca do reszty: „Sprawdzę to, zanim ruszymy dalej”.
+
+Peter w tym czasie sprawdza magazynek i dopiero wtedy zostawia grodzię. Skrada się po przeciwnej stronie wraku, trzymając się cienia ciężarówki. Nie strzela bez potrzeby, pistolet ma w pogotowiu. Obaj są cisi, a szurający stwór ich nie słyszy.
+
+Peter wychyla się za zardzewiały narożnik i widzi to, co wcześniej zdradziły ślady: dwa **duże szczury**. Są wielkie jak psy, z łysiejącą skórą i długimi żółtymi siekaczami. Szarpią coś pod podwoziem i rzężą z przejedzenia. Żaden z nich nie zwraca uwagi na intruzów. Zwierzęta się nie spodziewają, że ktoś w ogóle może tu przyjść.
+
+To tyle z dobrych wieści. Matt, obchodząc wrak z drugiej strony, znajduje się pół kroku od jednego ze szczurów. Zwierzak unosi łeb, węsząc, i rzuca się na niego z cichego warkotu prosto w ramię. Zęby rozrywają rękaw, krew ciepło spływa po łokciu, rana jest płytka, ale boli. **Duży szczur A** szarpie i nie puszcza.
+
+Drugi, **Duży szczur B**, podrywa się z kupy gruzu, odwraca łeb w stronę Petera i szczerzy zęby. Dzieli ich kilka kroków.
+
+Za ich plecami grodzia Krypty zamyka się z głuchym łoskotem, sypiąc rdzą. Dexter i Paul stoją z tyłu, przy zamkniętym przejściu, i patrzą na to, co dzieje się przy ciężarówce. Odwrotu do środka nie ma. Matt ma szczura na ramieniu, Peter ma drugiego na wprost siebie. Dym z prawej wciąż snuje się nad szosą.
+
+**Co robicie?**
+
+--- TURA 4 ---
+Matt nie ma czasu na elegancję. Szczur wisi mu na ramieniu, rękaw robi się mokry i ciepły, więc Matt robi to, co podpowiada mu panika. Przez moment szuka kąta, żeby walnąć celnie, a potem wali pięścią w łeb zwierzaka i wrzeszczy: *„Aaa, skurwysynu, zostaw mnie!”*. Pierwszy cios idzie w powietrze, bo szczur szarpie się w tej samej chwili i pięść mija go o włos. Drugi trafia. Kłykcie klekoczą o czaszkę, szczur piszczy przeraźliwie i słabnie, ale nie puszcza. Jest ledwo żywy, ale wciąż uczepiony ramienia inżyniera.
+
+Peter nie traci czasu na uwagi. Wdrapuje się na zardzewiałą maskę ciężarówki, a blacha jęczy pod butami. Drugi szczur ma go na wprost i szczerzy żółte zęby. Peter unosi pistolet, na chwilę zatrzymuje oddech i pociąga za spust. Huk niesie się po pustkowiu jak ogłoszenie dla każdego, kto ma uszy. Pocisk trafia szczura w łeb i zwierzak pada bez drgnięcia. Był wielki jak pies i skończył jak worek mielonki. Peter nie zostaje na masce. Zeskakuje i rusza w stronę Matta, żeby pomóc mu z tym, co jeszcze trzyma się jego ramienia.
+
+Dexter i Paul stoją pod zamkniętą grodzią, zgodnie z tym, jak zostali ustawieni, i patrzą. Nikt z nich nie ma ochoty wracać do Krypty, bo nie ma już dokąd. Echo strzału powoli cichnie. Cienka smużka dymu po prawej snuje się dalej, jakby nic jej nie obchodziło.
+
+Pierwszy dzień na powierzchni, jeden szczur w kałuży, drugi wciąż wisi na ramieniu inżyniera. Matt ma ranę, która dalej krwawi, i ledwo żywego szczura na ręku. Peter jest już blisko.
+
+**Co robicie? Matt, co z szczurem na ramieniu? Peter, jak mu pomagasz? Dexter i Paul, wchodzicie do akcji, czy dalej trzymacie się z tyłu?**
+
+--- TURA 5 ---
+Matt nie czeka, aż ktoś podsunie mu lepszy plan. Szczur dyndający mu na ramieniu jest ledwo żywy, ale wciąż zaciska szczęki. Matt odpycha się nogami i całym ciężarem rzuca się na zardzewiały bok ciężarówki, żeby przygnieść zwierzaka między sobą a blachą. Rozlega się pisk, chrzęst i jęk metalu. Szczur ląduje płasko na karoserii, nadal czepiony rękawa.
+
+Peter dopada ich w tym samym momencie. Krzyczy: *„Nie ruszaj się!”*. Unosi pistolet, ale zaraz go opuszcza. Rudy łeb szczura i głowa Matta są za blisko siebie, a rozbryzg krwi mógłby być czyjkolwiek. Peter odpuszcza strzał i chwyta zwierzaka gołymi rękami. Jedną dłonią dociska mu kark do blachy, drugą wpycha się w pysk i podważa szczękę. Wychodzi mu to lepiej, niż mógłby się spodziewać po kimś, kto do dziś bił się głównie na treningach w Krypcie. Zęby wreszcie puszczają rękaw.
+
+Matt nie marnuje okazji. Przykłada lufę do łba szczura i pociąga za spust, mrużąc oczy, jakby to miało coś pomóc jego bębenkom. Huk w zagłębieniu między ciężarówką a gruzem jest ogłuszający. Szczur przestaje się ruszać. Zostaje po nim mokra plama na blasze i zapach spalonego prochu.
+
+Cisza po strzale brzmi jak piszczenie w uszach. Matt stoi z wyciągniętą bronią, a z rękawa kapie mu krew. Rana jest płytka, ale nadal krwawi. Pierwszy dzień na powierzchni, dwa strzały, dwa martwe szczury. Pustkowie na pewno to usłyszało, a cienka smużka dymu po prawej snuje się nad szosą jak dotąd.
+
+Dexter i Paul wciąż stoją przy zamkniętej grodzi i patrzą. Za ich plecami wielka tarcza Krypty jest martwa i głucha. Nikt nie uczy się po drodze, że drzwi mogą nie otworzyć się drugi raz.
+
+**Co robicie? Opatrujecie Matta, sprawdzacie, co szczury tak chciwie szarpały pod podwoziem, czy od razu ruszacie szosą na południe, zanim ktoś przyjdzie sprawdzić, kto strzela?**
+
+--- TURA 6 ---
+Matt osuwa się na ziemię za wrakiem ciężarówki, tak by blacha osłaniała go od strony szosy. Ściąga koszulkę i przyciska ją do ramienia. Rana jest płytka, ale ząbkowana i brzydka. Matt robi to, co zapamiętał ze szkoleń w Krypcie: ucisk, wyższa pozycja ręki, spokojny oddech. Tyle że szkolenia odbywały się na manekinie, który nie ruszał się z bólu. Materiał szybko nasiąka, a spod palców dalej sączy się czerwień. Krwawienie zwolniło tylko trochę. Opatrunek wyszedł koślawy i ledwo trzyma.
+
+Z głową zajętą raną Matt i tak wodzi wzrokiem po wraku w poszukiwaniu czegoś na następny raz. Wreszcie wyszarpuje spod zardzewiałej ramy kawałek **rury**, długi na przedramię i ciężki jak wyrzut sumienia. To nie jest cud techniki, ale w ręku inżyniera może zrobić swoje.
+
+Peter podchodzi do niego i pyta: *„Jak się trzymasz, będziesz żył?”*. Matt nie podnosi wzroku, tylko mocniej dociska materiał do ramienia. Peter widzi, że krew wciąż przesiąka mu przez palce, więc tej rozmowy nie ciągnie.
+
+Sam rozgląda się za czymś do walki wręcz, żeby następnym razem nie robić takiego hałasu, ale rura trafiła już do Matta, a wokół leżą tylko rdza, szkło i gruz. Potem schyla się pod podwozie, żeby zobaczyć, co szczury tak łapczywie szarpały. W cieniu pod ciężarówką widzi poszarpaną, wilgotną masę, z której mdło-słodki fetor bije aż do oczu. Nie umie z niej nic odczytać: ani czym to było, ani czy leży tu od godziny, czy od tygodnia. Śladów w pyle jest za dużo i wszystkie się mieszają. Peter cofa się z niczym. Nie ma pewności, czy to warto ruszać gołą ręką.
+
+Dexter i Paul trzymają się przy zamkniętej grodzi i osłaniają tyły. Pustkowie jest ciche, ale po dwóch strzałach ta cisza wcale nie uspokaja. Cienka smużka dymu po prawej wciąż snuje się nad szosą. Matt ma ranę, która nie chce przestać krwawić, a woda w Krypcie dalej się odlicza.
+
+**Co robicie? Ktoś próbuje porządnie opatrzyć Matta, ktoś odważy się wyciągnąć to coś spod podwozia, czy ruszacie szosą na południe, zanim ktoś przyjdzie sprawdzić, kto strzelał?**
+
+--- TURA 7 ---
+Matt siada plecami do blachy i rwie koszulkę na pasy. Jeden zawiązuje mocno nad raną, jako prowizoryczną opaskę uciskową. Resztę skrawków upycha po kieszeniach, bo szmaty mogą się jeszcze przydać. Rurę ma już w garści, jakby bał się, że zaraz ktoś mu ją zabierze. Ze stimpakiem w drugiej dłoni mierzy, gdzie wbić igłę.
+
+Peter klęka obok. Mówi, że trzeba się stąd ruszać, bo dwa strzały poniosły się daleko, i że lepiej iść południem, ale **przy szosie, a nie po niej**, żeby nie świecić na otwartej przestrzeni. Zanim jednak o tym porozmawiają, chce zrobić Mattowi porządny opatrunek. Bierze skrawki, owija, zaciąga węzeł. Węzeł zsuwa się przy pierwszym ruchu ręki, a szmata zamiast uciskać, tylko się ślizga w krwi. Peter klnie pod nosem i poprawia, ale wychodzi tak samo koślawo. Rana nadal krwawi, a ramię Matta lepi się od czerwieni.
+
+Matt patrzy na to bez zachwytu. Podnosi się z rurą w ręce i rzuca przez ramię: *„Powinniśmy stąd spadać. Stoją przy tej grodzi jak widły w gnoju. Chodźmy po nich i ruszajmy.”* Stimpak wciąż trzyma w dłoni. Igła nie weszła jeszcze w ranę.
+
+Pod zamkniętą grodzią Dexter i Paul trzymają się swoich miejsc i osłaniają tyły. Szosa na południe biegnie przed nimi jak szara kreska w pyle. Cienka smużka dymu po prawej snuje się dalej, w tym samym kierunku. Po stronie Krypty zostały tylko martwa tarcza i licznik wody. Nikt nie przybiegł sprawdzić, kto strzelał, ale pustkowie nie musi odpowiadać od razu.
+
+**Matt, wbijasz stimpak teraz, czy dopiero w drodze? Dexter, Paul, dołączacie do Matta i Petera, czy każecie im jeszcze czekać? I jak wygląda marsz: szosa, pobocze, kto idzie pierwszy?**
+
+--- TURA 8 ---
+Matt przykłada końcówkę stimpaka do rozdartej skóry i wciska go w ranę bez ceremonii. Syczy przez zęby, bo igła w świeżym mięsie boli bardziej niż szczurze zęby. Potem środek robi swoje. Krwawienie ustaje, brzegi rany ściągają się i grubieją. Matt zrzuca z ramienia luźną opaskę i chowa ją do kieszeni razem ze skrawkami koszulki. Rurę trzyma w drugiej dłoni.
+
+Mówi: *„Chodźmy poboczem, przynajmniej na razie. Sprawdźmy, co tak kopci”*. Wspina się na zwalony kawał blachy i próbuje ocenić teren. Z tym ma jednak kłopot. Oczy po latach sztucznego światła wciąż łzawią, a szarobrązowa płaszczyzna pustkowia nie ma żadnych punktów odniesienia. Dym wydaje mu się raz bliski, raz daleki, a co do pobocza zgaduje na ślepo. Wybiera pas przy szosie, który z oddali wygląda na równy. Dopiero z bliska okazuje się zawalony popękanym asfaltem, szkłem i zardzewiałym złomem, więc będzie się tamtędy szło wolno i głośno.
+
+Peter kiwa głową na zgodę i daje ręką znak w stronę grodzi, żeby Dexter i Paul ruszali za nimi. Obaj trzymali się tam z tyłu i osłaniali plecy, więc teraz zamykają szyk. Peter idzie obok Matta z pistoletem opuszczonym, ale gotowym. Poszarpana masa pod ciężarówką zostaje za nimi, nieruszona i nierozpoznana.
+
+Za plecami jest tylko martwa tarcza Krypty i billboard z uśmiechniętą rodziną, który powoli maleje w pyle. Przed wami ciągnie się popękana szosa na południe. Cienka smużka dymu wciąż unosi się po prawej, mniej więcej wzdłuż jej kierunku. Dwa strzały poniosły się daleko, a pobocze trzeszczy pod butami, jakby chciało je powtórzyć.
+
+**Idziecie dalej poboczem prosto w stronę dymu, czy zbaczacie z drogi, żeby najpierw obejrzeć ognisko z dystansu? Kto idzie pierwszy, a kto pilnuje tyłów?**
+
+--- TURA 9 ---
+Deklaracje: Paul Olbinson: Podchodzę do Matta chcąc opatrzeć jego ranę i pytam się "Panie, kto panu to tak spierdolił". Następnie sugeruję towarzyszom abyśmy skierowali nasze poszukiwania do Shady Sands; Peter_Łolker: Sugeruję sprawdzenie co dzieje się przy ognisku, ale zakraść się z boku i poobserwować z daleka, aby nie wejść w pułapkę.; Matt: Też popieram pomysł sprawdzenia ogniska. Może znajdziemy coś co nam się przyda podczas podróży do osady. "Ktoś na ochotnika czy pakujemy się wszyscy na raz?" rzucam do ekipy
+Paul podchodzi do Matta z miną kogoś, kto wreszcie ma okazję użyć szkolenia w praktyce. Rzuca: *„Panie, kto panu to tak spierdolił?”*. Chodzi mu o opatrunek, ale okazuje się, że nie ma co opatrywać. Po stimpaku brzegi rany są ściągnięte i różowe, a z krwawienia zostały tylko mokry rękaw i brudne skrawki w kieszeni Matta. Paul zawisa z rękami w powietrzu, po czym przechodzi do tego, co mu zostało: sugeruje, żeby kierować się do **Shady Sands**, bo tylko tam Pip-Boy i archiwa Krypty mówią o wodzie i jedzeniu. Ognisko po drodze może być zarówno szansą, jak i kłopotem.
+
+Peter proponuje podejść do dymu bokiem i obserwować z daleka, żeby nie wejść w pułapkę. Matt popiera to i pyta: *„Ktoś na ochotnika czy pakujemy się wszyscy na raz?”*. Peter bierze to na siebie. Zostawia pobocze i rusza w bok, zgięty, trzymając się cienia wraków i połamanych płyt. Dexter nie zabiera głosu. Zostaje z tyłu przy reszcie, ze wzrokiem na horyzoncie i dłonią na pistolecie.
+
+Skradanie wychodzi Peterowi fatalnie. Teren po obu stronach szosy jest zasypany szkłem, blachą i popękanym asfaltem. Peter stawia stopę na rozbitej szybie, która chrzęści jak rozdeptany lód. Potem zahacza butem o leżący kawał blachy. Ten przesuwa się i zgrzyta po betonie, a echo niesie to po pustce. Peter zastyga, ale za późno. Jeśli ktoś przy ognisku ma uszy, to już wie, że ktoś się zbliża.
+
+Z prawej, spod cienkiej smużki dymu, nie dochodzi żaden krzyk ani strzał. Przez chwilę jest tylko wiatr i szelest pyłu. Potem, bardzo słabo i trudno powiedzieć z jakiej odległości, odzywa się krótki metaliczny stuk, jakby ktoś odłożył coś ciężkiego albo zamknął jakąś klapę. Może to nic. Peter stoi odsłonięty, kilkanaście kroków od szosy, a reszta drużyny widzi go z pobocza.
+
+**Co robicie? Peter, cofasz się do grupy, czy przeczekujesz w bezruchu i słuchasz? Idziecie dalej wszyscy razem, czy ktoś próbuje drugi raz podejść bokiem? Kto pilnuje tyłów?**
+
+--- TURA 10 ---
+Deklaracje: Matt: Staram się podejść do ogniska z drugiej strony, uważnie patrząc pod nogi aby na nic nie nadepnąć. Poruszam się od przeszkody do przeszkody, aby jak najkrócej być widocznym z ogniska; Peter_Łolker: Padam na ziemię i obserwuję co się dzieje, nie wracam do grupy, aby nie zdradzić ich położenia; Paul Olbinson: Czekam na rozwój sytuacji
+Matt zostawia pobocze i zgięty w pół rusza łukiem w prawo, żeby zajść dym z drugiej strony. W jednej dłoni trzyma rurę, w drugiej pistolet. Patrzy pod nogi i skacze od przeszkody do przeszkody: od połamanej płyty do kikuta słupa, potem do rdzewiejącej karoserii. Chce jak najkrócej być widoczny z miejsca, gdzie się pali.
+
+Plan jest rozsądny, ale teren mu nie sprzyja. Pustkowie jest wysypane szkłem i blachą, a oczy Matta wciąż łzawią po latach sztucznego światła. Patrzy na własne buty, więc nie widzi, co leży pół kroku dalej. Za osłoną z pogiętej blachy stawia stopę na pustej puszce schowanej w pyle. Ta przetacza się z brzękiem po betonie i uderza w rozbitą szybę. Matt zastyga w pół kroku, przyciśnięty do rdzawego boku wraku. Hałas poniósł się dalej, niż powinien.
+
+Peter pada na brzuch kilkanaście kroków od szosy, w zagłębieniu między dwoma kawałkami asfaltu. Nie wraca do reszty, żeby nie prowadzić ewentualnych obserwatorów prosto do grupy. Leży nieruchomo, z pistoletem przy piersi, i wpatruje się w smużkę dymu. Tyle że niewiele z tego wynika. Od ziemi widać tylko wał gruzu i poszarpane kikuty metalu. Wiatr zmienia kierunek, a smuga raz zdaje się wisieć nad najbliższą kupą złomu, raz rozpływa się gdzieś daleko. Peter nie umie ocenić odległości ani tego, czy ktoś w ogóle siedzi przy tym ogniu. Nie wie nawet, czy hałas Matta zwrócił czyjąś uwagę.
+
+Paul czeka na rozwój sytuacji. Stoi przy szosie razem z Dexterem, który po cichu osłania tyły i trzyma dłoń na pistolecie. Obaj widzą, jak Peter leży płasko, a Matt przykleja się do wraku. Metaliczny stuk od strony dymu już się nie powtarza. Cisza jest równie niepokojąca.
+
+Peter i Matt są rozdzieleni, odsłonięci i bez pewności, co jest przy ognisku. Reszta stoi przy szosie, w zasięgu wzroku obu.
+
+**Co robicie? Matt, czekasz za wrakiem, czy idziesz dalej mimo hałasu? Peter, dalej leżysz i obserwujesz, czy czołgasz się bliżej, żeby cokolwiek zobaczyć? Paul i Dexter, siedzicie cicho przy szosie, czy ktoś ich ruszy?**
+
+--- TURA 11 ---
+Deklaracje: Matt: Wychylam się zza wraku aby się rozejrzeć dookoła, jeśli jest spokojnie to zaglądam do wraku i przeszukuje go, jeśli zaś kogoś zauważam to natychmiast kucam spowrotem za wrakiem; Dexter McFrog: zdejmuję dłoń z pistoletu i nie patrzę już na ten zasrany billboard, opatrzył mi się.; Paul Olbinson: Wstaję wyprostowany i mówię, że pierdolę wasze skradanie. Mówię do Dextera aby ruszył ze mna i podchodzimy do dymu; Peter_Łolker: Czołgam się aby zobaczyć czy coś się dzieje
+Matt wychyla się zza wraku najostrożniej, jak umie. Plan ma prosty: jeśli nikogo nie widać, przeszuka karoserię, a jeśli ktoś się pojawi, kuca z powrotem. Oczy wciąż mu łzawią po latach sztucznego światła, więc obraz rozmazuje się w szarobrązową plamę. Dym wygląda raz na bliski, raz na daleki. Nikogo w tej mgle nie dostrzega, ale nie ma też pewności, że nikogo nie ma. Zostaje przy wraku i zaczyna go obmacywać. Pod palcami ma tylko rdzę, szkło i łuszczącą się blachę. Nic użytecznego nie znajduje, a przegniła klapa, którą ruszył, jęczy żałośnie.
+
+Peter czołga się na brzuchu, żeby zobaczyć, czy coś się dzieje. Ziemia przy gruzie jest jednak najgorszą drogą, jaką można sobie wyobrazić. Pod łokciem chrzęści mu rozbita szyba, a kolano zsuwa kawał blachy, który zgrzyta po betonie. Peter zamiera. Z poziomu ziemi widzi tylko kupy złomu i smużkę dymu, która gubi się za kikutami metalu. Nic z tego nie wynika, a hałasu narobił za trzech.
+
+Paul ma dość skradania. Wstaje wyprostowany, otrzepuje kolana i oznajmia, że *„pierdoli wasze skradanie”*. Mówi do Dextera, żeby ruszył z nim, i że idą do dymu. Rusza poboczem otwarcie, jak ktoś, kto uważa, że przed tym, co czyha na pustkowiu, nie da się schować. Szkło chrzęści mu pod butami przy każdym kroku.
+
+Dexter zdejmuje dłoń z pistoletu i nie patrzy już na billboard. Zostaje przy szosie. Czy pójdzie za Paulem, tego nie mówi nikt.
+
+Od strony dymu odzywa się jeszcze jeden krótki metaliczny stuk, tym razem pojedynczy i suchy. Potem znowu cisza, a smużka wije się dalej. Matt jest przy wraku, Peter leży płasko w gruzie, Paul idzie szosą w stronę ogniska, a Dexter stoi sam z tyłu.
+
+**Co robicie? Dexter, idziesz za Paulem, czy zostajesz i osłaniasz tyły? Paul, zwalniasz, czy idziesz dalej w otwartą przestrzeń? Matt, Peter, zostajecie w ukryciu, czy wychodzicie do grupy?**
+
+--- TURA 12 ---
+Deklaracje: Matt: Przecieram oczy pomstując pod nosem na to, że ciągle łzawią. Muszę w końcu się upewnić czy ktoś jest przy ognisku. Chwytam więc leżący pod ręką kamień i rzucam nim w stronę ogniska; Dexter McFrog: Idę za Paulem. Zachowuję jednak bezpieczny dystans na wypadek gdyby coś miało nas zaskoczyć. Dopiero co zdjąłem dłoń z pistoletu, a już muszę wyciągać go z kabury. Czekam na reakcje Paula na to co zobaczymy w okolicach dymu, do tego czasu nie podejmuję żadnych decyzji.; Peter_Łolker: Wstaję i idę w stronę ogniska razem z Pauelm, jednak trzymam się dalej pobocza starajac się nie być odsłoniętym, rozglądam się też dookoła w poszukiwaniu jakiejś broni; Paul Olbinson: Przyspieszam kroku do dymu aby zweryfikować skąd się unosi. Mam wrażenie, że idziemy tam już któryś dzień. Broń odbezpieczona, szybki krok, rozeznanie
+Matt przeciera łzawiące oczy i przeklina je pod nosem. Dym jest dla niego rozmazaną szarą plamą, a on musi wiedzieć, czy ktoś tam siedzi. Zza wraku podnosi z ziemi kamień, ocenia na oko kierunek smużki i rzuca. Rzut wychodzi czysto. Kamień leci wysokim łukiem w stronę ogniska i spada w gruz z suchym stukotem, potem toczy się jeszcze po szkle. Matt kuli się z powrotem za blachę i czeka na krzyk, strzał albo ruch. Nic takiego nie następuje. Smużka wije się dalej, jakby nikt jej nie pilnował. Albo jakby ktoś pilnował ją bardzo cierpliwie.
+
+Paul przyspiesza kroku, z odbezpieczonym pistoletem w dłoni, i idzie poboczem prosto na dym. Chce sprawdzić, skąd on się unosi, i skończyć wreszcie z tym czekaniem. Pustkowie robi mu jednak psikusa. Wiatr przesuwa smużkę, a rozciągnięty szosą gruz zasłania widok. Paul źle ocenia odległość. Dym wygląda na kilkaset kroków stąd, potem na bliższy, potem znów na dalszy. Pobocze jest zawalone złomem i szkłem, więc musi obchodzić zwalone płyty i przeskakiwać przez blachy. Kroki ma głośne, a po drodze traci tempo. Wie tylko, że ognisko jest gdzieś na prawo i dalej, niż mu się zdawało.
+
+Peter podnosi się z gruzu i rusza w tę samą stronę. Trzyma się jednak z dala od pobocza, od cienia do cienia, i tym razem stawia stopy tam, gdzie nic nie chrzęści. Przy okazji rozgląda się za czymś, co mogłoby posłużyć za broń, ale widzi tylko pogięte pręty, kawałki blachy i potłuczone szkło, nic lepszego niż jego pistolet. Zachodzi Paula z boku i nikt, kto mógłby go obserwować, nie dostaje żadnego dźwięku, który zdradziłby jego położenie.
+
+Dexter ma już dość stania samemu przy szosie. Wyciąga pistolet i rusza za Paulem, trzymając dystans, żeby nie wejść w to samo, w co wejdzie Paul. Nie odzywa się. Czeka, co Paul zobaczy.
+
+Matt został przy wraku sam, z rurą i pistoletem. Reszta oddala się w stronę dymu.
+
+**Co robicie? Paul, idziesz dalej mimo błędnej oceny odległości, czy zatrzymujesz się i obserwujesz? Peter, trzymasz flankę, czy zbliżasz się do Paula? Dexter, trzymasz dystans? Matt, dołączasz do reszty, czy zostajesz przy wraku?**
+
+--- TURA 13 ---
+Deklaracje: Matt: Skoro wygląda na to, że jest bezpiecznie to wstaje i idę ale stronę ogniska, lekko przygarbiony, na wszelki wypadek. Patrzę pod nogi aby nie narobić znowu hałasu, a moiż i przy okazji żeby znaleźć coś ciekawego; Dexter McFrog: Trzymam się za Paulem i Peterem, osłaniając tyły. Czekam aż w końcu ktoś coś dostrzeże. Jeśli jednak nikt nic nadal nie widzi wytężam wzrok i staram się dostrzec jakieś szczegóły w okolicach ogniska.; Peter_Łolker: podchodzę śmielej w stronę dymu i wołam "halo?! jest tam kto?!"; Paul Olbinson: Idę dalej starając się ominąć blachę, szkło i rdzę. W międzyczasie spoglądam w lewo i prawo na Petera i Matta
+Matt wstaje zza wraku i rusza ku dymowi, przygarbiony, z rurą w jednej dłoni i pistoletem w drugiej. Tym razem patrzy pod nogi jak ktoś, kto się czegoś nauczył. Omija szkło, puszki i blachę, stawia stopy w pyle, nie na gruzie. Idzie po łuku, prawie bezszelestnie. Szuka po drodze czegoś przydatnego, ale widzi tylko rdzę, pogięte pręty i stare śmieci.
+
+Paul idzie dalej poboczem i próbuje omijać blachę, szkło i rdzę. Co chwilę zerka w lewo i w prawo, żeby sprawdzić, gdzie są Peter i Matt. Pobocze mu na to nie pozwala. Szkło chrzęści, a zębaty pręt wystający z gruzu łapie go za nogawkę. Paul klnie pod nosem, szarpie się i traci kilkanaście kroków. Dym znów wygląda na dalszy, niż mu się zdawało. Peter, który nie musi się szarpać z prętem, wysuwa się na prowadzenie.
+
+Peter idzie śmielej, z dala od pobocza, i zdejmuje z siebie resztkę ostrożności. Woła w stronę dymu: *„Halo?! Jest tam kto?!”*. Głos niesie się po pustce.
+
+Dexter trzyma się za nimi z wyciągniętym pistoletem i milczy. Wytęża wzrok, szukając szczegółów w okolicy ogniska.
+
+Odpowiedź nie jest słowem. Po chwili ciszy od strony dymu rozlega się metaliczny stuk, a zaraz po nim drugi, szybszy, jakby ktoś poderwał się z miejsca albo szarpnął za coś ciężkiego. Wiatr znów przesuwa smugę dymu. Przez moment wygląda to tak, jakby coś przesłoniło ją od dołu, a potem smuga prostuje się jak przedtem.
+
+Peter stoi na otwartej przestrzeni, wyraźnie bliżej ogniska niż reszta. Matt zachodzi je z boku, a Paul wciąż się wyplątuje i zostaje z tyłu. Ktoś przy ognisku wie już na pewno, że ktoś nadchodzi.
+
+**Co robicie? Peter, czekasz na odpowiedź, wołasz jeszcze raz, czy idziesz dalej? Paul, Matt, Dexter, kto podchodzi bliżej, a kto zostaje w osłonie?**
+
+--- TURA 14 ---
+Deklaracje: Matt: "Jebać to" klne pod nosem i wbiegam wprost do obozowiska, z pistoletem w łapie, gotowym do wystrzału z nadzieją, że resztą ekipy chociaz spróbuję mnie osłaniać; Peter_Łolker: Pokazuje gestami dłoni, aby pozostali w ukryciu, sam natomiast jeszcze raz krzyczę „jest tam kto?!”, w tym samym momencie uzupełniam amunicję w pistolecie i trzymam go w gotowości do strzału; Paul Olbinson: Próbuję zachować wspólną linię natarcia aby podejść razem z Petrem i Mattem od trzech stron. Tym razem oprócz uważania na blachę, szkło i rdzę uważam również na pręty; Dexter McFrog: Informuję kompanów, że udało mi się dostrzec pułapkę tuż przed ogniskiem. 
+- słyszeliście? - pytam. - Ktoś poruszył tę pułapkę. A jeśli ją szturchnął to znaczy, że się jej nie spodziewał. Ktoś tu się tak samo skrada jak my. 
+Krzyczę w stronę ogniska, by wyszedł z podniesionymi rękoma do góry, zdecyduje mogli go wyraźnie dostrzec. W przeciwnym wypadku otworzymy ogień. A mamy go sporo.
+Dexter ściąga resztę uwagi cichym, ostrym głosem: *„Słyszeliście? Ktoś poruszył tę pułapkę. Tam, przed ogniskiem, wisi drut z puszkami. A jeśli ją szturchnął, to znaczy, że się jej nie spodziewał. Ktoś tu się skrada tak samo jak my.”* Nie czeka na odpowiedź. Unosi pistolet i woła w stronę dymu: *„Wyjdź z rękami w górze, żebyśmy cię widzieli! Inaczej otworzymy ogień. A mamy go sporo!”*
+
+To brzmi słabo. Głos Dextera łamie się na ostatnim zdaniu i bardziej przypomina blef niż wyrok. Nikt nie wychodzi.
+
+Peter widzi, że robi się z tego chaos. Gestami dłoni każe reszcie zostać w osłonie, sam woła jeszcze raz: *„Jest tam kto?!”*. Jednocześnie dopycha amunicję do pistoletu i trzyma go w gotowości.
+
+Matt tego nie wytrzymuje. Rzuca pod nosem *„Jebać to”* i wyskakuje zza złomu wprost na obozowisko, z pistoletem w łapie. Liczy, że ktoś go osłoni. Słowa Dextera pewnie dotarły do niego, ale biegnie tak, jak mu łzawią oczy. Patrzy przed siebie, a nie pod nogi. Cienki drut, który zniknął w pyle, łapie go za kostkę. Puszki i blaszki wrzeszczą na całą okolicę, a Matt ląduje na kolanach w kurzu, z pistoletem wciąż uniesionym. Kilkadziesiąt kroków przed ogniskiem, sam i na widoku.
+
+Paul kładzie nacisk na to, żeby nie rozpaść się na pojedyncze wyprawy. Idzie powoli i uważnie, omija blachę, szkło i rdzę, a tym razem także pręty. Nic nie chrzęści ani nie zahacza. Dochodzi na linię z Peterem i Mattem tak, że razem otaczają obozowisko z trzech stron. Dexter został za nimi i dalej trzyma dystans.
+
+Po brzęku puszek od strony dymu rozlega się szybki, nerwowy metaliczny stuk. Zaraz po nim blacha przy ognisku przesuwa się z zgrzytem. W szparze między arkuszami coś błyska, może lufa, a może zwykła rura. Zza osłony odzywa się ochrypły głos, drżący i próbujący brzmieć twardo: *„Stać! Ani kroku więcej! Ilu was tam jest?!”*
+
+Matt klęczy w otwartej przestrzeni, Peter jest odsłonięty, Paul i Dexter są kilka kroków dalej. Ktoś zza blach ma was wszystkich na widelcu i chce wiedzieć, ilu was jest.
+
+**Co robicie? Odpowiadacie temu głosowi, czy ktoś się cofa? Matt, zrywasz się z kolan, czy zostajesz nisko? Peter, Paul, Dexter, ktoś go osłania, czy celuje w szparę między blachami?**
+
+--- TURA 15 ---
+Deklaracje: Peter_Łolker: Odpowiadam głośno, że „trzech” i pytam, „chcemy tylko wiedzieć którędy do Shady Sands.” Cały czas pozostając czujnym; Matt: Nie ruszam się z miejsca. Chwytam pistolet oburącz i celuje w stronę z której dobiega głos, czekam na rozwój wydarzeń; Dexter McFrog: szybko chowam się za jakąś osłonę i mierzę z pistoletu prosto w stronę ogniska. Jestem mocno skupiony i gotowy momentalnie oddać strzał jeśli pojawi się zagrożenie.; Paul Olbinson: Wykorzystując swoją biegłość w pierwszej pomocy, przecieram oczy Matta czystą szmatką. Wracam na wcześniejszą pozycję. Wraz z wysoką charyzmą mam pewność w odpowiedzi do kogoś z dymu, że jest nas wystarczająco dużo aby znieść go oraz to miejsce z powierzchni Ziemi. Nawołuję go do wyjścia z podniesionymi rękami
+Peter woła tak, żeby głos słyszał każde słowo: *„Jest nas trzech! Chcemy tylko wiedzieć, którędy do Shady Sands!”*. Pistolet trzyma nisko, ale gotowy.
+
+Paul dopada Matta w półprzysiadzie. Szmatki nie ma, więc przeciera mu oczy rękawem. Potem prostuje się i woła w stronę blach, że ich liczba wystarczy, by zmieść z powierzchni i ten obóz, i jego samego. Niech wyjdzie z rękami w górze. Wraca na linię.
+
+Matt nie rusza się z kolan i mierzy oburącz w szparę. Dexter pada za zwalony fragment przydrożnej bariery i celuje w ognisko.
+
+Dwie opowieści naraz nie trzymają się kupy. Zza blach rozlega się wrzask: *„Trzech?! A kto wcześniej darł się o ogniu?! Raz prosicie, raz grozicie! Kłamiecie!”*
+
+Blacha zgrzyta, coś metalowego klika. *„Na południe jest szosa! Idźcie nią i zostawcie mnie w spokoju! Broń na ziemię, wszyscy, tam gdzie stoicie! Liczę do dziesięciu! Raz!”*
+
+Matt klęczy w otwartym polu, Peter i Paul stoją odsłonięci, Dexter jest w osłonie. Odliczanie trwa.
+
+**Co robicie? Rzucacie broń, wycofujecie się na szosę, próbujecie jeszcze coś powiedzieć, czy ktoś strzela pierwszy?**
+
+--- TURA 16 ---
+Deklaracje: Dexter McFrog: nie rzucam broni i to samo sugeruję komapanom.
+-Nie słuchajcie go.
+Cały czas celuję by wypatrzeć kawałek ciała wyłaniajacego się zza osłony w obozie.; Peter_Łolker: Nie rzucam broni, podbiegam do Matta i pomagam mu wstać, aby wycofać się razem, cały czas w gotowości odpowiadam „dzięki” i się wycofuję; Paul Olbinson: Wraz z towarzyszami oddalam się od tego miejsca, nie rzucam broni. Staram się nie rzucać w oczy
+Peter woła do blach: *„Dzięki!”* i rusza biegiem do Matta, nie opuszczając pistoletu. Łapie go za łokieć i szarpie w górę. Matt wciąż trzyma lufę w szparze.
+
+Paul cofa się bokiem z bronią w dłoni i próbuje zniknąć z oczu. Wychodzi odwrotnie. Wycofuje się plecami do szosy, a za nim stoi billboard **JUTRO NALEŻY DO NAS!**, więc jego sylweta jest widoczna jak wycięta z papieru.
+
+Dexter z bariery rzuca przez zęby: *„Nie słuchajcie go.”* Celuje w szparę i wypatruje choćby kawałka ręki albo ramienia. Niczego nie widzi.
+
+Za blachami liczba rośnie. *„Dwa! Trzy!”* Głos chrypi, ale ani drgnie, że nikt nie rzucił broni.
+
+*„Nie dziękuj mi, tylko idź!”* – wrzeszczy do Petera. Po chwili: *„Cztery! A ten w środku się skrada! Widzę cię!”*
+
+W szparze coś przesuwa się w stronę Paula, a metal drży jeszcze mocniej niż wcześniej. Słychać zgrzyt, jakby ktoś zmieniał chwyt na broni.
+
+*„Pięć! Sześć! Na ziemię, mówię!”*
+
+Peter jest przy Matcie, Paul odsłonięty na linii, Dexter w osłonie, a odliczanie dochodzi do siedmiu.
+
+**Co robicie? Schodzicie z linii na szosę, Paul zostaje na muszce, czy ktoś próbuje jeszcze zagadać do tego głosu, zanim padnie „dziesięć”?**
+
+--- TURA 17 ---
+Deklaracje: Dexter McFrog: -DZIESIĘĆ!!! - krzyczę i napierdalam salwą w stronę obozowiska - TY CHUJU JEBANY!!!; Peter_Łolker: Po wystrzałach Dextera, rzucam się w stronę Matta aby pomóc mu wstać i uciec z tego odsłoniętego miejsca przy okazji strzelając w szparę z której dochodził głos; Paul Olbinson: Staram się dotrzeć do Dextera
+Dexter nie czeka na „dziesięć”. Wrzeszczy je za nieznajomego, dorzuca wiązankę przekleństw i wali serią w ognisko. Większość pocisków dzwoni o blachę, ale jeden wchodzi w szparę.
+
+Za osłoną ktoś zawodzi wysokim, zwierzęcym głosem: *„Trafili mnie! Skurwysyny, trafili mnie!”*. Odliczanie urywa się na siedmiu.
+
+Peter rusza w tej samej chwili. Zrywa Matta z kolan i odciąga go z otwartego pola, a drugą ręką strzela w szparę. Pociski tylko piszczą na blasze i nie słychać po nich żadnego krzyku. Matt daje się ciągnąć.
+
+Paul biegnie schylony ku barierze Dextera, a billboard dalej wisi mu za plecami. Lufa w szparze miota się od jednego do drugiego, raz w jego stronę, raz w stronę Petera i Matta. Nie pada żaden strzał.
+
+Za blachami słychać szloch i szczęk, jakby ktoś szarpał zamek. Ranny i przerażony człowiek ma jeszcze broń w ręku i wciąż może pociągnąć za spust.
+
+**Co robicie? Dobijacie go, wycofujecie się poza zasięg, czy próbujecie jeszcze wezwać go do poddania się?**
+
+--- TURA 18 ---
+Deklaracje: Matt: "Jest mój!" Wydzieram się i rzucam w stronę obozowiska sprintem z rurą w dłoni w celu spacyfikowania wroga. Nie chcę go zabić, cenniejszy może być żywy; Peter_Łolker: Uzupełniam naboje w magazynku, licząc ile mi ich zostało. Ide za Mattem i skupiony celuję w szparę, tak aby nie chybić; Paul Olbinson: Krzyczę do człowieka za blachą aby nie sprawiał więcej kłopotów i odłożył broń a go oszczędzimy
+Paul woła zza bariery: *„Przestań robić problemy, odłóż broń, a cię oszczędzimy!”* Za blachami robi się cicho, potem słychać drżący, urwany szloch. Człowiek słucha.
+
+Matt nie czeka. Wrzeszczy: *„Jest mój!”* i pędzi na obóz z rurą nad głową. Chce go złapać żywego. Pierwszy zamach tylko dzwoni o blachę. Drugi wchodzi w szparę i trafia coś miękkiego, a zza osłony dobiega skowyt.
+
+Peter biegnie tuż za Matthem, w biegu dopychając naboje do magazynka. Przystaje na dwie sekundy, mierzy w szparę i strzela. Kula wpada między arkusze, a wycie zmienia się w rzężenie.
+
+Paulowe słowa jeszcze wiszą w powietrzu, ale ranny już ich nie słucha. Wystrzał z bliska zagłusza wszystko. Matt skręca się i zatacza, trzymając się za bok, a spod palców cieknie mu krew. Wciąż stoi przy blachach.
+
+Za osłoną coś się szarpie i szlocha. Lufa nadal tkwi w szparze, drży i celuje w Matta z odległości jednego kroku. Dexter z bariery ma ją na muszce.
+
+**Co robicie? Matt, bijesz jeszcze raz, odskakujesz czy powalasz go na ziemię? Peter, strzelasz drugi raz, czy dajesz mu szansę się poddać? Paul, Dexter, ktoś kończy to teraz?**
+
+--- TURA 19 ---
+Deklaracje: Paul Olbinson: Ponownie krzyczę do nieznajomego, że ma się poddać.; Peter_Łolker: Podbiegam i kopię w wystającą lufe tak aby wycelowała w niebo, krzycząc do tego kogoś „daj spokój i tak nie masz już szans”; Matt: Uderzam metalową rurką trzymaną oburącz prosto w lufę wystającego karabinu nie mając lepszego pomysłu
+Paul woła zza bariery, żeby ranny się poddał, bo nikt więcej nie musi oberwać. Zza blach dobiega szloch, a lufa w szparze znów drży.
+
+Peter dopada blach i kopie w wystającą lufę. Krzyczy: *„Daj spokój, i tak nie masz już szans!”*. Metal wystrzela w górę i celuje w niebo. Nie pada strzał.
+
+Matt zamachuje się oburącz na tę samą lufę. Rura przelatuje obok, gdzie jej już nie ma, i huka o blachę. Całym ciężarem ciągnie go za nią. Ranny bok pali Matta, a on sam zostaje pochylony przy szparze, z pustymi rękami w powietrzu.
+
+Dexter nie rusza się z bariery. Trzyma na muszce szparę i milczy.
+
+Za blachami ktoś łapie oddech. *„Nie bijcie... Nie zabijajcie mnie... Obiecaliście! Ktoś obiecał!”*
+
+Broń wciąż tam jest. Nieznajomy trzyma ją jedną ręką, a Peter dociska lufę butem. Obie strony czekają, aż ktoś zrobi pierwszy ruch.
+
+**Co robicie? Peter, trzymasz lufę, czy wyrywasz mu broń? Matt, wchodzisz za blachy po żywego jeńca? Paul, potwierdzasz obietnicę? Dexter, opuszczasz broń, czy dalej celujesz?**
+
+--- TURA 20 ---
+Deklaracje: Peter_Łolker: Wyrywam mu broń i wołam „wychodź kurwa, koniec zabawy, kim jesteś i co tutaj robisz?”; Matt: Jedną dłoń przyciskam do rany, a w drugą biorę swój pistolet i wraz z nim przelaze przez blachy by stanąć twarzą w twarz z gościem który mnie postrzelił; Paul Olbinson: Dobiegam do Matta i Pitera
+Peter przyciska lufę butem, łapie ją oburącz i szarpie. Palce nieznajomego puszczają od razu. Peter cofa broń i woła w szparę: *„Wychodź, kurwa, koniec zabawy! Kim jesteś i co tu robisz?”*
+
+Za blachami słychać tylko szloch. Potem drżący głos: *„Sam... jestem sam. Myślałem, że idziecie po moje rzeczy. Nie strzelajcie...”*
+
+Matt dociska dłoń do boku, drugą ręką bierze pistolet. Zaciskając zęby, wspina się na złożone arkusze i zeskakuje po drugiej stronie. Staje przed człowiekiem, który go postrzelił. Z tej odległości widać, że tamten siedzi pod beczką, zgięty wpół. Z brzucha i ramienia ciągnie mu się ciemna plama, a ręce ma puste i uniesione.
+
+Paul dobiega do blach, dysząc. Dexter nie schodzi z bariery. Wciąż mierzy w szparę i nic nie mówi.
+
+Nieznajomy patrzy to na pistolet Matta, to na Paula. *„Ktoś mi obiecał... że mnie oszczędzicie”* – szepcze. Krew kapie na ziemię w równym rytmie.
+
+**Co robicie z jeńcem? Matt, opuszczasz pistolet czy go trzymasz? Peter, pytasz dalej? Paul, dotrzymujesz słowa i go opatrujesz? Dexter, schodzisz z pozycji czy zostajesz na osłonie?**
+
+--- TURA 21 ---
+Deklaracje: Peter_Łolker: Zabieram broń nieznajomego i sprawdzam co to jest. Powatrzam pytanie „kim jesteś i co tutaj robisz?”; Paul Olbinson: Mówię "To byłem ja i dotrzymamy słowa, obyłoby się bez tej strzelaniny gdybyś nas posłuchał, głupcze". Przeszukuję obozowisko w poszukiwaniu materiałów, które pomogą wyleczyć nieznajomego oraz Matta. Jednemu i drugiemu udzielam pierwszej pomocy; Matt: "powinienem Cię odjebać..." Warczę przez zęby, czujac, że tracę powoli czucie w nogach
+Paul odpowiada nieznajomemu: *„To byłem ja i dotrzymamy słowa. Obyłoby się bez tej strzelaniny, gdybyś nas posłuchał, głupcze.”* Nieznajomy kiwa głową, jakby pytanie o słowo było ważniejsze od własnej dziury w brzuchu.
+
+Matt warczy przez zęby: *„Powinienem cię odjebać...”* Trzyma lufę nisko, ale nie chowa jej. Jeniec kuli się i patrzy tylko w ziemię.
+
+Peter ogląda zabraną broń. To zwykły pistolet 10 mm, taki sam jak wasze, tylko bardziej wytarty. Pyta drugi raz, kim jest i co tu robi. Słyszy: *„Zbieram złom... wracam z południa. Sam. Shady Sands stoi, dzień drogi szosą. Tylko nie dobijajcie.”*
+
+Paul przetrząsa obozowisko i znajduje dwie rolki czystych bandaży. Próbuje opatrzyć jeńca, a potem Matta. Dłonie mu się trzęsą, opatrunek zsuwa się z brzucha rannego i szybko ciemnieje. Krwawienie nie ustaje, a jeniec robi się szary i zaczyna bełkotać.
+
+Dexter wciąż siedzi na barierze i patrzy.
+
+**Co robicie? Paul, próbujesz jeszcze raz, czy oddajesz to komuś pewniejszemu? Peter, wyciągasz z niego jeszcze coś, zanim zemdleje? Matt, co robisz z pistoletem? Dexter, zostajesz na osłonie?**
+
+--- TURA 22 ---
+Deklaracje: Matt: Chowam broń, siadam na ziemi. Próbuje ogarnąć swoją ranę. "Masz wodę?" Rzucam do rannego; Peter_Łolker: Zrzucam jeden ze swoich stimpaków w stronę Paula i mówię „użyj tego”, sam pytam nieznajomego gdzie ma resztę naboi i czy ma jakieś kapsle. Jeżeli ma to je zabieram i daję Mattowi, mówiąc do obcego „to za stimpak i za to że postrzeliłeś naszego kumpla”. Z zabranego pistoletu wyjmuję naboje, pistolet chowam do ekwipunku.; Paul Olbinson: Sprawdzam ranę postrzałową Matta czy kula przeszła na wylot. Tamuję krwawie bandażem. To samo robię z jeńcem. Mówię "dużo krwi"
+Matt chowa pistolet i siada pod blachą. Przyciska bok, ale bandaża się tak niezgrabnie, że rolka znów robi się ciemna. Do jeńca rzuca ochryple: *„Masz wodę?”*. Tamten nie podnosi wzroku, tylko kiwa głową w stronę plastikowego kanistra za beczką.
+
+Peter rzuca Paulowi stimpak: *„Użyj tego.”* Potem przykuca przy jeńcu i pyta, gdzie ma resztę naboi i czy ma kapsle. Nieznajomy bez słowa wskazuje worek pod beczką. Wychodzi z niego sześć nabojów 10 mm i garść kapsli, w sumie piętnaście. Peter wkłada je Mattowi w dłoń: *„To za stimpak i za to, że cię postrzelił.”* Z zabranego pistoletu wyjmuje resztę amunicji, a broń chowa.
+
+Paul łapie stimpak i dopada Matta. Rozcina koszulę i stwierdza, że kula przeszła bokiem na wylot. *„Dużo krwi”* – mruczy. Tym razem opatrunek trzyma, i na Matcie, i na jeńcu. Krwawienie z brzucha słabnie, ale nieznajomy dalej jest szary i ledwo przytomny.
+
+Dexter nie schodzi z bariery.
+
+**Co robicie? Stimpak jest w ręku Paula. Komu go daje? I co dalej z jeńcem: bierzecie go ze sobą, czy zostawiacie przy beczce?**
+
+--- TURA 23 ---
+Deklaracje: Peter_Łolker: Biorę łyk wody i rzucam do nieznajomego „shady Sands…dzień drogi…w tą stronę…dzięki, mam nadzieję, że przeżyjesz” i zaczynam się kierować tam gdzie wskazał mówiąc do reszty „idziemy?”; Paul Olbinson: Zgadzam się z Peterem, że czas ruszać i to jak najszybciej. Spoglądam na czy wszyscy cali i chwytam za smycz Dextera
+Peter pije łyk z kanistra i rzuca jeńcowi: *„Shady Sands... dzień drogi... w tamtą stronę. Dzięki. Mam nadzieję, że przeżyjesz.”* Potem rusza ku szosie i woła przez ramię: *„Idziemy?”*
+
+Nieznajomy unosi dłoń w połowie gestu. *„Obiecaliście...”* – szepcze, ale tym razem to brzmi jak pytanie. Kanister stoi przy jego nodze, bandaże trzymają, a on z braku sił opiera głowę o beczkę.
+
+Paul zgadza się z Peterem, że trzeba iść, i szybko liczy wzrokiem towarzyszy. Matt siedzi pod blachą z dłonią przy boku, blady, ale przytomny. Paul zostawia go na chwilę i idzie do bariery po Dextera, tak jak się chwyta za kołnierz kogoś, kto już raz strzelił za wcześnie.
+
+Dexter wciąż ma szparę na muszce. Stimpak nadal tkwi w ręku Paula, a jeniec szarzeje i oddycha coraz płycej.
+
+**Co robicie? Paul, komu dajesz stimpak: Mattowi, jeńcowi czy chowasz? Matt, wstajesz i idziesz za Peterem? Dexter, schodzisz z bariery czy zostajesz przy blachach?**
+
+--- TURA 24 ---
+Deklaracje: Dexter McFrog: Podchodzę do mężczyzny zza blachy, kucam przy nim, wyciągam swój stimpak (odejmij jeden z mojego ekwipunku) i wbijam go w ramię rannego.
+-Obym tego nie żałował - cedzę przez zęby - ty chuju jebany.
+Po wszystkim wstaję i przeładowuję broń.; Paul Olbinson: Oddaję stimpacka Peterowi. Zbieramy się do Shady Sands zgodnie ze wskazówką nieznajomego
+Dexter schodzi z bariery bez słowa, jakby ktoś mu to wreszcie odpuścił. Kuca przy jeńcu i wbija mu stimpak w ramię.
+
+– Obym tego nie żałował – cedzi. – Ty chuju jebany.
+
+Jeniec syczy, ale nie ucieka. Po chwili oddech mu się wyrównuje, a z twarzy odpływa szarość. Wciąż ledwo siedzi. Szepcze: *„Nie wiem, czemu to robisz... ale dzięki.”*
+
+Dexter wstaje i przeładowuje pistolet. Wraca do niego dźwięk, który przed chwilą zagłuszał strzały.
+
+Paul dogania Petera na poboczu i wciska mu stimpak w dłoń, jak towar zwracany do sklepu. Peter czeka przy szosie i patrzy na obozowisko.
+
+Matt wciąż siedzi pod blachą z ręką na opatrunku. Kapsle ma w kieszeni, dziurę w boku i jednego mniej, do kogo mógłby mieć żal.
+
+Za plecami zostaje jeniec z kanistrem, a przed wami dzień drogi do Shady Sands.
+
+**Co robicie? Ruszacie teraz razem, w tempie rannego Matta? Ktoś zostaje przy jeńcu, albo go ostrzega, zanim odejdzie? Kto idzie pierwszy i kto zamyka tyły?**
+
+--- TURA 25 ---
+Deklaracje: Matt: Podnoszę się. Podchodzę do kanistra i biorę go do ręki. "Powodzenia" rzucam oschle do rannego złomiarza i ruszam za resztą drużyny; Paul Olbinson: Mając wskazówki od złomiarza (i mapę w pipboyu jakby co) kieruję się do Shady Sands. Maszeruję równym krokiem; Dexter McFrog: Ekipa ruszyła a ja za nią, trzymając się lekko z tyłu i rozmyślając nad wydarzeniami, które przed chwilą się rozegrały. Uśmiechnąłem się lekko przywołując w pamięci obraz billboardu "JUTRO NALEŻY DO NAS". "A żebyś wiedział"
+Matt wstaje z jękiem i podnosi kanister sprzed nóg jeńca. Rzuca oschle: *„Powodzenia.”* Złomiarz patrzy, jak woda odchodzi, i nic nie mówi. Ma bandaże i stimpak w żyłach, ale wody ubyło.
+
+Paul ustala krok na równy i co jakiś czas zerka na Pip-Boya. Linia szosy na ekranie zgadza się z tym, co widać przed nimi. Peter idzie na czele, a Matt wlecze się za nim z dłonią na boku.
+
+Dexter zamyka tyły. Przez chwilę ogląda się na dym z beczki, który maleje za plecami. Wraca mu w głowie billboard z hasłem o jutrze i uśmiecha się krzywo. *„A żebyś wiedział”* – mruczy do nikogo.
+
+Godziny mijają na marszu. Matt zwalnia, opatrunek ciemnieje, ale się trzyma. Pod wieczór szosa wchodzi na wzniesienie. W dole widać poletka, ciemną linię muru i pierwsze ogniska na jego szczycie.
+
+Z rowu przy drodze wstają dwie postacie z karabinami, lufy mają wymierzone w drużynę.
+
+*„Stać! Ręce tam, gdzie je widać!”* – woła jedna. *„Od północy słychać było strzały. Kto idzie i po co?”*
+
+**Co robicie? Kto odpowiada i co z bronią, którą macie przy sobie?**
+
+--- TURA 26 ---
+Deklaracje: Paul Olbinson: Przyglądam się ludziom, którzy do nas wołają. Próbuję ich zidentyfikować. Odzywam się do nich i mówię że jesteśmy kupcami, którzy chcą trafić jak najszybciej do Shady Sands żeby odpocząć, bo zostaliśmy napadnięci. Zabrano nam cały towar Matta postrzeli. Zakrywam broń aby jej nie dostrzegli
+Paul robi krok przed resztę i trzyma dłonie w górze. Pistolet chowa za udem, tak by lufa nie łapała światła. Przy okazji ogląda strażników: łatane skórzane kurtki, stare karabiny myśliwskie, dobrze utrzymane. Starszy ma szary szalik na twarzy, młodszy przestępuje z nogi na nogę i trzyma palec blisko spustu.
+
+– Jesteśmy kupcami – mówi Paul spokojnie. – Chcemy dojść do Shady Sands i odpocząć. Napadnięto nas po drodze i zabrano towar. Nasz człowiek oberwał kulę.
+
+Starszy strażnik zerka na Matta: blady, z dłonią przy boku, z ciemnym opatrunkiem pod koszulą. To przemawia za Paulem. Lufa młodszego opada o dłoń, ale wciąż mierzy w drużynę.
+
+– Strzały słyszeliśmy – mówi starszy. – Ilu napastników? I gdzie to było?
+
+Potem dodaje, patrząc na wasze ręce:
+
+– Broń macie, to widać. Odłóżcie ją na ziemię. Odbierzecie przy bramie, jak pani Tandi nie będzie miała zastrzeżeń.
+
+Młody nie spuszcza z was oka.
+
+**Co robicie? Kto odpowiada na pytania o napastników i czy ktoś odkłada broń?**
+
+--- TURA 27 ---
+Deklaracje: Peter_Łolker: Trzymając ręcę na ich widoku, odpowiadam "Głupio byłoby oddać wam broń skoro do nas mierzycie, nas jest 4, a was dwóch, zgadnijcie jak to może się skończyć, a Pani Tandi też nie znamy, chcemy się tylko dostać do miasta, odpocząć i uleczyć naszego przyjaciela, po tym jak nas obrabowano, nie mamy żadnego interesu strzelać się z wami"; Dexter McFrog: Stoję z tyłu i mierzę wzrokiem tę dwójkę próbując rozgryźć, którego trzeba by było najpierw sprzątnąć jak już zaczną się kłopoty. Liczyłem jednak, że Paul i Peter rozwiążą sytuację pokojowo. Ja bym im uwierzył.; Paul Olbinson: Mówię że zrobimy co chcą, przychodzimy w pokojowych zamiarach jednak broni nie oddamy
+Peter trzyma ręce na widoku i mówi twardo, że nie odda broni ludziom, którzy w niego mierzą. Jest ich czterech, strażników dwóch, więc niech sami zgadną, jak to się może skończyć. Pani Tandi nie zna, chce tylko do miasta i opatrzyć kolegę.
+
+Paul dorzuca, że przyszli w pokojowych zamiarach i zrobią, co trzeba, tylko broni nie oddadzą.
+
+Złożone razem, te słowa brzmią gorzej niż osobno. Starszy strażnik ściąga szalik na brodę.
+
+– Czterech na dwóch. Liczyć umiecie. Pokojowo, a broni nie oddajecie.
+
+Gwiżdże krótko. Po drugiej stronie szosy z rowu wstaje trzeci strażnik z karabinem. Na murze ktoś unosi latarnię i opiera lufę o blankę. Młody znów mierzy Peterowi w pierś. Dexter z tyłu widzi całą trójkę, a Matt ledwo stoi i zasłania go ramię Paula.
+
+– Nie odpowiedzieliście też, ilu was napadło – mówi starszy. – Albo broń na ziemię, albo zawracacie szosą. Macie tyle czasu, ile mój kolega wytrzyma z palcem na spuście.
+
+--- TURA 28 ---
+Deklaracje: Dexter McFrog: Ja pierdolę, myślę sobie szczerze, chyba jednak chłopaki nie ogarnęli tej rozmowy. Mógłbym podejść i spróbować zagadać, ale z moimi zdolnościami dyplomatycznymi to nie może się...
+-Panowie, panowie. Chowamy tę kurwa broń i my i wy i każdy się rozchodzi w swoją stronę. Czego od nas chcecie do chuja wafla? Chłop nam się słania, ledwo na oczy widzi, a Wy tu jeszcze pierdolicie o liczeniu. Nie chcecie pomóc to chociaż nie przeszkadzajcie.
+I dopiero wtedy dotarło do mnie, że wszystko to powiedziałem na głos. Pozostało tylko szeroko się uśmiechnąć.
+-A, no. I było ich osiemsnastusiąt - dodałem.; Paul Olbinson: Mówię - ok zrobimy po waszemu. Nie chcemy kłopotów. A ilu nas napadło nie dało się zliczyć bo wszędzie były blachy, dymy i rdza. Rzuciliśmy nasze toboły i uciekliśmy. Kolega niestety oberwał; Matt: "Bądźcie kurwa ludźmi i nas przepuście" wykrzyczałem; Peter_Łolker: mrużę oczy, nie podoba mi się to co zobaczyłem "ok, macie nas" robię to co powiedział Paul
+Dexter pierwszy nie wytrzymuje napięcia i wypala w stronę strażników:
+– Chowamy broń i my, i wy, i każdy idzie w swoją stronę. Chłop nam się słania, nie pomagacie, to nie przeszkadzajcie. A było ich osiemnastusiąt! – rzuca z krzywym uśmiechem.
+
+Zaraz za nim Matt podnosi głos, ściskając opatrunek na boku:
+– Bądźcie ludźmi i nas przepuśćcie!
+
+Młodszy strażnik natychmiast prostuje lufę, a strzelec z rowu robi krok bliżej. Obaj biorą te słowa za bezczelność.
+
+Wtedy wchodzi Paul, spokojnym głosem przejmując rozmowę:
+– Zrobimy po waszemu, nie chcemy kłopotów. Wśród blach, dymu i rdzy nie dało się zliczyć napastników. Rzuciliśmy toboły i uciekliśmy z rannym.
+
+Peter mruży oczy pod światłem latarni z muru i dorzuca krótko:
+– Ok, macie nas.
+
+Starszy strażnik w szaliku opuszcza karabin o dłoń. Spokój Paula przeważa nad wyskokiem reszty, choć wartownik łypie spode łba na Dextera.
+
+– Niech będzie, kupcze – mówi starszy. – Cała broń na ziemię, na środek szosy, i trzy kroki w tył. Młody ją zbierze, a potem ruszymy pod bramę.
+
+**Co robicie? Kto kładzie broń na drodze i w jaki sposób?**
+
+--- TURA 29 ---
+Deklaracje: Dexter McFrog: Odkładam pistolet na ziemię. Czynię to z niekrytą niechęcią, co okazuję posłaniem pogardliwego spojrzenia w kierunku strażników. Nie odzywam się.; Matt: Nie ruszam się i obserwuję strażników. Jak chcą niech sami mi ją zabiorą; Paul Olbinson: Robię to o co proszą strażnicy. Przekazuję że szukamy noclegu; Peter_Łolker: odkładam broń, opróżniając magazynek z naboi i wkładając je do kieszeni, mam w pamięci, że mam drugi pistolet w ekwipunku, więc uśmiecham się w duchu do siebie samego
+Dexter z pogardą rzuca swój pistolet na środek szosy i cofa się, świdrując strażników wrogim wzrokiem. Obok niego Paul spokojnie kładzie swoją broń, unosi dłonie i mówi:
+– Szukamy tylko noclegu.
+
+Peter również schyla się, by odłożyć pistolet, ale wcześniej z metalicznym trzaskiem wypina magazynek i zaczyna upychać naboje po kieszeniach. Jego ruchy od razu przykuwają uwagę wartowników.
+
+– Co ty odpierdalasz?! – wrzeszczy młodszy strażnik, błyskawicznie podrywając karabin i mierząc Peterowi prosto w twarz. – Ręce kurwa w górę!
+
+Matt tymczasem stoi jak wryty, zaciskając zęby i trzymając dłoń przy boku. Nie sięga po swój pistolet, ale też nie zamierza go oddać po dobroci.
+
+Starszy strażnik w szaliku spluwa na ziemię.
+– Ten cwaniak coś kombinuje, a ten ranny chyba jest głuchy – rzuca ostro, wskazując lufą najpierw na Petera, potem na Matta. – Młody, pilnuj ich. Ty – zwraca się do Petera – wysypuj wszystko z kieszeni na żwir. A ty, ranny, rzucaj spluwę pod nogi, bo zaraz sprawdzimy, czy masz jeszcze miejsce na drugą dziurę w brzuchu.
+
+Na murze rozbłyska jaśniej latarnia, a strzelec z rowu przesuwa palec na spust.
+
+--- TURA 30 ---
+Deklaracje: Dexter McFrog: No, no. Chyba za dobrze nie idzie - myślę.
+-Matt, rzuć tę spluwę, jak będą świrowac to poradzimy sobie z nimi i bez spluw. A na Petera to drodzy panowie nie zwracajcie uwagi, on tak ma, wszystko chomikuje. Miał rzucić spluwę to ją rzucił. Naboi Wam brakuje czy jak?; Paul Olbinson: Zrobiliśmy co chcecie, co teraz?; Matt: Rzucam broń na ziemię; Peter_Łolker: opróżniam kieszenie "proszę bardzo - happy?"
+Matt zaciska zęby i rzuca swój pistolet na żwir obok broni reszty. Peter z krzywym uśmiechem wywraca kieszenie, wysypując garść naboi pod buty młodszego strażnika.
+– Proszę bardzo – happy? – rzuca.
+
+Paul unosi ręce i pyta spokojnie:
+– Zrobiliśmy, co chcecie. Co teraz?
+
+Zanim starszy strażnik zdąży odpowiedzieć, odzywa się Dexter:
+– Matt, rzuć tę spluwę, jak będą świrować, to poradzimy sobie z nimi i bez spluw. A na Petera nie zwracajcie uwagi, on tak ma, wszystko chomikuje. Naboi wam brakuje czy jak?
+
+Te słowa działają jak iskra na proch. Młodszy strażnik natychmiast podrywa karabin, a strzelec z rowu podchodzi o dwa kroki.
+– Jeszcze jedno słowo, cwaniaku, a wybiję ci zęby kolbą – warczy starszy w szaliku, plując pod nogi Dextera. – Młody, zbieraj ten złom z drogi. Wy czterej, trzy kroki w tył i łapy na widoku. Idziemy pod bramę. Pani Tandi sama oceni, czy nadajecie się do wpuszczenia, czy prosto na pustynię.
+
+Młody zgarnia broń i naboje z ziemi, wciąż zerkając na was spode łba. Strażnicy otaczają was półkolem, gotowi strzelać przy najmniejszym gwałtownym ruchu.
+
+**Idziecie potulnie pod bramę, czy ktoś próbuje jeszcze coś ugrać po drodze?**
+
+--- TURA 31 ---
+Deklaracje: Matt: "dobra prowadź ale już zamknij morde" rzucam do strażnika, łeb mi już pęka od tego pierdolenia, muszę odpocząć; Dexter McFrog: Grzecznie się podporządkowuję poleceniom.; Peter_Łolker: robię to co chcą strażnicy; Paul Olbinson: Idę z resztą i ze strażnikami. Pytam co to za osada i kto to jest Tandi.
+– Dobra, prowadź, ale już zamknij mordę – rzuca Matt, ściskając bok i krzywiąc się z bólu.
+
+Starszy strażnik łypie na niego spode łba, ale macha ręką. Dexter i Peter idą posłusznie z rękami na widoku, nie dając wartownikom pretekstu do użycia kolb.
+
+Po drodze Paul zrównuje krok ze starszym w szaliku.
+– Co to za osada? I kim jest ta Tandi?
+
+– Shady Sands – odpowiada strażnik szorstko. – Najbezpieczniejsze miejsce na tym pieprzonym pustkowiu, póki trzymamy się zasad. A Tandi to córka Aradesha. Pilnuje, żeby nikt nie wnosił tu gówna z zewnątrz.
+
+Po chwili zatrzymują się przed wysoką, skleconą z blachy i drewna bramą, nad którą czuwają wartownicy z latarniami. Zza muru dobiega zapach dymu z ognisk i pieczonego mięsa.
+
+– Otwierać! – woła starszy. – Mamy czterech przybyszów z północy! Podobno kupcy po napadzie!
+
+Ciężkie wrota uchylają się ze zgrzytem. W przejściu staje młoda, energiczna kobieta w skórzanej kamizelce, z dłonią opartą o pas.
+– Rozbrojeni? – pyta ostro, mierząc was wzrokiem od stóp do głów. – Gdzie wasz towar i kto z was gada?
+
+**Co mówicie Tandi?**
+
+--- TURA 32 ---
+Deklaracje: Matt: "gdzie towar? A jak kurwa myślisz" mówię pokazując ledwo co zasklepiona ranę; Dexter McFrog: Milczę, niech mówią koledzy. Nie jestem od gadania.; Paul Olbinson: Proszę wybaczyć koledze, został postrzelony i potrzebuje środków przeciwbólowych bo majaczy z bólu po ranie postrzałowej. Mówiąc to dotykam miejsca, gdzie trafiła kula na tyle ostrożnie by nie pogorszyć stanu ale też na tyle mocno, żeby dać Mattowi do zrozumienia że ma zamknąć jadaczkę. Ty jesteś Tandi? Pytam; Peter_Łolker: zmierzyłem Tandi z góry do dołu
+Matt krzywi się z bólu i odsłania przesiąknięty krwią opatrunek na boku.
+– Gdzie towar? A jak kurwa myślisz? – warczy w stronę Tandi.
+
+Jeden ze strażników od razu podnosi karabin, ale Paul wchodzi mu w słowo, kładąc dłoń na boku Matta. Naciska ranę na tyle mocno, by inżynier syknął i zamknął usta, ale nie zerwał szwów.
+– Proszę wybaczyć koledze, został postrzelony i majaczy z bólu. Potrzebuje środków przeciwbólowych. Ty jesteś Tandi?
+
+Peter w tym czasie bez słowa mierzy kobietę wzrokiem od stóp do głów, a Dexter trzyma się z tyłu, milcząc jak grób.
+
+Tandi mruży oczy i przez chwilę patrzy na zakrwawiony bok Matta, potem na opanowanego Paula. Wreszcie kiwa głową strażnikom.
+– Jestem. Wyglądacie jak gówno, ale przynajmniej jeden z was umie sklecić zdanie. Wchodźcie. Broń zostaje u moich ludzi przy bramie, dopóki nie pogadacie z moim ojcem, Aradeshem. Tego rannego możecie zabrać do Razlo, ma chatę na wschodzie osady, może go poskłada za parę kapsli.
+
+Strażnicy rozstępują się, choć młodszy nie spuszcza z was wzroku.
+
+**Wchodzicie do Shady Sands – idziecie prosto do Razlo opatrzyć Matta, czy szukacie Aradesha?**
+
+--- TURA 33 ---
+Deklaracje: Peter_Łolker: Biorę Matta pod ramię i idę z nim do Razlo rzucając na odchodne "Paul załatwcie co macie do zrobienia, ja ogarnę Matta"; Dexter McFrog: -Chodźmy najpierw Matta poskładać do kupy. A potem pogadacie z Ojczulkiem. Wy, ja nie gadam - mówię do kolegów.; Matt: Nie protestuje, daje się zaprowadzić do medyka; Paul Olbinson: Podążam za Tandi rozglądając się dookoła. Próbuję wyłapać różne detale z osady, patrzę na ludzi których mijamy, próbuję wydedukować który budynek do czego służy. W końcu pytam się kim jest jej ojciec i jak im udało się wybudować taką osadę opisując ją krótko po tym co wyłapałem rozglądając się
+Wewnątrz murów Shady Sands pachnie dymem, nawozem i pieczonym mięsem; wokół studni i poletek kręcą się ludzie w prostych, łatanych ubraniach.
+
+Peter bierze Matta pod ramię i rusza na wschód osady, rzucając przez ramię:
+– Paul, załatwcie, co macie do zrobienia, ja ogarnę Matta.
+
+Dexter idzie tuż za nimi, rzucając krótko:
+– Chodźmy najpierw Matta poskładać do kupy. A potem pogadacie z Ojczulkiem. Wy, ja nie gadam.
+
+Matt nie protestuje i daje się prowadzić. Docierają pod niską chatę z suszonej cegły, przed którą na skrzyniach schną zioła. Ze środka wychodzi starszy, żylasty mężczyzna w poplamionym fartuchu – Razlo. Zerka na zakrwawiony bok Matta i spluwa na ziemię.
+– Kolejny z dziurą? Właźcie, ale za darmo nie szyję. Dwadzieścia kapsli za czyszczenie i szwy.
+
+W tym czasie Paul idzie za Tandi przez środek osady, mijając gliniane chaty i zagrodę z dwugłowymi krowami. Pyta o jej ojca i o to, jak w takim miejscu postawili tak zorganizowaną osadę.
+– Aradesh trzyma nas razem od lat – odpowiada Tandi, zatrzymując się przed największym budynkiem na placu. – Bez jego zasad dawno by nas zjedli bandyci albo pustynia. Chodź, sam go spytaj.
+
+**Matt, Peter, Dexter: płacicie Razlo za opatrunek? Paul: wchodzisz z Tandi do Aradesha?**
+
+--- TURA 34 ---
+Deklaracje: Matt: Place bez zbędnego gadania; Dexter McFrog: Patrzę jak Matt przekazuje kapsle Razlowi. Sam zadaję mu pytanie:
+-Handlujesz? Można u Ciebie kupić coś? Stimpaki może? Czyste bandaże?; Paul Olbinson: Wchodzę z Tandi do Aradesha. Przyglądam mu się uważnie i rozglądam po chacie; Peter_Łolker: "Shady Sans...to "podejrzane piaski" czy się mylę? jak to się dzieje, że funkcjonujecie pośrodku niczego?" - zadaję pytanie Razlo
+Matt bez słowa odlicza dwadzieścia kapsli i kładzie je na zakrwawionym stole. Razlo chowa monety do kieszeni fartucha, sięga po igłę i brudnawą butelkę z alkoholem. Czyszczenie rany piecze jak cholera, a grube szwy ciągną skórę, ale po kilku minutach bok inżyniera jest wreszcie porządnie zabezpieczony.
+
+Dexter obserwuje zabieg i rzuca w stronę medyka:
+– Handlujesz? Można u ciebie kupić coś? Stimpaki może? Czyste bandaże?
+
+Razlo wyciera dłonie w szmatę i wskazuje półkę za plecami.
+– Coś się znajdzie, jak masz kapsle. Stimpaki, bandaże, trochę antidotum na skorpiony.
+
+Peter dorzuca swoje:
+– Shady Sands... to „podejrzane piaski” czy się mylę? Jak to się dzieje, że funkcjonujecie pośrodku niczego?
+
+Medyk parska krótko.
+– Mamy studnię, nawóz z bydła, mur i Aradesha, który trzyma ludzi za mordę. Na pustkowiach to wystarczy, żeby nie zdechnąć z głodu.
+
+W tym samym czasie Paul wchodzi z Tandi do głównego budynku. Wnętrze jest skromne, ale czyste – gliniane ściany, mapy na stole, kilka lamp oliwnych. Za stołem siedzi Aradesh, starszy mężczyzna o zmęczonej, lecz uważnej twarzy.
+
+– Tandi mówiła, że jesteście kupcami po napadzie – odzywa się spokojnie Aradesh, mierząc Paula wzrokiem. – Skąd dokładnie jedziecie i kto na was napadł?
+
+**Paul: co odpowiadasz Aradeshowi? Matt, Dexter, Peter: kupujecie coś od Razlo czy ruszacie na plac?**
+
+🛒 Można handlować: Razlo (/sklep)
+
+--- TURA 35 ---
+Deklaracje: Peter_Łolker: kupuję czyste bandaże, odliczam odpowiednią ilość kapsli rozglądając się po kwaterze Razlo.
+"A Ty jak tutaj trafiłeś?" pytam; Dexter McFrog: -A czy Shady Sands czegoś potrzebuje? - pytam Razla. - Jesteśmy kupcami, może moglibyśmy coś wam zaoferować w zamian za... nie wiem... może wodę? W studni wystarcza wody na całą osadę?; Paul Olbinson: Zgadza się, jesteśmy kupcami. Wyszukujemy dawne artefakty sprzed wojny i je sprzedajmy temu kto więcej zapłaci. Czasem działamy na zlecenie znalezienia konkretnego przedmiotu. Co do bandytów... Nie wiem kto nas napadł, może konkurencja, może zwykli bandyci. Zostawiliśmy nasze łupy i uciekliśmy. Nie zostało nam nic oprócz kilku kapsli i broni podręcznej. Może są jakieś sprawy, które wymagają "załatwienia". Przyda się jakiś zarobek żeby móc ruszyć w dalszą drogę; Matt: Kupuję dwa czyste bandaże i dwa stimpaki
+Dexter opiera się o framugę u Razlo i pyta, czy osada czegoś potrzebuje i czy w studni wystarcza wody dla wszystkich. Medyk spluwa w kąt i wzrusza ramionami:
+– Studnia ciągnie, ale za darmo nikt tu nikogo nie poi. Chcecie wody albo roboty, to gadajcie z Aradeshem.
+
+Matt odlicza kapsle, chcąc kupić dwa czyste bandaże i dwa stimpaki, ale Razlo jednym ruchem zatrzaskuje drewnianą szafkę z lekami.
+– Zostaw te kapsle. Najpierw niech Aradesh zdecyduje, czy nie wywali was z powrotem na pustynię, potem pogadamy o handlu.
+
+W tym czasie na głównym placu Paul przekonuje Aradesha, że są poszukiwaczami przedwojennych artefaktów, których obrabowała konkurencja, i szuka zlecenia na zarobek. Starszy mężczyzna mruży oczy, bębniąc palcami o stół.
+– Kupcy bez towaru, bez karawany i z jednym postrzelonym, którzy wpadają pod wieczór i od razu pytają o brudną robotę? – Aradesh kręci głową. – Nie kupuję tej bajki. Albo powiecie prawdę, skąd idziecie, albo moi ludzie odprowadzą was za bramę.
+
+U medyka Peter również wykłada kapsle na bandaże i pyta, jak Razlo tu trafił. Medyk tylko zgarnia swoją szmatę ze stołu.
+– Nie interesuje cię moja przeszłość, młody. A bandaży na razie nie dostaniesz. Idźcie do swojego kolegi na plac, bo zaraz zrobi się tu nerwowo.
+
+**Paul: jak reagujesz na ultimatum Aradesha? Dexter, Matt, Peter: zostajecie u Razlo czy ruszacie na plac?**
+
+🛒 Można handlować: Razlo (/sklep)
+
+--- TURA 36 ---
+Deklaracje: Paul Olbinson: Próbuję wykorzystać swoje atrybuty SPECIAL aby określić, czy można zaufać Aradeshowi; Matt: "dam Ci 40 kapsli za czysty bandaż, to więcej niż jest wart, wiesz o tym" mówię do medyka; Peter_Łolker: "idę do Paula" rzucam do chłopaków. Przechodząc przez mieścinę, rozglądam się dookoła szukając czegoś podejrzanego, stoję przed domem na środku placu zastanawiają się czy mogę wejść i dołączyć do Paula...; Dexter McFrog: opuszczam przychodnię Razlo i wychodzę w poszukiwaniu Paula.
+Dexter bez słowa odwraca się od zamkniętej szafki z lekami, wychodzi z przychodni Razlo i rusza w stronę głównego placu, szukając Paula.
+
+Matt zostaje w chacie medyka i wykłada na stół garść kapsli.
+– Dam ci czterdzieści kapsli za czysty bandaż. To więcej niż jest wart, wiesz o tym.
+Razlo nawet nie patrzy na monety. Spluwa na klepisko i wskazuje kciukiem drzwi.
+– Głuchy jesteś? Powiedziałem: najpierw Aradesh. Wynoś się na plac, zanim sam cię tam wykopię.
+
+W budynku na placu Paul uważnie obserwuje twarz Aradesha, ważąc jego ton i postawę. W oczach starszego mężczyzny nie ma chciwości ani podstępu – widać tylko zmęczenie przywódcy, który od lat trzyma tę osadę przy życiu i nie znosi krętactwa. Aradesh nie wygląda na kogoś, kto rzuca słowa na wiatr; jeśli dostanie prawdę, najpewniej dotrzyma uczciwej umowy, ale kolejne kłamstwo skończy się wygnaniem.
+
+Tymczasem Peter rzuca do Matta:
+– Idę do Paula.
+Wychodzi na zewnątrz i idzie przez osadę, rozglądając się uważnie. Mija jedynie kilku mieszkańców przy studni i zbrojnego strażnika przy bramie, po czym staje przed budynkiem Aradesha, gdzie czeka już Dexter. Drzwi do środka są uchylone.
+
+**Paul: co odpowiadasz Aradeshowi? Dexter, Peter: wchodzicie do środka czy czekacie przed budynkiem? Matt: zostajesz u Razlo czy idziesz za resztą?**
+
+--- TURA 37 ---
+Deklaracje: Dexter McFrog: -Zdaje się, że Paul jest w środku - mówię do Petera. - Wchodzisz? Ja poczekam na zewnątrz, rozejrzę się. W gadce i tak się nie przydam.; Matt: "Dobra zrozumiałem, już wydupcam" - rzucam do medyka i wychodzę za resztą. Na placu rozglądam się dookoła. Może warto przemyśleć jakiś plan ucieczki na wypadek gdyby spotkanie z wodzem, czy kim on tu dla nich jest, poszło jak nasze wcześniejsze przygody. Czyli chujowo.; Paul Olbinson: Spoglądam w okół siebie czy nikt nie patrzy i podciągam rękaw ukazując swojego pip-boya; Peter_Łolker: (wybór drużyny) Czekam z Dexterem przed chatą, dyskretnie pilnując ukrytej pod kurtką broni i obserwując strażników.
+Dexter zatrzymuje się na zewnątrz i kiwa głową w stronę Petera: – Zdaje się, że Paul jest w środku. Wchodzisz? Ja poczekam na zewnątrz, rozejrzę się. W gadce i tak się nie przydam. Zostaje na uboczu, czujnie omiatając plac wzrokiem.
+
+Matt klnie pod nosem na medyka, zbiera manatki i wyłazi na zewnątrz, dołączając do reszty. Szuka wzrokiem dróg ucieczki, ale wysoki mur z suszonej gliny, ciasno zbite chaty i uzbrojeni strażnicy na jedynej bramie gaszą wszelkie nadzieje na szybką ewakuację – osada to pieprzona pułapka.
+
+Wewnątrz Paul rozgląda się dyskretnie i podciąga rękaw, ukazując Aradeshowi masywną obudowę Pip-Boya. Przywódca zamiera, a w jego oczach wrogość ustępuje miejsca głębokiemu zaskoczeniu. – Krypta... Więc to prawda. Wasi przodkowie i nasi wyszli z tego samego podziemnego świata – mówi z namysłem starszyzna, opuszczając dłonie na blat. – Dharma uczy, że prawda oczyszcza ścieżkę. Wybacz chłód, ale pustkowia nie wybaczają naiwności. Czego szukacie w Shady Sands?
+
+Przed chatą Peter dyskretnie poprawia ukrytą pod kurtką broń, zerkając na strażników, którzy nie zauważają jego nerwowego ruchu.
+
+**Paul: co mówisz Aradeshowi o module wodnym? Dexter, Matt, Peter: czekacie dalej czy dołączacie do rozmowy?**
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Aradesh czuje głęboki szacunek i nostalgię wobec technologii Krypty – szczera prośba o pomoc w sprawie modułu zyska jego poparcie.
+
+--- TURA 38 ---
+Deklaracje: Paul Olbinson: Wybieram okazję w rozmowie; Dexter McFrog: Rozglądam się po okolicy, szukając jakichś ciekawych miejsc, sklepów, baru. BAR. Tak, trzeba by zapchać czymś kichę, bo w brzuchu zaczyna burczeć.; Matt: Skoro nie ma jak uciec, to trzeba się chwilę tu rozgościć. Rozglądam się po okolicy, szukam wzrokiem czegoś co wygląda jak jakaś knajpa lub bar. Jestem głodny i wypiłbym też coś mocniejszego. Spotykam się wzrokiem z Dexterem, chyba znalazłem kompana do tych mini poszukiwań; Peter_Łolker: (wybór drużyny) Zostaję na zewnątrz i dołączam do Matta i Dextera, pomagając im rozejrzeć się po osadzie za jedzeniem i barem.
+Dexter rozgląda się po glinianych chatach w poszukiwaniu szyldu lub gwaru knajpy, ale widzi jedynie milczące, zamknięte domostwa i ponure gęby wieśniaków. Matt, trzymając się za świeżo zszyty bok, próbuje zlokalizować jakiekolwiek źródło gorzały i strawy, lecz błądząc wzrokiem po brudnych zaułkach, trafia tylko na smród nawozu z zagrody braminów i chłodne spojrzenia strażników pilnujących porządku.
+
+W chacie wodza Paul wykłada karty na stół. Otwarcie mówi o awarii modułu oczyszczania wody w Krypcie 13 i widmie powolnej śmierci setek ludzi. Aradesh słucha w skupieniu, a jego rysy łagodnieją pod wpływem prawdy. – Znamy ból utraty – odpowiada cicho przywódca. – Nasi ojcowie opuścili Kryptę 15, gdy ta umarła. Jeśli moduł gdzieś jeszcze istnieje, to w jej ruinach na wschodzie. Pomogę wam, ale Shady Sands krwawi. Radskorpiony wybijają nasze stada, a jad zabija w męczarniach. Zgładźcie te bestie w ich leżu, a dam wam przewodnika i zapasy na drogę do Krypty 15.
+
+Na zewnątrz Peter baczniej lustruje okolicę i wreszcie zauważa niewielką szopę z dymiącym paleniskiem i ławkami, przed którą najemnik w skórzanym pancerzu popija mętną lurę.
+
+**Paul: zgadzasz się na układ Aradesha? Dexter, Matt, Peter: wchodzicie do garkuchni z najemnikiem czy wracacie do Paula?**
+
+🏆 Zyskanie zaufania Aradesha i zdobycie namiaru na moduł wodny w Krypcie 15: drużyna dostaje 250 XP
+
+--- TURA 39 ---
+Deklaracje: Paul Olbinson: Zgadzam się na zaproponowane zadanie. Musimy się dostać do tej krypty. To aktualnie nasz jedyny trop; Peter_Łolker: (wybór drużyny) Wskazuję chłopakom garkuchnię i idę tam z nimi wybadać samotnego najemnika.
+Dexter i Matt czekają w milczeniu na placu, a chłodny wiatr pustkowi miesza się ze smrodem nawozu braminów. 
+
+W glinianej chacie Paul Olbinson bez wahania przyjmuje warunki przywódcy. – Zgadzam się. Musimy dostać się do tej Krypty, to nasz jedyny trop – mówi twardo. Aradesh kiwa z powagą głową. – Niech Dharma ci sprzyja. Gdy oczyścicie jaskinie ze skorpionów, strażnicy przy bramie zwrócą wam broń, a mój człowiek poprowadzi was na wschód.
+
+Na zewnątrz Peter wskazuje towarzyszom dymiącą szopę. Ruszają ku garkuchni, gdzie przy sfatygowanym stole siedzi samotny najemnik w skórzanym pancerzu, czyszcząc lufę obrzyna. Peter przysiada się i próbuje zagaić rozmowę o tutejszych zwyczajach, lecz wychodzi to sztywno i niezręcznie. Mężczyzna unosi wzrok, mierząc go lodowatym spojrzeniem przekrwionych oczu. – Nie szukam kumpli do pogaduszek, żółtodziobie – warczy szorstko najemnik, nie wypuszczając broni z dłoni. – Nazywam się Ian. Jeśli nie stawiasz kolejki, to zjeżdżaj stąd, nim stracę cierpliwość.
+
+**Paul: dołączasz do reszty na placu? Dexter, Matt, Peter: jak reagujecie na opryskliwego najemnika Iana?**
+
+💬 **Okazje w rozmowie:**
+• Matt [Nauka 56%]: Po zapachu mętnego bimbru Iana poznajesz prymitywny destylat z kukurydzy o potężnym stężeniu fuzli – facet ma łeb z żelaza, skoro pije to bez zmrużenia oka.
+
+--- TURA 40 ---
+Deklaracje: Paul Olbinson: Sugeruję przywódcy wioski, że potrzebujemy naszą broń do wykonania zadania i chcę aby strażnicy nam ją zwrócili. Wracam do reszty ekipy i przekazuję im co ustaliłem z przywódcą wioski. Wspominam również, że musiałem wyjawić prawdę, że jesteśmy z krypty ale proponuję aby dalej to ukrywać w tajemnicy przed wszystkimi pozostałymi
+⚔️ Kolejka Inicjatywy: ✅ **Paul Olbinson** (Ini 14, 7 PA) → ⏳ **Peter_Łolker** (Ini 10, 7 PA)
+Dexter i Matt trzymają się z tyłu w dusznej garkuchni, uważnie obserwując naburmuszonego Iana i dymiący gar z nieokreśloną breją. Paul tymczasem bierze Aradesha na słowo w jego chacie. – Idziemy prosto w paszczę skorpionów, a wy trzymacie naszą broń pod kluczem? Bez niej jesteśmy tylko mięsem armatnim – rzuca twardo Olbinson. Starszyzna wzdycha ciężko, ale potakuje i macha do Setha przy wejściu: – Masz rację. Weźcie swój rynsztunek z bramy, nim wyruszycie. Gdy Paul dociera do szopy i dopada towarzyszy, zniża głos do szeptu: – Mamy układ na skorpiony i namiary na Kryptę 15. Musiałem pokazać Pip-Boya i powiedzieć Aradeshowi skąd jesteśmy, ale reszcie wioski ani słowa. Strażnicy oddadzą broń. Zanim Peter zdąży odpowiedzieć, Ian odstawia kubek na stół z głośnym stukotem. – Półgłówki z Krypty, tak? – parska najemnik, spluwając pod nogi Paula. – Jeśli idziecie do leża tych przerośniętych robali, sami tam zdechniecie. Zapłaćcie mi sto kapsli, a pójdę z wami robić za tarczę. Co wy na to?
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Ian jest zgorzkniały i znudzony tutejszą wegetacją – jeśli zaoferujecie mu udział w łupach lub trochę gorzały, może opuścić cenę za swoje usługi.
+
+--- TURA 41 ---
+Deklaracje: Paul Olbinson: Zgadzam się na propozycję Iana ale próbuję się z nim targować. Wspominam,. że w okolicy i tak się nic ciekawszego nie wydarzy niż oglądanie jak wysycha gówno na słońcu a z nami dostanie kopa adrenaliny, jakiej mu brakuje
+Dexter i Matt stoją w milczeniu przy wejściu do garkuchni, trzymając się na uboczu i bacznie lustrując otoczenie. Paul zbliża się do sfatygowanego stołu najemnika, rozkłada ręce i próbuje handlowego sprytu:
+– Ian, co ty tu robisz? W tej dziurze jedyną rozrywką jest patrzenie, jak krowie łajno wysycha na słońcu. Z nami dostaniesz krew, ołów i kopa adrenaliny, za którym tęsknisz. Zejdź z ceny, a zyskasz kompanów, nie tylko zlecenie.
+
+Najemnik prycha pogardliwie, a z jego ust bucha odór taniego bimbru. Powoli przesuwa dłonią po wyślizganej kolbie obrzyna i mierzy Paula lodowatym, zmęczonym wzrokiem.
+– Adrenaliny? – Ian parska szorstkim, chrapliwym śmiechem. – Chłopcze, adrenalina nie napełnia żołądka ani nie kupuje amunicji. Gówno mnie obchodzą wasze podniosłe przemowy. Sto kapsli na stół, z góry, albo radźcie sobie z robalami sami. Nie mam zamiaru nadstawiać karku za darmo dla bandy żółtodziobów w niebieskich gaciach.
+
+Peter stoi krok za Paulem, czując ciężar ukrytego pod kurtką pistoletu, podczas gdy Ian czeka na brzęk monet.
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Ian jest zacięty w kwestii zapłaty, ale jeśli nie kapsle, to może twardy podział fantów ze zbrojowni Krypty 15 przekona go do ustępstwa.
+
+--- TURA 42 ---
+Deklaracje: Matt: "Dobra, zrzutka po 25 kapsli i niech idzie z nami, przyda się" rzucam do towarzyszy. Nie mam zamiaru dzielić się łupami.
+Dexter milczy w cieniu drewnianych bali garkuchni, nie wtrącając się do rozmowy i zachowując dystans.
+
+Matt wychodzi przed szereg, trzymając dłoń na opatrzonym boku. Spogląda twardo na Iana, po czym odwraca się do reszty i rzuca szorstko:
+– Dobra, zrzutka po dwadzieścia pięć kapsli i niech idzie z nami, przyda się. Nie mam zamiaru dzielić się łupami.
+
+Najemnik prycha, opierając dłonie na zakrwawionym stole i mierząc inżyniera chłodnym, kpiącym wzrokiem. Szczerzy pożółkłe zęby w złośliwym uśmiechu.
+– Dzielić łupami? – Ian parska prosto w twarz Matta, aż czuć kwaśny odór bimbru. – Chłopcze, jedyne, czym się podzielicie w jaskini bez kogoś, kto potrafi strzelać, to własne flaki na ogonach skorpionów. Kapsle na stół, cała stówa z góry, albo radźcie sobie sami.
+
+Paul i Peter wciąż stoją obok, czekając na reakcję na propozycję składki. W garkuchni zapada ciężka cisza, a Ian czeka na brzęk monet, nie opuszczając lufy opartego o kolano obrzyna.
+
+--- TURA 43 ---
+Deklaracje: Matt: "chłopcznij mi jeszcze raz to wypierdolę Ci w kły" rzucam do Iana patrząc mu w oczy, dzisiejszy dzień przetyrał mnie tak, że mi wszystko jedno. Jeden wpierdol więcej nie robi mi różnicy. "Bierzesz hajs uniesiesz z nami czy nadal będziesz zgrywał kozaka i tylko pierdolil pod nosem?"
+Dexter stoi bez ruchu w cieniu krokwi, osłaniając tyły i nie mieszając się do pyskówki.
+
+Matt, z pulsującym bólem w świeżo zaszytym boku i zszarganymi do granic nerwami, doskakuje do stołu. Wbija wściekłe spojrzenie prosto w przekrwione ślepia najemnika.
+– Chłopcznij mi jeszcze raz, to wypierdolę ci w kły! – warczy z furią inżynier, pochylając się nad blatem. – Bierzesz hajs i idziesz z nami, czy nadal będziesz zgrywał kozaka i tylko pierdolił pod nosem?!
+
+Ian ani drgnie. W jego oczach zapala się morderczy, zimny błysk zaprawionego w bojach sukinsyna. Powolnym, celowym ruchem unosi lufę obrzyna o cal w górę, mierząc prosto w brzuch Matta. Kciuk najemnika ze złowrogim szczękiem odciąga kurek.
+– Jeszcze jedno słowo, kurduplu, a wywlokę ci flaki przez te świeże szwy – cedzi przez zaciśnięte zęby, a w szopie robi się lodowato. – Nikogo nie obchodzi twój zły dzień. Sto kapsli na blat od całej waszej zgrai, albo odstrzelę ci łeb i sam wezmę to, co macie po kieszeniach.
+
+Paul i Peter zamierają – lufa Iana dzieli centymetry od bebechów Matta, a w garkuchni unosi się zapach prochu i śmierci.
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Ian jest o krok od pociągnięcia za spust – tylko natychmiastowe rzucenie kapsli na stół rozładuje tę rzeźnię.
+
+--- TURA 44 ---
+Deklaracje: Matt: Czując od gościa ten fetor kukurydzianego bimbru, stawiam wszystko na to, że gość jest napruty do granic możliwości. Nie myśli trzeźwo, stawiam więc wszystko na jedną karte. Lewą ręka chwytam go szybko za lufę obrzyna i odciągam ją na zewnątrz od siebie, a prawą szybkim prostym uderzam go z całej siły w twarz
+Dexter zamiera w napięciu, kalkulując szanse, podczas gdy Matt stawia wszystko na jedną kartę. Zanim inżynier zdoła chwycić za stal, Ian reaguje zwierzęcym odruchem weterana. Grzmot wystrzału obrzyna rozrywa duszne powietrze garkuchni. Chmura śrutu i płonącego prochu uderza rykoszetem w bok Matta, rozrywając świeże szwy od Razlo na strzępy. Fala palącego bólu zwala inżyniera z nóg, a krew momentalnie zalewa mu ubranie, tryskając gęstymi strugami na ubitą ziemię. Oślepiony męką i furzą, Matt rzuca się do przodu i wyprowadza dwa rozpaczliwe ciosy pięścią, ale pijany najemnik bez trudu unika obu zamachów, odchylając się z kpiącym uśmieszkiem na zarośniętej gębie. Krew pulsuje z rany inżyniera, odbierając mu siły z każdą sekundą. Paul i Peter stoją jak wmurowani, podczas gdy Ian odrzuca dymiącą łuskę i cofa się o pół kroku, gotów do ponownego załadowania broni lub zatłuczenia Matta kolbą.
+
+--- TURA 45 ---
+Deklaracje: Matt: Nabuzowany adrenaliną nie skupiam się na bólu. Chwytam za moją rurkę której mi nie odebrano, doskakuje do Iana skracając dystans i uderzam nią mocno od boku celując w ręce najemnika by wybić mu z ręki broń
+Dexter zamiera w napięciu, obserwując rozwój rzezi i nie wykonując gwałtownego ruchu. Zbroczony posoką Matt ignoruje rozrywający ból w podbrzuszu. Z furią godną wściekłego bramina wyciąga zza pasa zardzewiałą rurę i rusza do zwarcia. Pierwsze uderzenie ześlizguje się po przedramieniu najemnika ze stłumionym brzękiem, ale poprawka z zamachu łamie żebra Iana – kość chrupie głośno pod skorodowanym żelastwem, a z ust twardziela wylatuje krwawy skrzep. Ian nie daje się jednak rozbroić. Z dzikim warknięciem wyprowadza potężne uderzenie kolbą obrzyna prosto w odsłonięty, poszarpany bok inżyniera. Cios druzgocze tkanki, zmuszając Matta do zduszonego wrzasku, gdy kolejna fala ciemnoczerwonej posoki chlusnęła na klepisko garkuchni. Paul i Peter stoją jak sparaliżowani, podczas gdy ranny najemnik chwieje się na nogach, wciąż kurczowo zaciskając palce na strzelbie. Z zewnątrz dobiegają już ciężkie, pospieszne kroki strażników Aradesha, zaalarmowanych hukiem.
+
+--- TURA 46 ---
+Deklaracje: Matt: "o tym kurwo" Wiem, że od tego zależy w tym momencie moje życie, więc zbieram się szybko do kupy, ignoruje ból i rzucam w Iana rurką zmuszając go do uniku i od razu biegnę w jego stronę rzucając mu się dłońmi za szyję. Mam zamiar go udusić lub przynajmniej wbić palce w oczy. Nawet jeśli mam tu zginąć, to przynajmniej będę ostatnią osobą którą widział nim stracił wzrok.
+Dexter nie rusza się z miejsca, chłodno analizując szanse i trzymając się na uboczu.
+
+– O tym, kurwo! – wrzeszczy Matt, rzucając na szalę resztki sił. Ignorując rwący ból w rozerwanym boku, z furią ciska zardzewiałą rurą w łeb Iana. Ciężkie żelastwo trafia najemnika prosto w skroń, rozcinając skórę do kości i odrzucając go w tył. Ian klnie plugawie, plując krwią, a rura z głuchym brzękiem toczy się w kąt klepiska. Matt natychmiast rzuca się do przodu, by wbić palce w gałki oczne weterana, lecz gwałtowny skurcz mięśni i krzepnący wreszcie pod szwami skrzep zatrzymują go w pół kroku – krwotok ustaje, ale cenne sekundy uciekają.
+
+Paul i Peter trzymają się z tyłu, ubezpieczając plecy towarzysza, lecz czas na solowy pojedynek dobiegł końca. Drzwi garkuchni wylatują z zawiasów pod uderzeniem buta. Do zadymionej izby wpada dwóch strażników Aradesha z wycelowanymi w was karabinami powtarzalnymi, a za nimi pojawia się wściekła Tandi. Ian, z broczącą krwią głową i obrzynem w garści, chwieje się pod ścianą. Zrobiło się cholernie ciasno.
+
+--- TURA 47 ---
+Deklaracje: Matt: Patrzę na strażników i Tandi którzy wpadli do pomieszczenia z hukiem. Unoszę powoli dłonie do góry aby lekko uspokoić sytuację. 
+"Chyba możemy na tym zakończyć i uznać remis? Co Ian?" Rzucam patrząc kątem oka na najemnika licząc na to, że ten napruty gbur nie będzie chciał plamić sowjego honoru tym, że musieli mu pomagać w walce przeciwko rannemu huderlakowi. "Mała sprzeczka dorosłych chłopów przy barze hehe" rzucam do Tandi "to się już nie powtórzy" dodaję
+Dexter stoi nieruchomo, czujnie mierząc wzrokiem lufy strażników i nie wykonując żadnego gwałtownego ruchu. Matt, ociekający krwią i potem, powoli unosi otwarte dłonie, krzywiąc się z bólu po rozerwaniu świeżych szwów. 
+
+– Chyba możemy na tym zakończyć i uznać remis? Co, Ian? – cedzi przez zęby, rzucając okiem na najemnika, po czym zwraca się do córki przywódcy: – Mała sprzeczka dorosłych chłopów przy barze, hehe... To się już nie powtórzy.
+
+Jednak z marną retoryką i zakrwawioną gębą Matt brzmi żałośnie, a nie ugodowo. Tandi patrzy na niego z czystym obrzydzeniem, a dwaj strażnicy z chrzęstem naciągają zamki karabinów, celując prosto w pierś inżyniera. Ian parska krwawym skrzepem na ubitą ziemię, ociera rozbitą skroń i szczerzy pożółkłe kły, unosząc obrzyn.
+
+– Remis, ty mała szmato? – warczy Ian chrapliwie. – Zaraz ci, kurwa, pokażę remis!
+
+– Ani kroku, żaden z was! – uderza ostry, lodowaty głos Tandi. Dziewczyna celuje z pistoletu prosto między oczy Matta. – Dość tego gówna. Rzućcie żelastwo na ziemię i na kolana, albo każę was tu podziurawić jak zepsute miechy na wodę. Ruch!
+
+--- TURA 48 ---
+Deklaracje: Matt: Chłodna inżynierska kalkulacja mówi mi, że w tym wypadku najlepszym rozwiązaniem będzie zamknięcie już mordy i wykonywanie poleceń. Siadam na dupie jak pani kazała
+Dexter stoi nieruchomo jak głaz przy filarze, chłodno analizując pole rażenia i nie prowokując strażników ani jednym drgnięciem mięśni.
+
+Matt, widząc wymierzone w siebie lufy i czując, jak po nogawkach spływa mu lepka posoka z poszarpanego boku, gasi resztki bojowego szału. Zamiast kolejnego skoku na oślep, inżynier bez słowa kłapnięcia kłami opada ciężko na zakrwawione klepisko. Siada na tyłku z uniesionymi dłońmi, a z jego ust wydobywa się tylko ciężki, zduszony świst.
+
+Paul i Peter trzymają się z tyłu, a ten drugi odruchowo napina mięśnie, czując pod połami kurtki ukryte żelastwo pistoletu. Ian chwieje się pod ścianą, pluje na ziemię gęstą krwią z pękniętych warg i powoli opuszcza lufy obrzyna ku ziemi, choć w jego przekrwionych ślepiach wciąż tli się czysta nienawiść.
+
+– Mądra decyzja, przybłędo – cedzi Tandi, nie opuszczając pistoletu wycelowanego w Matta. Strażnicy podchodzą o krok bliżej, blokując wszelkie wyjścia z garkuchni. – Złóżcie ręce na karku. Ojciec zdecyduje, czy skończycie pod murem za wszczynanie burd, czy jeszcze do czegoś się przydacie.
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Tandi jest wściekła, ale nie wydała jeszcze rozkazu do egzekucji – powołanie się na umowę z Aradeshem w sprawie radskorpionów może uratować wam skórę.
+
+--- TURA 49 ---
+Deklaracje: Matt: Zakładam ręce za głowę. "Zaprowadź mnie więc, ale reszta nie ma z tym nic wspólnego"
+Dexter nie wykonuje gwałtownych ruchów, opierając się o ścianę i trzymając ręce na widoku, by nie dać strażnikom pretekstu do otwarcia ognia.
+
+Matt posłusznie splata palce na karku, kuli się na zakrwawionej ziemi i rzuca przez zaciśnięte zęby:
+– Zaprowadź mnie więc, ale reszta nie ma z tym nic wspólnego.
+
+Tandi parska suchym, jadowitym śmiechem, ani na jotę nie opuszczając lufy pistoletu. Słowa pokiereszowanego inżyniera nie robią na niej najmniejszego wrażenia.
+– O tym, kto ma z tym cokolwiek wspólnego, zdecyduje mój ojciec, a nie ty, obwiesiu – ucina lodowato dziewczyna. – Przetrzepać ich. Jeśli znajdziecie choćby zardzewiały gwóźdź poza depozytem, zrobimy z nich sito.
+
+Paul i Peter zamierają. Jeden ze strażników doskakuje do Matta, wbijając mu kolbę karabinu w łopatkę i zmuszając do gleby, podczas gdy drugi zbliża się bezpośrednio do Petera, wyciągając łapska w stronę jego spiętej kurtki, pod którą spoczywa ukryty pistolet 10 mm. Ian charczy pod ścianą, z trudem łapiąc oddech i wypluwając na klepisko ząb wraz z gęstą posoką.
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Tandi dba o reputację ojca – natychmiastowe odwołanie się do osobistej przysięgi złożonej Aradeshowi może wstrzymać brutalną rewizję Petera.
+
+--- TURA 50 ---
+Deklaracje: Paul Olbinson: Tandi, twój tata powierzył nam misję, którą chcemy wykonać. Sytuację masz pod kontrolą. To była zwykła sprzeczka dwóch charakterów. Może kiedyś to zakończą między sobą ale na pewno nie tu. Pozwól nam zabrać nasze graty i się wynosimy zrobić to co mamy; Matt: Postanawiam się więcej nie odzywać w tej zapiziałej dziurze.
+Dexter stoi nieruchomo pod ścianą, kontrolując każdy oddech i nie prowokując wiszącej w powietrzu rzezi. Leżący na klepisku Matt zaciska zęby, milcząc jak grób, byle tylko nie ściągnąć na siebie kolejnej salwy ołowiu. Wtedy wkracza Paul. Z absolutnym spokojem patrzy w lufę Tandi i rzuca twardo: „Tandi, twój tata powierzył nam misję, którą chcemy wykonać. Sytuację masz pod kontrolą. To była zwykła sprzeczka dwóch charakterów. Może kiedyś to zakończą między sobą, ale na pewno nie tu. Pozwól nam zabrać nasze graty i się wynosimy zrobić to, co mamy”. Dziewczyna mruży oczy, analizując słowa naukowca. Wizja wytępienia radskorpionów i wierność umowie Aradesha biorą górę nad furią. Machnięciem lufy powstrzymuje strażnika, którego palce już sięgały pod poły kurtki Petera. Peter zamiera, wciąż czując chłód ukrytej dziesiątki na żebrach. Ian charczy w kącie, plując skrzepem i nie protestuje. „Wstawać, wszyscy” – syczy Tandi, chowając broń. „Idziecie prosto pod bramę po depozyt, a potem na pustkowia. Jeśli zobaczymy was tu znowu przed wybiciem skorpionów, nakarmimy was ołowiem”.
+
+🏆 Zażegnanie krwawej eskalacji w garkuchni i ocalenie ukrytej broni Petera dzięki dyplomacji: drużyna dostaje 100 XP
+
+--- TURA 51 ---
+Deklaracje: Matt: Podnoszę się zgodnie z poleceniem i ruszam; Paul Olbinson: Ruszam do bramy
+Dexter trzyma się krok z tyłu, uważnie filmując nerwowe ruchy eskorty i kontrolując sytuację bez zbędnych słów. Matt, tłumiąc pulsujący ból w poszarpanym boku, dźwiga się ciężko z klepiska garkuchni. Ociekając potem i krwią, rusza przed siebie powolnym, ostrożnym krokiem pod lufami strażników. Paul natychmiast dołącza do pochodu, kierując się prosto ku wyjściu z osady, podczas gdy Peter osłania ich tyły, wciąż pilnując, by ukryta pod kurtką broń nie zdradziła się przy marszu. Strażnicy prowadzą was głównym traktem osady prosto pod potężne wrota ze złomu i ubitej ziemi. Przy barykadzie dowódca warty sięga do drewnianej skrzyni depozytowej. Z głuchym brzękiem żelastwa oddaje Mattowi i Paulowi ich pistolety 10 mm. Ian zostaje z tyłu w garkuchni, charcząc z połamanymi żebrami. Brama Shady Sands skrzypi przeraźliwie, otwierając się ku jałowym, spękanym pustkowiom. Na zewnątrz czeka Seth – zwiadowca z włócznią i zaciętą miną, gotów zaprowadzić was do jaskiń radskorpionów.
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Seth jest nieufny wobec obcych, ale perspektywa ocalenia stad braminów przed jadem skorpionów może skłonić go do podzielenia się wiedzą o słabych punktach bestii.
+
+--- TURA 52 ---
+Deklaracje: Matt: "A bronie naszych kolegów? " Wskazuje strażnikowi Dextera i Petera; Paul Olbinson: Skiwam głową że popieram Matta
+Dexter stoi bez ruchu, chłodno sondując wzrokiem zacięte gęby strażników pilnujących przejścia. Matt, wciąż krwawiący pod prowizorycznym opatrunkiem, wskazuje palcem na Dextera i Petera, rzucając opryskliwie ku warcie: „A bronie naszych kolegów?”. Paul natychmiast potakuje głową, usiłując poprzeć towarzysza, lecz Peter milczy jak zaklęty, czując ciężar ukrytego pod kurtką pistoletu. Dowódca warty prycha szyderczo, spluwając pod buty inżyniera gęstą śliną zmieszaną z pyłem. „Głuchy jesteś, pokurczu? Dostaliście z powrotem to, co oddaliście przy szosie. Skrzynia jest pusta, a my nie rozdajemy żelastwa na piękne oczy obwiesiów” – warczy strażnik, przeładowując z głośnym trzaskiem karabin. Seth, stojący kilka kroków dalej na spękanym pustkowiu, wbija grot włóczni w suchy piach i rzuca ponuro: „Koniec tego szczekania. Jeśli idziecie do leża radskorpionów, ruszajcie tyłki za mną. Te bydlaki nie będą czekać, aż skończycie ujadać pod bramą, a krew z boku tego łapserdaka zwabi je z mili”. Przewodnik obraca się na pięcie i rusza ku kamienistym wzgórzom.
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Seth nie ma cierpliwości do kłótni o sprzęt, ale okazanie szacunku dla jego wiedzy o tropieniu może sprawić, że ostrzeże was przed zasadzkami w jaskini.
+
+--- TURA 53 ---
+Deklaracje: Matt: Zagryzam zęby aby nie odpowiadać już na obelgi. Mam już powyżej uszu obrażania mnie na każdym kroku oraz okradania nas z sprzętu. Rana zagoiła się już dzięki stimpakowi. Siadam na najbliższym większym kamieniu, odkręcam kanister z wodą i zmywam z siebie resztki krwi nie zużywając więcej wody niż to wymagane. Jeśli jej zapach ma cokolwiek zwabić, to nie ma co ryzykować. Po wszystkim zakręcam baniak, wstaje i zgłaszam gotowość do dalszej drogi.; Dexter McFrog: Zajebiście - myślę - nie dość, że nic nie zjadłem, to na dodatek idę walczyć z radskorpionami z nożem w ręku.
+-Pojebało cię, Matt? - zwracam się do kompana - Co to kurwa było?
+Nie oczekując odpowiedzi przeklinam jeszcze pod nosem fakt, że miałem się cofnąć do medyka po antidotum. Ale teraz wszystko na nic. Mam nadzieję, że jednak nie okaże się potrzebne.
+Dexter mierzy Matta lodowatym, morderczym spojrzeniem, ściskając rękojeść noża tak mocno, aż bieleją mu kłykcie. – Pojebało cię, Matt? Co to kurwa było? – warczy przez zęby, klnąc pod nosem na utraconą szansę zdobycia antidotum od Razlo. Matt nawet nie zaszczyca go ripostą. Dysząc ciężko, opada na poszarpany głaz, odkręca zardzewiałą nakrętkę kanistra i oszczędną strużką wody zmywa z brzucha zaschniętą posokę zmieszaną z prochem strzelniczym. Choć postrzał po obrzynie zamknął się po stimpaku w siną, pulsującą bliznę, każdy gwałtowniejszy ruch pali żywym ogniem. Paul i Peter milcząco formują szyk za plecami inżyniera, gdy ten zakręca baniak i staje na równe nogi. Seth zatrzymuje się na grzbiecie wydmy, spoglądając wstecz z pogardą wymalowaną na ogorzałej gębie. – Zbierać się, albo zostawię was sępom – rzuca zwiadowca, wskazując grotem włóczni na poszarpane szczeliny w pobliskich skałach, skąd wiatr niesie mdlący odór zgnilizny i piżma. Ciemny otwór jaskini ziewa przed wami niczym otwarta mogiła.
+
+💬 **Okazje w rozmowie:**
+• Dexter [Percepcja 7]: W piachu przed wejściem do jaskini widać głębokie, trójkątne bruzdy – pancerze tych bydląt muszą mieć co najmniej metr szerokości.
+
+--- TURA 54 ---
+Deklaracje: Dexter McFrog: Wykorzystuję okazję. Zerkam w piach, w których dostrzegam bruzdy i zaniepokojony dzielę się spostrzeżeniem z kompanami.; Matt: Daje swój pistolet Dexterowi, mu się bardziej przyda. "Trzymaj, mój odzyskamy później".
+Dexter przykuca przy spękanej skale i wskazuje palcem głębokie, wyryte w pyle bruzdy. – Patrzcie na to. Te skurwiele mają z metr szerokości w barach – rzuca ponuro, mierząc wzrokiem czarną gardziel jaskini. Chwilę później Matt podchodzi do niego, ignorując rwący ból w zszytym boku, i bez wahania wciska mu w dłoń swój pistolet 10 mm. – Trzymaj, mój odzyskamy później – cedzi chłodno inżynier. Zaskoczony Dexter zaciska palce na ciężkim, stalowym szkielecie broni, gotów do strzału. Paul i Peter trzymają się tuż za nimi, lufami asekurując wejście, z którego bucha smród padliny i siarki. Zwiadowca Seth parska drwiąco, wbijając drzewce włóczni w piach: – Koniec narady, bohaterzy z Krypty. W środku jest ich całe gniazdo. Jeśli nie wybijecie ich do nogi, Shady Sands po prostu zamknie bramy, a wy zdechniecie tu z pragnienia. Ruszacie pierwsi albo spadam stąd. Z ciemności dobiega głośne, chitynowe klekotanie i chrzęst szczypiec miażdżących kość.
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: Seth maskuje nerwowość opryskliwością – zażądanie od niego zapasowej flary lub pochodni przed wejściem w mrok może wyrównać wasze szanse.
+
+--- TURA 55 ---
+Deklaracje: Dexter McFrog: -Całe gniazdo, czyli? Ile tego może tam być? - pytam Setha.; Paul Olbinson: Seth miałeś być naszym przewodnikiem to nas prowadź. Znasz te jaskinie lepiej niż my. Poza tym w tym mroku nic nie zobaczymy; Matt: Nie odzywam się, ale mam nieodparte wrażenie, że to kolejny gość z tej osady który chce nas oszukać. Najpierw okradają nas z broni. Potem dają przewodnika który jest bezużyteczny. Wysyłają nas na misje samobójczą w sumie po co? Najlepszym rozwiązaniem byłoby złupienie tego człowieka i pójście dalej, nie mamy szans z tymi bestiami. "Panowie, możemy pogadać na osobności?" Rzucam do towarzyszy
+Dexter staje przed otworem jaskini, ściskając odzyskany pistolet, i rzuca twardo w stronę Setha: – Całe gniazdo, czyli? Ile tego może tam być?
+
+Zwiadowca prycha z pogardą, spluwając pod nogi. Matt cofa się o pół kroku, zaciskając dłonie w pięści. Zżera go wściekłość na upokorzenia w osadzie i brak zaufania do tubylca. – Panowie, możemy pogadać na osobności? – rzuca cicho przez zęby ku towarzyszom, czując, że idą wprost pod kleszcze rzezi.
+
+Nim jednak padnie odpowiedź, Paul wtrąca się ze swoim dyplomatycznym tonem: – Seth, miałeś być naszym przewodnikiem, to nas prowadź. Znasz te jaskinie lepiej niż my. Poza tym w tym mroku nic nie zobaczymy.
+
+Seth nie daje się podejść. Uśmiecha się drapieżnie, blokując włócznią trakt powrotny. – Prowadziłem was po pustyni, głąbie, a nie po norach. Aradesh kazał wam to wybić, nie mnie. Nie mam pochodni na zbyciu, a do tego grobu sam nie wlezę. Albo wchodzicie, albo wracacie ze mną jako tchórze bez prawa wstępu do osady.
+
+Peter trzyma pistolet w pogotowiu, osłaniając tyły. Z wnętrza pieczary narasta chrzęst pancerzy – coś olbrzymiego zwietrzyło ludzi przy wejściu.
+
+💬 **Okazje w rozmowie:**
+• Dexter [Percepcja 7]: z głębi jaskini nie dobiega żaden ludzki głos, a jedynie echa żerowania – potwory ściągają w stronę wejścia za zapachem potu i prochu.
+
+--- TURA 56 ---
+Deklaracje: Matt: Ten gość jest bezuzyteczny. I wkurwiający. Jego włócznia przyda się nam bardziej niż on. Mozemy go ograbić, jego zostawić tu na pożarcie i ruszyć dalej. W osadzie nam i tak nie pomogą nawet jak wykonamy zadanie, jestem tego pewien. Patrzę to na Dextera, to na Petera licząc, że któryś z nich dojdzie do tych samych wniosków co ja. Obaj mają broń i mogą to ogarnąć.; Dexter McFrog: Wyczuwając zagrożenie dochodzące z jaskini z chęcią przystaję na propozycję Matta, mimo całej niechęci do niego po akcji w Shady Sands, i odchodzę z nim na bok. Słucham co ma do powiedzenia. Po wysłuchaniu odpowiadam:
+-Mam lepszy pomysł. Możemy go ograbić i wykorzystać jako przynętę i wabik przeciw skorpionom. I jednak tam wejść i zrobić porządek, jakkolwiek pojebanie to brzmi. - Kieruję wzrok na jaskinię i z powrotem na Matta. - Pomyśl. Jak w Shady Sands odkryją jego zwłoki, a naszych tam nie będzie to będą nas ścigać, myślę że nie odpuszczą. Paul, Pete? Co sądzicie?; Paul Olbinson: Wódz wioski ma nam wskazać kierunek do Krypty z której pochodzi a tam powinien być czip którego szukamy. To nasz jedyny trop, masz inny pomysł?
+Dexter odciąga Matta za skalny uskok, ale w nerwach potyka się o rumosz – głośny chrzęst kamieni niesie się echem po rozpadlinie, zdradzając ich pozycję. Ściskając pistolet, rzuca chłodno: „Mam lepszy pomysł. Możemy go ograbić i wykorzystać jako przynętę i wabik przeciw skorpionom. I jednak tam wejść i zrobić porządek. Jak w Shady Sands odkryją jego zwłoki, a naszych tam nie będzie, to będą nas ścigać. Paul, Pete? Co sądzicie?”. Matt syczy przez zaciśnięte zęby: „Ten gość jest bezużyteczny. I wkurwiający. Jego włócznia przyda się nam bardziej niż on. Możemy go ograbić, zostawić tu na pożarcie i ruszyć dalej. W osadzie nam i tak nie pomogą”. Paul natychmiast ucina bunt rzeczowym tonem: „Wódz wioski ma nam wskazać kierunek do Krypty, z której pochodzi, a tam powinien być czip, którego szukamy. To nasz jedyny trop, masz inny pomysł?”. W tym momencie dyskusję przerywa koszmarny łomot. Z czarnej gardzieli jaskini wypełza potwór wielkości wołu – zmutowany radskorpion o ociekających śluzem szczypcach i potężnym, uniesionym kolcu jadowym. Seth odskakuje z wrzaskiem i stawia włócznię, odcinając was od traktu!
+
+--- TURA 57 ---
+Deklaracje: Paul Olbinson: Atakuję radskorpiona; Matt: Z racji, że nie mam broni, chwytam w dłoń najbardziej poręczny kamień jaki mam pod ręką i trzymam go w dłoni. Lepsze to niż nic.; Dexter McFrog: Zanim dobywam pistoletu, rzucam Mattowi nóż z ekwipunku. Kucając przymierzam się do strzału, celując w nieosłoniętą pancerzem część ciała - głowę.
+Dexter rzuca nóż pod nogi Matta, po czym błyskawicznie przyklęka na spękanym piachu. Wymierzona w chitynowy łeb bestii dziesiątka pluje ogniem – pocisk przebija miękką tkankę pod okiem potwora, rozrywając trzewia głowy w fontannie żółto-zielonej mazi i urywając część żuwaczki. Bestia ryczy przeraźliwie, ale w ślepej furii zamiata cielskiem: ząbkowany kolec jadowy uderza Dextera prosto w obojczyk, przebijając ciało na wylot. Toksyna pali krew żywym kwasem, odbierając oddech. Matt chwyta odrzucony nóż, a z ziemi podrywa ostry odłamek skały, szykując się do desperackiej obrony. Paul Olbinson w panice unosi pistolet i pociąga za spust, lecz kula ze świstem rykoszetuje od skał jaskini, wzbijając jedynie chmurę pyłu. Peter z tyłu asekuruje lufą Setha, który kuli się pod ścianą rozpadliny. Ociekający żrącym jadem skorpion, choć zmasakrowany i bliski zgonu, szykuje potężne szczypce do zmiażdżenia słaniającego się Dextera.
+
+--- TURA 58 ---
+Deklaracje: Dexter McFrog: Słaniając się na nogach posyłam dwa pociski w stronę rannego radskorpiona.
+-O kurwa - syczę przez zęby - ale to gówno piecze.; Matt: Niewiele myśląc celuje kamieniem w głowę bestii i rzucam chcąc przy okazji odwrócić jej uwagę od Dextera. Od razu zaczynam też biec okrążając skorpiona, trzymając w ręku nóż i zastanawiając się gdzie ewentualnie mogę go wepchnąć przy najbliższej okazji aby przynajmniej unieruchomić potwora; Paul Olbinson: Korzystając z systemu vats celuję w głowę radskorpiona i strzelam
+Dexter słania się na kolanach, plując gęstą śliną. Jad skorpiona rozrywa mu żyły niczym płynny kwas, ale palec na spuście działa bezbłędnie – pojedynczy pocisk 10 mm wchodzi gładko przez strzaskaną żuwaczkę wprost w mózg potwora. Chitynowy łeb eksploduje fontanną cuchnącej, szarej mazi, a masywne cielsko z drgającymi odnóżami wali się z głuchym łomotem na kamienie. Zanim truchło zastygnie w pośmiertnych drgawkach, Matt ciska kamieniem, lecz pocisk ze świstem mija martwy już cel i grzechocze bezużytecznie w głębi pieczary. Inżynier z nożem w dłoni dopada do boku potwora, dysząc ciężko i omijając bezwładny ogon. Chwilę później huk wystrzału Pauli rozdziera mrok – naukowiec pruje w ścianę jaskini, krusząc skałę i sypiąc iskrami. Z tyłu Peter czujnie ubezpiecza tyły, nie dając Sethowi szans na ucieczkę. Jad ponownie uderza w trzewia Dextera, odbierając mu siły (12 HP). Z czarnej gardzieli groty dobiega złowrogi chrzęst kolejnych pancerzy – zwabionych wystrzałami i zapachem posoki.
+
+--- TURA 59 ---
+Deklaracje: Matt: Podbiegam do Dextera i doglądam rany licząc na to, że moja wiedza może mu jakkolwiek pomóc. Daje mu też swoją amunicję do dziesiątki.; Dexter McFrog: -Chuju z dzidą! - krzyczę do Setha podnosząc pistolet w jego kierunku. - Albo pomagasz albo przekazujesz włócznię i tarczę mojemu koledze! I tak to zrobisz, zależy tylko od ciebie czy zrobisz to żywy czy martwy?; Paul Olbinson: Strzelam do radskorpiona
+Dexter, miotany drgawkami od rozchodzącej się w żyłach toksyny, unosi lufę pistoletu prosto w pierś zwiadowcy. – Chuju z dzidą! Albo pomagasz, albo oddajesz włócznię i tarczę! – rzęzi przez zaciśnięte zęby, lecz Seth ani drgnie. Zamiast tego zwiadowca zacieśnia chwyt na drzewcu, parskając pogardą na chwiejącego się ćpuna. Matt doskakuje do Dextera, wciskając mu w kieszeń garść amunicji 10 mm, po czym zrywa brudną szmatę z rany po kolcu. Jego palce ślizgają się po ropie i osoczu – brak narzędzi uniemożliwia wyssanie jadu, ale organizm Dextera sam cudem przezwycięża najgorszą falę gorączki, a paraliż ustępuje. W tej samej chwili z ciemności wyłania się drugi potwór, kłapiąc szczypcami o kamienie. Paul opanowuje rozbiegany wzrok, namierza ruchomy cel i wypala z dziesiątki. Pocisk z hukiem rozłupuje boczny pancerz bestii, wyrywając z jej korpusu kawał chityny i ochlapując jaskinię parującą posoką (Radskorpion 2: -10 HP). Okaleczona poczwarz ryczy głucho, unosząc żądło.
+
+--- TURA 60 ---
+Deklaracje: Paul Olbinson: Próbuję przekonać Setha aby pomógł nam w walce albo wszyscy nie zobaczymy już słońca. Jeżeli pozostaną punkty akcji to strzelam do radskorpiona 2; Dexter McFrog: Ignoruję na razie Setha, widząc, że Paul próbuje go jeszcze przekonać. Chyba oszczędził mu właśnie życie. Przynajmniej na ten moment. Odpycham Matta, który próbował zrobić coś z moją raną, przeładowuję broń korzystając z pocisków przekazanych przez Matta i odpalam dwa kolejne strzały w kierunku odsłoniętej częsci ciała radskorpiona 2.; Matt: Trzymając nadal niż w dłoni nie spuszczam wzroku z drugiego skorpiona. Staram się ogarnąc w jaki sposób się porusza by nie być przez niego zaskoczonym oraz by zauważyć jakieś potencjalne słabe punkty tej bestii
+Dexter odpycha ręce Matta, doskakuje do linii strzału i precyzyjnie mierzy w pęknięcie w chitynie drugiego radskorpiona. Dziesiątka grzmi ogłuszająco w ciasnym przesmyku – pocisk wbija się głęboko w odsłonięte wnętrzności bestii, rozrywając miękkie tkanki i bryzgając żrącą posoką na żwir. Monstrum wije się w agonii z pogruchotanym odwłokiem (-9 HP) i nieruchomieje, martwe. Matt próbuje w pośpiechu analizować anatomię truchła, lecz w pyle i ciemności widzi jedynie bezkształtną masę poszarpanego pancerza, nie dostrzegając nic użytecznego. Paul nie marnuje amunicji na trupy, tylko doskakuje do zwiadowcy. – Seth, pomóż nam, albo nikt z nas nie zobaczy już słońca! – rzuca twardo dyplomata. Przewodnik blednie pod naporem słów, opuszcza nieco grot włóczni i kiwa ponuro głową, uznając powagę sytuacji. Peter z tyłu osłania wejście, lecz z głębi pieczary dobiega chrobot kolejnych dziesiątek odnóży.
+
+--- TURA 61 ---
+Deklaracje: Matt: "kurwa, Seth, walczyłeś kiedyś już z tym? Jest na nich jakiś sposób?" Krzyczę do przewodnika nie spuszczając wzroku z potwora; Dexter McFrog: Korzystając z chwili spokoju, zrywam się na równe nogi, przeładowuję broń i rozglądam się za czymkolwiek co mogłoby pomóc nam w dalszej walce - osłoną, bronią dla Matta, czymkolwiek.; Paul Olbinson: Strzelam do radskorpiona
+Dexter zrywa się na równe nogi i błyskawicznie dobija magazynek pistoletu. Gorączkowo lustruje wzrokiem skalne ściany w poszukiwaniu osłony lub żelastwa, lecz wokół piętrzy się wyłącznie bezużyteczny, ostry żwir zmieszany z cuchnącą posoką. Matt, nie spuszczając noża z oka jaskini, wrzeszczy w stronę zwiadowcy: – Kurwa, Seth, walczyłeś kiedyś już z tym? Jest na nich jakiś sposób?! Seth kuli się pod ścianą, ściskając włócznię zbielałymi knykciami: – W łeb albo w stawy szczypiec, nie dajcie się zajść! W tym samym momencie z mroku wypełza trzecia poczwara – jeszcze masywniejsza, z chityną grubą jak pancerna blacha. Paul podrywa pistolet, przymierza przez ułamek sekundy i pociąga za spust. Suchy trzask odbija się echem od stropu, lecz pocisk chybia o włos, krusząc jedynie kamień nad łbem bestii i zasypując jej fasetkowe oczy gradem iskier. Peter trzyma się z tyłu, ubezpieczając wyjście z gardzieli groty. Radskorpion unosi potężne szczypce, gotując się do szarży wprost na rozproszoną drużynę.
+
+--- TURA 62 ---
+Deklaracje: Dexter McFrog: Na zgiętych nogach celuję prosto między oczy radskorpiona 3 i oddaję trzy strzały. Jestem gotowy do nagłego odskoku jeśli radskorpion zdecyduje się szarżować w moim kierunku.; Matt: Obserwuje potwora czekając, aż zdecyduje się ruszyć w konkretnym kierunku, będąc gotowym do biegu jeśli wybierze mnie.; Paul Olbinson: Strzelam do najbliższego celu
+Dexter przyklęka na ugiętych kolanach, ignorując pulsujący ból w piersi. Lufa dziesiątki zatrzymuje się idealnie między fasetkowymi ślepiami szarżującego potwora – huk wystrzału rozrywa powietrze, a ołowiany pocisk druzgocze czołową chitynę bestii (-12 HP), rozbryzgując cuchnącą, szarą posokę. Radskorpion ryczy z wściekłości i mimo potwornej rany prze do przodu. Dexter próbuje odskoczyć, lecz masywny kolec jadowy tnie go po ramieniu (-5 HP). Ząbkowane żądło wstrzykuje kolejną dawkę neurotoksyny – Dexter zwija się z sykiem, gdy kwas pali żyły od środka (-3 HP, 14 HP). Matt napina mięśnie, ściskając nóż i szykując się do uniku, jednak poczwara skupia furię na strzelcu. Paul podrywa pistolet i próbuje dobić wijącego się potwora, lecz w panice pociąga za spust zbyt wcześnie; kula rykoszetuje ze świstem od stropu jaskini, sypiąc odłamkami skalnymi w ciemność. Peter z tyłu osłania wejście, trzymając na muszce spanikowanego Setha. Okaleczony, broczący jadem skorpion trzęsie się w morderczym szale, gotując szczypce do rozerwania Dextera na strzępy.
+
+--- TURA 63 ---
+Deklaracje: Paul Olbinson: Strzelam serią do radskorpiona; Matt: Korzystając, że bestia jest ranna i skupiona na kimś innym doskakuje do niej i wbijam jej nóż prosto w odsłonięty łeb; Dexter McFrog: Zwijam się z bólu leżąc, próbuję oddać strzał, ale widząc Matta zrywającego się w kierunko potwora, odpuszczam nie chcąc go przypadkiem postrzelić.
+Dexter kuli się na kamieniach, rzężąc z bólu, gdy kolejna fala jadu pali mu wnętrzności (-3 HP, 11 HP). Widząc Matta zrywającego się do samobójczego skoku, z trudem opuszcza lufę dziesiątki, by nie posłać kuli w plecy towarzysza. Inżynier z furią doskakuje do pancernego cielska bestii, tnąc nożem odsłonięty łeb, lecz ostrze ze zgrzytem ześlizguje się po twardej jak stal chitynie, a poprawka pruje jedynie powietrze. Radskorpion reaguje błyskawicznie – ząbkowany kolec tnie ramię Matta (-3 HP), wstrzykując żrącą neurotoksynę prosto w krwioobieg, co natychmiast zwala go z nóg palącym paraliżem (-3 HP, 14 HP). Paul panikuje, próbuje namierzyć szarpiącego się potwora, lecz seria z pistoletu pruje w ściany jaskini, krusząc skałę i zasypując walczących żwirem. Peter trzyma straż z tyłu, mierząc do sparaliżowanego strachem Setha. Trzeci radskorpion, choć ranny, unosi ociekające krwią szczypce tuż nad leżącym Mattem.
+
+--- TURA 64 ---
+Deklaracje: Paul Olbinson: Oddaję dwa strzały w kierunku radskorpiona; Dexter McFrog: Korzystając z zamieszania i z tego że radskorpion nie skupia się już na mnie, poświęcam więcej czasu na precyzyjne celowanie i oddaję strzał w głowę radskorpiona.; Matt: Leżąc tuż przed pyskiem bestii nie mam zbyt wielkiego pora manewru, chwytam wiec nóż oburącz i z całych sił krzycząc próbuje wbić go w gardziel potwora
+Dexter ignoruje rwący ból i z zimną krwią unosi lufę dziesiątki. Wypalona pod kątem kula rozłupuje chitynowy pancerz na potylicy bestii (-9 HP), rozbryzgując cuchnącą posokę. Radskorpion chwieje się, a leżący pod nim Matt z rykiem wbija stalowe ostrze w odsłonięty, miękki fałd podgardla (-4 HP), lecz ponowny cios nożem trafia w pustkę. Bestia w agonii młóci ząbkowanym ogonem – potężne żądło z chrupnięciem dziurawi udo Matta (-6 HP), pompując w jego żyły kolejną dawkę żrącej neurotoksyny, która zwala go w drgawkach na kamienie (-3 HP, 5 HP). Paul wypala dwukrotnie, ale jego pociski ze świstem rykoszetują od skalnego sufitu, zasypując walczących gradem iskier i pyłu. Peter z tyłu asekuruje wylot jaskini, nie pozwalając Sethowi na ucieczkę. Dexter czuje, jak palący jad w jego żyłach wreszcie traci moc i ustępuje, lecz jego ciało jest na skraju wytrzymałości (8 HP). Zmasakrowany, ociekający zieloną mazią potwór stoi na resztkach odnóży tuż nad nieprzytomniejącym z bólu Mattem.
+
+--- TURA 65 ---
+Deklaracje: Matt: Zaczynam pchać ostrzem na oślep, niemal godząc się ze śmiercią, chce tylko zabrać skorpiona z sobą z tego świata. "No zdychaj kurwo jebana"; Dexter McFrog: -Paul! - krzyczę - rzuć Mattowi Stimpaka, ja zajebię tę poczwarę!
+Oddaję kilka strzałów w kierunku skorpiona.; Paul Olbinson: Wykorzystuję swoją zdolność pierwsza pomoc i bandaże w celu wyleczenia Matta i Dextera
+– Paul! Rzuć Mattowi stimpaka, ja zajebię tę poczwarę! – wrzeszczy Dexter, po czym opiera lufę dziesiątki na przedramieniu i z zimną krwią pociąga za spust. Ołowiana kula uderza w odsłonięty fałd pod okiem bestii, rozrywając resztki zwojów nerwowych. Radskorpion drży w agonii, tryska żrącą posoką i zwala się martwy prosto na kamienie. Leżący pod truchłem Matt, ogarnięty ślepą furią, dźga nożem na oślep, krzycząc: – No zdychaj, kurwo jebana! – lecz tępe ostrze ze zgrzytem ześlizguje się po martwej już chitynie. Chwilę później dopada do nich Paul. Dyplomata błyskawicznie rozwija bandaże i z fachową precyzją tamuje rozerwane udo oraz pierś Matta, zatrzymując krwotok. Trucizna jednak nie odpuszcza – skrajnie osłabiony inżynier rzęzi w konwulsjach, a jego skóra sinieje od wściekłego jadu (2 HP). Peter z lufą wycelowaną w Setha asekuruje wylot, podczas gdy przewodnik sapie z przerażenia. Z głębi pieczary dobiega złowrogi chrobot kolejnych odnóży, a Matt gaśnie w oczach.
+
+--- TURA 66 ---
+Deklaracje: Peter_Łolker: Wbijam stimpak w Matta aby go uleczyć; Matt: Leżę ledwo przytomny patrząc na Setha, nie ogarniając co się wokół mnie dzieje. Obiecuję sobie, że jeśli przeżyje to przegryzę mu gardło; Paul Olbinson: Używam stimpacka na Matt; Dexter McFrog: Przeładowuję broń patrząc z zadowoleniem, że Peter przesunął się z tyłu i dołączył do akcji. Szykuję się na następnego skorpiona celując już z pistoletu w kierunku jaskini. Jak tylko się pojawi oddaję kilka strzałów.
+Dexter przeładowuje broń i z zimną krwią bierze na muszkę wylot pieczary. Gdy z mroku wypełza kolejny, czwarty już radskorpion, lufa dziesiątki pluje ogniem – pocisk rozłupuje chitynę na boku bestii (-7 HP), tryskając posoką, lecz potwór nie zwalnia. Ząbkowany kolec tnie ramię Dextera (-3 HP, 20 HP), wstrzykując w jego krwioobieg nową porcję parzącej neurotoksyny. Matt leży w kałuży własnej krwi, wpatrując się mętnym wzrokiem w dygoczącego pod ścianą Setha; jego usta poruszają się bezgłośnie, formingując nieme przekleństwo. Paul dopada do rannego, lecz w panice i huku walki krzywo wbija igłę stimpaka w udo Matta – cenny płyn rozlewa się bezużytecznie po żwirze. Peter podbiega ułamek sekundy później, desperacko aplikując swój własny zastrzyk, jednak trzęsące się dłonie łamią ampułkę, marnując lekarstwo. Płynny ogień w żyłach inżyniera dopełnia dzieła: Matt sztywnieje w gwałtownym paroksysmie, z ust toczy się gęsta, krwawa piana, a jego źrenice gasną na zawsze. Dexter rzęzi z bólu, gdy jad znowu pali mu trzewia (-3 HP, 17 HP). Ranny potwór kłapie szczypcami nad trupem towarzysza.
+
+--- TURA 67 ---
+Deklaracje: Peter_Łolker: Wyjmuję jeszcze jeden stimpak, biorę głęboki wdech i ze spokojem wbijam go w Matta aby go uratować, następnie ładuję broń i strzelam ze spokojem w robala; Dexter McFrog: nie bacząc na nic i nikogo, supersfokusowany pruję z pistoletu w kierunku maszkary.; Paul Olbinson: Na widok poległego Matta wpadam w szał bitewny. Strzelam do radskorpiona wiele razy
+Dexter ignoruje rwący ból w zatrutych trzewiach, skupia wzrok i z zimną krwią pociąga za spust. Pocisk 10 mm uderza prosto w szczelinę pancerza czwartej bestii – chityna pęka z trzaskiem, a ze strzaskanego boku chluska gęsta, śmierdząca posoka (-12 HP). Radskorpion ryczy z wściekłości, szarpiąc kikutami odnóży. Chwilę później Paul wpada w furię na widok stygnącego ciała Matta. Z krzykiem szarpie za spust pistoletu, lecz wystrzelone na oślep kule jedynie krzeszą snopy iskier na ścianach groty, prując w bezużyteczny kamień. Peter bierze głęboki oddech i desperacko próbuje ratować trupa inżyniera – wbija igłę stimpaka w martwe udo, lecz lek bezpowrotnie wsiąka w zakrwawione zwłoki, nie przywracając oddechu. Zrezygnowany Łolker podrywa broń i strzela do robala, ale pocisk ze świstem rykoszetuje od stropu jaskini. W tym samym momencie jad ponownie pali żyły Dextera niczym żrący kwas (-3 HP, 14 HP). Ciężko ranna poczwara unosi zakrwawione szczypce wprost nad trupem towarzysza.
+
+--- TURA 68 ---
+Deklaracje: Dexter McFrog: posyłam kolejne strzały w kierunku radskorpiona.; Peter_Łolker: Mierzę jeszcze raz w przeciwników oddając kilka strzałów, słychać tylko bang, bang, bang; Paul Olbinson: Strzelam do radskorpiona
+Dexter opiera dłoń na pulsującym bólem boku, bierze namiar i bez wahania pociąga za spust. Ciężki pocisk 10 mm uderza prosto w spękany karapaks bestii – chitynowy pancerz pęka z mokrym trzaskiem, a fala ołowiu dosłownie rozrywa wnętrzności potwora (-12 HP). Czwarty radskorpion drży w potwornych drgawkach, po czym zwala się bezwładnie na kamienie, zalewając truchło Matta cuchnącą posoką. Paul, wciąż ogarnięty wściekłością, naciska spust swojej broni, lecz mechanizm rzęzi na pusto przy fatalnym zacięciu iglicy. Peter błyskawicznie koryguje ogień i poprawia serią – jego kule z głuchym łomotem prują martwe już cielsko robala, upewniając się, że maszkara nie wstanie. Dexter pada na kolana; parzący jad wypala mu trzewia po raz ostatni (-3 HP, 11 HP), nim jego organizm wreszcie zwalcza wściekłą toksynę. W jaskini zapada głucha, duszna cisza, przerywana jedynie histerycznym szlochem Setha skulonego w kącie. Przed wejściem leżą cztery rozszarpane potwory, a między nimi stygnące zwłoki Matta z nożem i porzuconymi kapslami.
+
+--- TURA 69 ---
+Deklaracje: Paul Olbinson: Pytam się Setha czy to już wszystkie radskorpiony które tu żyły; Dexter McFrog: Podnoszę się powoli i dopiero teraz mam chwilę na rozeznanie się w sytuacji. Dostrzegam ciało Matta, leżące bez ruchu. Podchodzę, sprawdzam puls. Palcami opuszczam jego powieki.
+-Dzięki za broń, druhu. Żegnaj.
+Wstaję i spiesznym krokiem podchodzę do Setha i bez żadnego ostrzeżenia posyłam pięść w jego twarz.
+-A teraz wejdziesz do tej jaskini i sprawdzisz czy nic nie zostało - mówię.; Peter_Łolker: Podchodzę do Matta i mówię „żegnaj przyjacielu, uratujemu kryptę w Twoim imieniu!” Po czym przeszukuję ekwipunek Matta i zabieram to co może nam się przydać, bandaże stimpako, naboje, broń etc
+Dexter podnosi się ociężale z ziemi. Podchodzi do zmasakrowanego trupa Matta, sprawdza zgasły puls i zakrwawionymi palcami zamyka martwe powieki towarzysza. – Dzięki za broń, druhu. Żegnaj – rzuca chłodno, po czym dopada do dygoczącego pod skałą przewodnika. Bez słowa wyprowadza potężny cios pięścią prosto w szczękę Setha. Kość chrupie, a z rozbitej wargi zwiadowcy tryska krew. – A teraz wejdziesz do tej jaskini i sprawdzisz, czy nic nie zostało – warczy Dexter. Paul podchodzi krok bliżej, chłodnym tonem pytając zwiadowcę, czy to już wszystkie bestie z tego leża. Seth spluwa krwią, trzęsie się i skamle: – T-tak! Przysięgam na Aradesha, cztery to całe stado, które wybiło nasze braminy! W głębi nic już nie ma, tylko ich śmierdzące gniazdo i jaja! Nie wpychajcie mnie tam, na litość boską! W tym czasie Peter klęka przy zwłokach inżyniera. – Żegnaj przyjacielu, uratujemy kryptę w twoim imieniu – mruczy pod nosem, po czym bezceremonialnie rewiduje kieszenie zmarłego. Zabiera zakrwawiony nóż oraz sakiewkę z 50 kapslami. W rozpadlinie panuje martwa cisza, przerywana jedynie jękiem pobitego przewodnika.
+
+🏆 Wytępienie stada radskorpionów nękających Shady Sands: drużyna dostaje 600 XP
+⭐ Dexter McFrog: poziom 2 (/rozwin)
+⭐ Paul Olbinson: poziom 2 (/rozwin)
+⭐ Peter_Łolker: poziom 2 (/rozwin)
+
+💬 **Okazje w rozmowie:**
+• Paul [Retoryka 60%]: widzisz, że Seth jest całkowicie złamany psychicznie i zrobi wszystko, byle tylko nie wracać do jaskini.
+
+--- TURA 70 ---
+Deklaracje: Peter_Łolker: Jeżeli mamy ich wybić to ktoś musi tam wejść i spalić to gniazdo, jeżeli są tam jaja to trzeba się ich pozbyć - mówię do Paula. „Ja widzę jednego ochotnika do tego zadania” i patrzę na Setha.; Dexter McFrog: Patrząc na Setha wykonuję gest głową w kierunku jaskini, sugerując, że jednak ma tam wejść.
+- Jaja same się nie zniszczą, Seth.; Paul Olbinson: Przyjrzyjmy czy coś znajdziemy przydatnego w tej jaskini. Mówię do Setha, że jak już pozbyliśmy się zagrożenia to możesz iść przodem
+Dexter posyła Sethowi ponure spojrzenie i szarpie głową w stronę czerniejącej gardzieli pieczary. – Jaja same się nie zniszczą, Seth – rzuca bezlitośnie, lecz pobity przewodnik tylko kuli się w sobie, rzężąc przez zgruchotany nos, sparaliżowany tępym uporem. Wtedy wkracza Paul. Dyplomata kładzie dłoń na ramieniu zwiadowcy, mówiąc cicho, ale z lodowatym autorytetem, że po wybiciu bestii to on poprowadzi ich do gniazda, by zabezpieczyć teren i upewnić się, że osada jest bezpieczna. Słowa trafiają idealnie w złamaną psychikę Setha – przewodnik dygoce, ale widząc, że nie ma innego wyjścia, powoli kiwa głową na znak bezwzględnego posłuszeństwa. Peter wtrąca uwagę o konieczności wypalenia jaj i wskazuje zwiadowcę jako jedynego ochotnika, lecz Seth już nawet na niego nie patrzy; chwyta za prowizoryczną pochodnię, zapala ją drżącą ręką i z poobijaną twarzą rusza wolno w głąb pieczary. Z mroku bucha mdlący fetor zgnilizny i śluzu. Pomiędzy kamiennymi filarami widać gniazdo pełne lepkich, skórzastych jaj radskorpionów oraz porzucone w kącie resztki ekwipunku dawnych ofiar.
+
+--- TURA 71 ---
+Deklaracje: Dexter McFrog: -Seth? -zagaduję patrząc na fragmenty odłamanych skorup radskorpiona. - Macie kogoś w Shady Sands kto potrafiłby zrobić z tych pancerzy elementy zbroi dla nas?; Paul Olbinson: Szukam łatwopalnych materiałów w okolicy, i umieszczam je wokół jaj. Każę Sethowi podpalić jaja. Sam zabieram się za szabrowanie ciał; Peter_Łolker: Sprawdzam co jest rzydatnwgo w ekwipunku ofiar i zabiera wartościowe rzeczy, kapsle, ammo, broń, pancerze, rozglądam się za kowbojskim kapeluszem
+– Seth? Macie kogoś w Shady Sands, kto potrafiłby zrobić z tych pancerzy elementy zbroi dla nas? – pyta Dexter, stukając lufą w grubą chitynę. Złamany zwiadowca natychmiast potakuje: – T-tak... nasz garbarz potrafi oprawić skorupę, a medyk Razlo bierze gruczoły jadowe na antidotum! Paul tymczasem próbuje zgarnąć łatwopalne śmieci wokół oślizgłych jaj, lecz w wilgotnej grocie znajduje tylko mokry mech i gnijące kości; wściekły zmusza Setha do podłożenia ognia pochodnią, a sam obszukuje gnijące szczątki przy ścianie. Spod zbutwiałych łachów wyciąga 24 wyblakłe kapsle. Chwilę później Peter bezceremonialnie rozgrzebuje truchła dawnych ofiar. Kapelusza nie ma, ale spod zgruchotanego szkieletu wywleka zakrwawioną, lecz solidną skórzaną kurtkę oraz paczkę 12 naboi 10 mm. Seth przykłada ogień do jaj – skórzaste powłoki pękają z sykiem, uwalniając mdlący, chemiczny smród palonej tkanki. Ogień trzeszczy, a pieczara staje się grobowcem robali. Droga powrotna do osady stoi otworem, a na zewnątrz czekają zwłoki nieszczęsnego Matta.
+
+💬 **Okazje w rozmowie:**
+• Dexter McFrog [Percepcja 7]: widzisz, że Seth zerka chciwie na wyciągniętą przez Petera kurtkę, ale boi się odezwać.
+
+--- TURA 72 ---
+Deklaracje: Peter_Łolker: Widzę, że Seth patrzy na kurtkę, odwracam się do niego i mówię „co? Chciałbyś kurtkę? To mi ją zabierz” celuję z pistoletu prosto w głowę i naciskam spust; Dexter McFrog: Wykorzystuję okazję (percepcja) i pytam Setha czemu tak zerka na tę kurtkę.
+-No to wygląda mi na to - mówię, zbierając kilka frgamentów ciała i pancerzy radskorpionów - że pomożesz nam to zanieść do Shady Sands.
+Kładę część zebranych rzeczy na jego ramiona a część zabieram sam.; Paul Olbinson: Mówię do reszty, że się zbieramy tylko niech Dexter zabierze te składniki o których mówił Seth. Zbieramy też ciało do Shady Sands; Gregor: Podróżując przez Pustkowia usłyszałem strzały. Dochodziły z pobliskiej jaskini. W pewnym momencie ucichły. Ktoś wpakował się do leżą radskorpionów. Siadam na kamieniu i postanawiam, że poczekam kilka minut, żeby sprawdzić kto wyjdzie. Kto by to nie był, będzie łatwym celem.
+Dexter mierzy Setha lodowatym wzrokiem i pyta o kurtkę, po czym rzuca mu pod nogi ociekające jadem skorupy: – No to wygląda na to, że pomożesz nam to zanieść do Shady Sands. Zwiadowca cofa się gwałtownie, kręcąc głową w panice. Paul nawołuje do wymarszu i zabrania zwłok Matta, popierając zbieranie trofeów. Tymczasem na zewnątrz, przy wejściu do pieczary, ponad dwumetrowy kolos Gregor przysiada na kamieniu, lecz jego zwiadowczy manewr kończy się głośnym obsunięciem żwiru. Zanim ktokolwiek zdoła zareagować na hałas, Peter wyciąga lufę dziesiątki prosto przed nos przewodnika. – Co? Chciałbyś kurtkę? To mi ją zabierz – rzuca z sadystycznym uśmiechem i naciska spust. Huk wystrzału rozdziera ciasną pieczarę. Ciężka kula 10 mm rozrywa policzek Setha, druzgocze kość jarzmową i urywa ucho (-10 HP). Zwiadowca z nieludzkim wrzaskiem zwala się na kamienie, brocząc ciemną krwią, a smród prochu miesza się ze swądem palonych jaj. U wylotu jaskini stoi rzucający cień wielki zbrojny z włócznią.
+
+--- TURA 73 ---
+Deklaracje: Gregor: "hmm" wydałem z siebie elokwentnie zdziwiony, że jeszcze ktoś tam żyje. Siedzę dalej cierpliwie i czekam; Paul Olbinson: Jeżeli Seth jeszcze żyje to do niego strzelam, jeżeli nie to idę do Shady Sands; Peter_Łolker: Zabieram pochodnię i rzucam na Setha, aby się spalił tazem z tą cholerną jaskinią, potem przenoszę wzrok na przybysza i mierzę go od góry do dołu, mówiąc „ten haki wielki”; Dexter McFrog: Kątem oka dostrzegam jakiś cień u wyjścia z jaskini, a po chwili moją twarz ochlapuje ciepła krew i Seth pada u mych stóp. Stoję kompletnie zaskoczony tym co się właśnie wydarzyło.
+Dexter zamiera w bezruchu, a ciepły rozbryzg posoki Setha ścieka mu po policzku. Zanim strzelec zdąży otrząsnąć się z szoku, rejestruje potężny cień blokujący wylot pieczary. Paul bez namysłu podrywa pistolet w stronę charczącego zwiadowcy, by zakończyć jego męki, lecz w panice pociąga za spust krzywo – kula ze zgrzytem rykoszetuje od skały obok głowy rannego, wzbijając chmurę pyłu. Na zewnątrz Gregor mruczy pod nosem gardłowe „hmm”, zaskoczony wrzawą, i z kamiennym spokojem zaciska dłonie na drzewcu włóczni, czekając na rozwój rzezi. Wtedy Peter chwyta płonącą pochodnię i ciska nią zamaszyście w leżącego przewodnika; ogień ląduje jednak w kałuży śluzu metr dalej, sycząc i gasnąc w mokrym mule. Seth wije się w agonii, plując odłamkami zębów i krwią, a Łolker przenosi wzrok na potężną sylwetkę w wejściu: – Ten jaki wielki... Ponad dwumetrowy kolos patrzy prosto w głąb jaskini, tarasując jedyne wyjście z grobowca robali.
+
+--- TURA 74 ---
+Deklaracje: Gregor: Podchodzę kawałek bliżej żeby przyjrzeć się scenie. Cztery martwe skorpiony, trup, jeden wijący się w kaluzy krwi koleś i trzech gamoni którzy wyglądaj jakby na pustkowiu pojawili się wczoraj. Widziałem już takich. Krypciaki. "Ale bajzel" komentuje widok; Peter_Łolker: „Ja pierdolę” kiwam głową patrząc na pochodnię,rzucam w stronę Setha „wiesz, że nie wyjdziesz stąd żywy?” I kopię go mocno w twarz tam gdzie sączy się krew. Odwracam się do 2 metrowego przybysza i pytam „chcesz do niego dołączyć, czy dasz nam wyjść?”; Dexter McFrog: Schylam się i zbieram pancerze i części zwłok skorpionów, które upuścił Seth trafiony salwą w ryj. Los Setha przestał mnie interesować. Teraz interesuje mnie wielki koleś u wyjścia z jaskini. Objuczony, kieruję się w jego stronę i pytam:
+-To jak? Wyjdziemy po dobroci czy będą problemy?; Paul Olbinson: Strzelam do Setha
+Dexter zgarnia pod pachę ociekające jadem skorupy i rzuca w stronę wejścia: – To jak? Wyjdziemy po dobroci czy będą problemy? – lecz jego chłodny ton grzęźnie w gardle pod ciężkim spojrzeniem olbrzyma. Chwilę później Paul z zimną krwią unosi pistolet i celuje w wijącego się zwiadowcę. Huk rozdziera jaskinię – ołowiana kula 10 mm pruje żebra Setha (-8 HP), miażdżąc kości i rozlewając ciemną posokę po kamieniach. Gregor stawia ciężki krok naprzód, a jego potężny cień kładzie się na trupach radskorpionów. Omiata wzrokiem zmasakrowaną pieczarę i rzuca gardłowo: „Ale bajzel”. Peter syczy z wściekłością, doskakuje do rzężącego przewodnika i cedzi: – Wiesz, że nie wyjdziesz stąd żywy? – Pierwszy kopniak pruje powietrze, ale drugi trafia czubkiem buta prosto w strzaskaną szczękę Setha (-2 HP). Czaszka zwiadowcy pęka z mokrym chrupnięciem, a ciało zastyga w bezruchu w kałuży krwi i mózgu. Łolker obraca się ku wyjściu i warczy na kolosa: – Chcesz do niego dołączyć, czy dasz nam wyjść?
+
+--- TURA 75 ---
+Deklaracje: Gregor: Patrzę to na gościa z skorupami, to na jakiegoś furiata który dopiero co skopał trupa. "Te pancerze są w takim stanie, że się do niczego nie nadają. Uszkodziliscie je w walce" rzucam do pierwszego. Furiata ignoruję, niech ochłonie. "pierwszy raz widzieliście skorpiony, nic dziwnego"; Paul Olbinson: Patrzę na Gregora żeby zobaczyć jakieś znaki szczególne. Mówię do niego że nie wchodzimy mu w drogę i chcemy wrócić do Shady Sands; Dexter McFrog: Próbuję ominąć wielkoluda i jeśli się to udaje zmierzam z zebranym łupem w stronę Shady Sands.; Peter_Łolker: Rusz dupę - rzucam do olbrzyma i go mijam
+Dexter lawiruje ostrożnie obok potężnego cielska mutanta, taszcząc połamane, ociekające jadem skorupy ku wylotowi pieczary. Paul bacznie taksuje zniekształconą, nabitą chemią sylwetkę olbrzyma i próbuje rzucić pojednawczym tonem: – Nie wchodzimy ci w drogę, chcemy tylko wrócić do Shady Sands. Dyplomatyczna gadka brzmi jednak nienaturalnie i pusto pośród rzezi, a olbrzym nawet nie drgnie na te słowa. Gregor spogląda ciężkim wzrokiem na Dextera i obładowany pancerzami ładunek, po czym rzuca gardłowo, basowym pomrukiem: – Te pancerze są w takim stanie, że się do niczego nie nadają. Uszkodziliście je w walce. Pierwszy raz widzieliście skorpiony, nic dziwnego. Ignoruje krew na butach Petera, lecz ten nie zamierza czekać na kurtuazję. – Rusz dupę! – warczy Łolker i bezceremonialnie przeciska się tuż pod grotem włóczni olbrzyma, wychodząc na zewnątrz jaskini. W blasku zachodzącego słońca leży zmasakrowane, stygnące już truchło Matta, a w dole rozciąga się pustkowie prowadzące do bram Shady Sands.
+
+--- TURA 76 ---
+Deklaracje: Gregor: Wzrusza ramionami. Wchodzę wgłąb jaskini żeby sprawdzić czy nie uchowało się chociaż jedno jajo. Sprawdzam też w jakim stanie są gruczoły jadowe martwy skorpionów i jeśli się do czegoś nadają to je pozyskuję. Sprawdzam też dokładnie zwłoki inżyniera; Dexter McFrog: Minąwszy mutanta, rzucam przez ramię:
+-Pozwól, że nie ty będziesz decydował czy ten pancerz się nadaje czy nie.
+Zmierzam w kierunku Shady Sands, niespecjlanie bacząc na to, czy pozostała część drużyny dotrzyma mi kroku.; Paul Olbinson: Pytam się mutanta czego tu szuka
+Dexter rzuca przez ramię do olbrzyma: – Pozwól, że nie ty będziesz decydował, czy ten pancerz się nadaje, czy nie – po czym przyspiesza kroku, nie oglądając się za siebie i ruszając wydeptaną ścieżką ku zarysom Shady Sands. Paul zatrzymuje się na skraju skalnego progu i pyta spokojnym głosem: – Czego tu szukasz? Gregor wzrusza tylko potężnymi barami, mijając dyplomatę bez słowa. Kolos wchodzi w głąb zadymionej pieczary, omijając poszarpane szczątki Setha. W spalonym gnieździe nie ocalało ani jedno jajo – ogień strawił wszystko na węgiel. Jednak doświadczone oko i sprytne cięcia nożem (przetrwanie: sukces) pozwalają olbrzymowi wyciąć z dwóch martwych bestii nienaruszone gruczoły jadowe, ociekające gęstą, zielonkawą neurotoksyną. Na zewnątrz leżą zsiniałe zwłoki Matta; kieszenie kombinezonu inżyniera są puste, a z rozdartego boku sączy się skrzepła posoka. Peter bez słowa ubezpiecza tyły, pilnując szlaku, podczas gdy na horyzoncie majaczą już palisady Shady Sands, gdzie strażnicy wypatrują powrotu zwiadu.
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Olbrzym nie szuka guza, interesuje go wyłącznie przetrwanie i surowce, które można spieniężyć.
+
+--- TURA 77 ---
+Deklaracje: Gregor: Przewracam truchło inżyniera aby sprawdzić czy na kombinezonie nie ma gdzieś przypadkiem śladu po numerze krypty czy pipboyu. Następnie ruszam powoli w stronę osady. Widzę, że "banda groźnych zawadiaków" również idzie w tym kierunku. Trzymam się jednak na dystans, czuję, że ściągają na siebie tylko kłopoty.; Dexter McFrog: zbliżając się do bram Shady Sands odczuwam zmęczenie drogą. Niby nie jest to daleka podróż, ale obciążenie robi swoje. W końcu docieram do osady, wchodzę do środka i rozglądam się za garbarzem, o którym wspominał Seth, ale kompletnie nie wiem gdzie szukać.; Paul Olbinson: Idę razem z Dexterem do bramy Shady Sands
+Dexter ugina się pod ciężarem chitynowych skorup, sapiąc ciężko z wycieńczenia po zatruciu. Wkracza przez uchyloną bramę Shady Sands, rozglądając się nerwowo za garbarzem, lecz gliniane chaty i snujący się wieśniacy zlewają się w mętną plamę – bez pojęcia, gdzie uderzyć, staje bezradnie na skraju placu. Tuż za nim wchodzi Paul, ramię w ramię z milczącym Peterem, który czujnie ubezpiecza tyły. Tymczasem Gregor przewraca butem zesztywniałe truchło inżyniera, lecz zakrzepła krew i poszarpane przez żądła strzępy materiału nie zdradzają niczego poza biologiczną ruiną (przetrwanie: porażka). Zostawiwszy ścierwo na żer pustyni, olbrzym człapie z włócznią kilkadziesiąt kroków za grupą, trzymając bezpieczny dystans od kłopotliwych przybyszów. Przy palisadzie Shady Sands dwaj strażnicy z karabinami natychmiast unoszą lufy, mierząc w obładowanego pancerzami Dextera. „Stać! Rzucić broń na ziemię! – ryczy jeden z nich, lustrując wejście z narastającym niepokojem. – Gdzie jest, kurwa, Seth?! Miał wrócić z wami!”
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Strażnicy są śmiertelnie spięci brakiem Setha; jedno fałszywe słowo o jego losie skończy się salwą.
+
+--- TURA 78 ---
+Deklaracje: Paul Olbinson: Mówię do Dextera "kurwa mogliśmy chociaż się pozbyć ciała"; Dexter McFrog: Odkładam posłusznie pistolet na ziemię i nie wiedzieć czemu przez głowę przeszła myśl "oh shit, here we go again".
+Następnie wysłuchuję co Paul ma mi do powiedzenia i kontynuuję rozmowę.
+-Mogliśmy - odpowiadam Paulowi. - Mógł też Peter nie strzelać mu w ryja. Gadaj, Paul. Jak ja się odezwę to niczego dobrego to nie przyniesie. Powiedz, że skorpiony nas zaskoczyły i Seth dołączył do walki i skończyło się jak się skończyło.
+Sam miałem wątpliwości jak wyjaśnić roszarpany od pocisku ryj Setha... 
+-Chyba, żeby wykorzystać w historyjce tego dziwnego wielkoluda co się napatoczył... - dodaję.; Gregor: Widzę, że strażnicy zatrzymali krypcioków. Podchodzę w tym czasie spokojnie bliżej. Słyszę jak strażnik wykrzykuje pytania. Pyta o jakiegoś Setha. To pewnie gość którego rozmsmarowali. Jak się wyda co mu zrobili to będzie tu sieczka. Zbłąkana kula niszcząca mój łup to ostatnie czego potrzebuję. "Seth nie żyje!" Krzyknąłem. "Z litości zmiażdżyłem mu głowę, skorpiony go dopadły"
+Dexter z ciężkim westchnieniem rzuca pistolet w suchy piach pod nogi strażników, mamrocząc pod nosem przekleństwa. Paul natychmiast pochyla się ku niemu i syczy przez zaciśnięte zęby: – Kurwa, mogliśmy chociaż pozbyć się ciała. McFrog ripostuje nerwowo szeptem: – Mogliśmy... Mógł też Peter nie strzelać mu w ryj. Gadaj, Paul, powiedz, że skorpiony nas zaskoczyły, a jak nie, to zwalimy na tego wielkoluda. Nim jednak dyplomata zdąży otworzyć usta, za ich plecami rozlega się dudniący ryk Gregora: – Seth nie żyje! Z litości zmiażdżyłem mu głowę, skorpiony go dopadły! Kłamstwo mutanta brzmi tak topornie i nienaturalnie, że strażnicy natychmiast bledną z wściekłości. Szczęk odciąganych kurków rozcina napięcie. – Coś ty powiedział, pokurwieńcu?! Sam go dobiłeś?! – wrzeszczy dowódca warty, a druga lufa wędruje prosto w pierś olbrzyma. – Aradesh osobiście urwie wam łby! Wszyscy na kolana, ręce za kark, bo zrobimy z was sito!
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Strażnicy są w szoku po słowach Gregora; natychmiastowe przedstawienie rzekomej agonii Setha może jeszcze odwrócić ich uwagę od winy drużyny.
+
+--- TURA 79 ---
+Deklaracje: Gregor: Wyjmuje z tobołków dwa nienaruszone gruczoły skorpionów i pokazuje je straży. "Mam towar dla medyka, wysłał mnie z misją. Seth leży w jaskini, wyślijcie zwiad, potwierdzą me słowa. Potem niech wódz decyduje".; Paul Olbinson: Potwierdzam to co mówi mutant. Sam słyszałem jak błagał o dobicie go. Bardzo cierpiał od obrażeń i jadu radskorpionów. Dodatkowo opisuję chaos jaki panował podczas walki gdy zostaliśmy zaskoczeni atakiem 4 radskorpionów; Dexter McFrog: Zaskoczony głosem wielkoluda, padam na kolana, bardziej ze zmęczenia niż z chęci podporządkowania się. Nie mam już siły. Rąk nie jestem w stanie przesunąć za kark więc trzymam je nisko, przed sobą. Czuję się zmęczony i zrezygnowany. Życie w krypcie miało jednak sporo zalet. Zamykam oczy i czekając na dalsze wydarzenia powoli odpływam.
+Dexter osuwa się bezwładnie na spękaną ziemię. Obezwładniające zmęczenie po walce i resztki neurotoksyny w żyłach gaszą w nim resztki oporu – trzyma zdrętwiałe dłonie nisko przed sobą i zamyka oczy, odpływając w mrok pod lufami karabinów. Nim strażnicy zdążą pociągnąć za spusty, Paul występuje krok w przód, unosząc puste ręce. – Seth błagał o litość! – krzyczy dyplomata, a w jego głosie pobrzmiewa idealnie wyważona groza i ból. – Cztery bestie runęły na nas z ciemności! Seth przyjął na siebie żądła, jad palił go żywcem, rzęził i błagał, by skrócić męki! W tym chaosie nikt nie myślał trzeźwo! Te słowa trafiają w punkt; wartownicy drżą, a lufy lekko opadają w konsternacji. Wtedy Gregor wyciąga ociekające gęstą posoką worki jadowe: – Mam towar dla medyka. Seth leży w jaskini, wyślijcie zwiad. Niech wódz decyduje. Kłamstwo mutanta o misji od Razlo brzmi topornie, ale widok trofeów i przemowa Paula chłodzą furię strażników. – Dość! – warczy dowódca warty, opuszczając broń. – Ani kroku bez eskorty. Prowadzimy was prosto do Aradesha. On zadecyduje, czy zawiśniecie.
+
+🏆 Zażegnanie samosądu strażników przy bramie Shady Sands dzięki mistrzowskiej perswazji Paula: drużyna dostaje 100 XP
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Strażnicy są wstrząśnięci śmiercią Setha, ale czują respekt przed prawem Aradesha – to wódz wyda ostateczny wyrok.
+
+--- TURA 80 ---
+Deklaracje: Gregor: Idźmy najpierw do Razlo. Jeśli on tego nie dostanie w pierwszej kolejności, to jak myślicie, kogo udusi jego własnymi jelitami przy najbliższej okazji jak trafi do niego na stół? Wiecie jaki on jest. Wy z nim żyjecie w jednej wiosce. Nie ja. Potem niech wódz decyduje. Nie mam z tym problemu.; Dexter McFrog: Klęczę tak jak klęczałem, skulony, z rękoma przed sobą. Głosy dochodzą do mnie przytłumione. Pozostaję na wpół świadomy. Nie reaguję.; Paul Olbinson: Mówię do strażników aby pozwolili iść mutantowi i Dexterowi do Razlo. Jeszcze chwilę i będzie nas o jednego mniej. Ja z Peterem pójdę do Aradesha
+Dexter trwa bez ruchu na kolanach, z bezwładnymi dłońmi w piachu. Zmęczenie i resztki robalowego jadu tłumią zmysły; świat zlewa się w mętne plamy, a szorstkie głosy strażników docierają jak zza grubej ściany mułu. Widząc jego stan, Paul natychmiast przejmuje kontrolę. Zwraca się do wartowników spokojnym, twardym tonem, gestykulując w stronę dogorywającego zwiadowcy: – Pozwólcie mutantowi i Dexterowi iść do Razlo. Chwila zwłoki i będziemy mieli kolejnego trupa. Ja z Peterem pójdziemy prosto do chaty Aradesha. Gregor próbuje poprzeć ten plan swoim basowym rykiem, rzucając pokraczne groźby o duszeniu jelitami przez wściekłego medyka, lecz strażnicy tylko zaciskają zęby z odrazą na jego niezdarną gadkę. Jednak rozsądna perswazja Paula bierze górę nad paranoją warty. Starszy strażnik spluwa pod nogi i kiwa lufą. – Dobra, kurwa. Ty, wielkoludzie, bierz tego półtrupa pod ramię i marsz do Razlo, ale nasz człowiek idzie za wami z odbezpieczonym karabinem. A ty, gładyszku, z tym drugim milczkiem – prosto do rady. Aradesh już czeka na wieści o Sethie. Ruszać się!
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Strażnicy ulegli argumentowi o medycznej pilności, ale każdy podejrzany ruch w drodze do Aradesha skończy się strzałem w plecy.
+
+--- TURA 81 ---
+Deklaracje: Gregor: 📝 **Gregor:** Kiwam głową do strażników, biorę Dextera i wrzucam go dobie na bark jak worek ziemniaków. W dłoń zaś chwytam związane w jeden toboł pancerze które wziął z sobą z jaskini. Idę prosto do Razlo. W środku zrzucam Dextera na ziemię, na tyle delikatnie na ile to potrzebne by go bardziej nie poturbować. Następnie pokazuje medykowi gruczoły"zainteresowany?" Pytam po chwili; Paul Olbinson: Docieram do Aradesha
+Dexter majaczy w malignie, bezwładnie zwisając z potężnego ramienia olbrzyma. Paul pod czujnym okiem strażnika wkracza do ratusza, gdzie za masywnym stołem siedzi Aradesh; przywódca mierzy dyplomatę chłodnym, przenikliwym spojrzeniem, a Peter w milczeniu zamyka pochód, kryjąc dłoń blisko ukrytej pod kurtką broni. Tymczasem Gregor z impetem wchodzi do chaty medyka, zrzucając nieprzytomnego strzelca na ubity pył obok stołu operacyjnego. Olbrzym wyciąga dwa nabrzmiałe jadem gruczoły i burczy basem: – Zainteresowany? – Razlo spogląda na potworne trofea z mieszaniną fascynacji i obrzydzenia, lecz zniecierpliwiony nieokrzesaniem kolosa parska chłodno: – Radskorpiony... Cenne, ale nie dam ci za nie ani kapsla więcej niż marne grosze, jeśli nie potrafisz się targować jak człowiek. Najpierw ten półtrup. Aradesh w ratuszu wstaje gwałtownie, wbijając wzrok w Paula: – Gdzie Seth?! Mój zwiadowca nigdy nie zostaje w tyle!
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Aradesh jest wściekły i podejrzliwy; każde zająknięcie o losie Setha weźmie za zdradę.
+
+🛒 Można handlować: Razlo (/sklep)
+
+--- TURA 82 ---
+Deklaracje: Gregor: 📝 **Gregor:** "o pan wybaczy kurwa brak etykiety, chcesz je kupić czy nie? Zachowujesz się jakbyśmy się znali od wczoraj. Jeśli tak to ile proponujesz?" Spogląda na Dextera na podłodze " o nim podyskutujemy za chwilę"; Paul Olbinson: Zaczynam się tłumaczyć w taki sam sposób jak przed strażnikami przy brami. W podsumowaniu zadanie wykonane ale Seth nie przetrwał. Proponuję, że i całą ekipą możemy tam wrócić i przetransportować ciało spowrotem do Shady Sands
+Dexter leży bezwładnie na klepisku, tocząc z ust lepką ślinę, podczas gdy jego organizm toczy agonalną walkę z robalowym jadem. W ratuszu Paul zachowuje nieludzkie opanowanie. Patrząc prosto w zwężone ze wściekłości źrenice Aradesha, gładko powtarza opowieść o potwornej zasadzce, kłach bestii rozrywających ciało przewodnika i błaganiach konającego Setha o szybki koniec. – Zadanie wykonane, stado wycięte do pieńa, ale Seth nie przetrwał – kwituje Paul, oferując powrót po zwłoki. Chłodna retoryka trafia w sedno; wódz blednie, zaciska pięści na krawędzi stołu, lecz groźba egzekucji ustępuje ponurej żałobie. Tymczasem w lecznicy Gregor rzuca gruczoły na stół i warczy: – O pan wybaczy kurwa brak etykiety, chcesz je kupić czy nie? Jeśli tak, to ile proponujesz? O nim podyskutujemy za chwilę. Medyk Razlo prycha z odrazą na chamską odzywkę olbrzyma (handel: porażka). – Za ten gnój i twoje maniery dam najwyżej psi grosz, mutancie. A ten chłopak zejdzie ci na podłodze, jeśli zaraz nie dostanie antidotum. Co z nim robimy, zanim zesztywnieje?!
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Aradesh wierzy w historię o śmierci Setha w walce, ale natychmiast zażąda dowodu lub przyprowadzenia reszty ocalałych.
+
+🛒 Można handlować: Razlo (/sklep)
+
+--- TURA 83 ---
+Deklaracje: Gregor: Patrzę na Dextera trochę jak na schorowanego szczeniaka. W sumie potraktowałem go trochę jak bilet wstępu do miasta. Robi mi się go szkoda. "Lecz go. Rozliczymy się za to. Tylko uczciwie". Mówię przez zęby zaciskając mocno swoją wielką łapę na trzonku włóczni.; Paul Olbinson: Wyrażam swój żal wobec straty Aradesha i ponownie podkreślam że zadanie zostało wykonane po cichu licząc na obiecaną nagrodę
+Dexter majaczy na klepisku, rzężąc przez zaciśnięte zęby, podczas gdy zimny pot zalewa mu skroń. W ratuszu Paul Olbinson składa dłonie w geście fałszywego współczucia. Z namaszczeniem składa kondolencje, po czym chłodno przypomina o likwidacji stada i umowie na hydroprocesor (retoryka: sukces). Aradesh opuszcza głowę, a w jego oczach wściekłość ustępuje żałobie: – Seth oddał życie za Shady Sands... Dotrzymam słowa. Dam wam namiary na Kryptę 15, gdy tylko pochowamy poległych. W tym samym czasie w lecznicy Gregor zaciska potężną łapę na drzewcu włóczni, patrząc z góry na wijącego się strzelca. – Lecz go. Rozliczymy się za to. Tylko uczciwie – warczy przez zęby, lecz groźna poza nie robi wrażenia na Razlo (retoryka: porażka). Medyk prycha z pogardą, odpychając kolosa: – Uczciwie? Grozisz mi pod moim dachem, bydlaku?! Antidotum kosztuje, a ja nie rozdaję chemii na ładne oczy morderców. Płaćcie, albo patrzcie, jak gnije! Peter milczy jak głaz pod drzwiami ratusza, ubezpieczając plecy Paula, gdy z zewnątrz dobiega krzyk straży wzywającej posiłki.
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Aradesh jest załamany śmiercią zwiadowcy; to idealny moment, by wyciągnąć od niego zapasy lub sprzęt przed drogą do Krypty 15.
+
+🛒 Można handlować: Razlo (/sklep)
+
+--- TURA 84 ---
+Deklaracje: Gregor: "toć powiedziałem, że się rozliczymy! Lecz go i podaj cenę!" Wrzasnąłem na medyka aby w końcu to do niego dotarło; Paul Olbinson: Czekam na dalsze wskazówki Aradesha
+Dexter majaczy w malignie na klepisku, rzężąc przez zaciśnięte zęby, podczas gdy jego organizm toczy agonalną walkę z robalowym jadem. W ratuszu Paul Olbinson stoi w napięciu, wyczekując dalszych słów Aradesha. Przywódca ociera dłonią twarz stężałą w bólu, po czym wskazuje na mapę: – Seth miał przyjaciół. Zbiorę kilku ludzi i wyruszymy po jego ciało. Wy poczekacie tutaj. Jeśli kłamiesz, przybyszu, nie opuścicie Shady Sands żywi. Tymczasem w chacie medyka atmosfera gęstnieje od grozy. – Toć powiedziałem, że się rozliczymy! Lecz go i podaj cenę! – ryczy Gregor, aż pył sypie się ze strzechy. Razlo cofa się o krok, lecz nie daje się zastraszyć potworowi (retoryka: porażka). – Pięćdziesiąt kapsli na stół, albo ten śmieć udusi się własnym językiem za dwie minuty! – skrzeczy lekarz, a stojący w kącie strażnik odbezpiecza karabin z głośnym, metalicznym szczękiem. Peter pod ścianą ratusza zaciska palce na ukrytym pistolecie, słysząc nerwowe krzyki dochodzące z placu.
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Nauka 59%]: Aradesh patrzy na zniszczoną mapę z oznaczeniami przedwojennych bunkrów; znasz te kody geodezyjne.
+
+🛒 Można handlować: Razlo (/sklep)
+
+--- TURA 85 ---
+Deklaracje: Paul Olbinson: Wykorzystuję okazję w rozmowie; Gregor: Uśmiecham się i Kładę na stół 50 kapsli. " Bardzo proszę". Bez odwracania się do strażnika w kącie dodaje "zabezpiecz go bo jescze zrobisz komuś krzywdę, a nie po to się tu zebraliśmy"; Peter_Łolker: Uspokajam swoje ruchy i nie przejmuję się umrytym pistoletem, co by nie wzbudzać podejżeń, wszystko jest ok
+Dexter majaczy na deskach, tocząc krwawą pianę. W ratuszu Paul Olbinson rzuca okiem na pożółkłą mapę Aradesha – kryptowe wyszkolenie od razu pozwala mu rozpoznać przedwojenne koordynaty sektorowe wskazujące zawaloną strukturę Krypty 15 na wschodzie. Tymczasem w chacie medyka Gregor wyszczerza zęby, sięga do sakwy i z brzękiem ciska na stół garść kapsli: – Bardzo proszę. Zabezpiecz go, bo jeszcze zrobisz komuś krzywdę, a nie po to się tu zebraliśmy – rzuca przez ramię do strażnika. Problem w tym, że w kieszeni mutant ma zaledwie trzydzieści kapsli; na blacie ląduje żałosna kupka złomu zamiast żądanej pięćdziesiątki. Razlo patrzy na marny stosik i purpurowieje z wściekłości: – Kpisz ze mnie, pokrako?! Brakuje dwudziestu kapsli! Strażnik ani drgnie, mierząc prosto w potylicę olbrzyma. W tym samym momencie w ratuszu Peter próbuje bez ruchu wtopić się w tło, lecz nerwowy grymas i nienaturalnie sztywna postawa przyciągają wzrok przybocznego Aradesha. Strażnik mruży oczy, dostrzegając podejrzane wybrzuszenie pod połami jego znoszonej kurtki.
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Aradesh szykuje wyprawę po zwłoki; możesz przekonać go, by z powodu zagrożenia bestiami wysłał tylko zwiad albo dał wam sprzęt na drogę.
+
+🛒 Można handlować: Razlo (/sklep)
+
+--- TURA 86 ---
+Deklaracje: Gregor: Dostaniesz kolejne 30 jak ten wydobrzeje; Peter_Łolker: Mówię „Aradesh to nie jest dobry moment na wysyłanie zwiadu, ledwo co pozbyliśmy się tych skorupiaków i rozwaliliśmy ich jaja, cała jaskinia jest skażona, odczekajcie kilka dni i będziecie mogli go sprowadzić cali i zdrowi. My chętnie ruszylibyśmy dalej jak tylko poskładają Dexa do kupy.”; Paul Olbinson: Proponuję, że to my odbierzemy zwłoki ale potrzebujemy do tego sprzętu oraz natychmiastowego leczenia Dextera, za darmo. W końcu działaliśmy na zlecenie Aradesha
+Dexter rzęzi na klepisku, tocząc siną pianę; jad trawi jego trzewia, a brak natychmiastowej pomocy oznacza rychły zgon. W ratuszu Paul z chłodnym opanowaniem przejmuje inicjatywę. Proponuje Aradeshowi, że to drużyna sprowadzi szczątki zwiadowcy w zamian za sprzęt i bezpłatne postawienie Dextera na nogi. Przywódca marszczy brwi, ale retoryka Paula trafia na podatny grunt – wódz kiwa ponuro głową, godząc się na układ. Tymczasem w chacie medyka Gregor rzuca w stronę Razlo obietnicę: – Dostaniesz kolejne trzydzieści, jak ten wydobrzeje. Lekarz prycha wściekle na bezczelną ofertę na krechę (handel: porażka). – Ani kapsla długu, mutancie! Bez brzęczącej waluty ten robak zdechnie! – krzyczy Razlo, a strażnik zaciska palec na spuście. W ratuszu wtrąca się Peter, apelując nerwowo: – Aradesh, to nie jest dobry moment na wysyłanie zwiadu, jaskinia jest skażona, odczekajcie kilka dni... Zbyt szybkie, niespójne słowa wzbudzają jednak nagłą podejrzliwość (retoryka: porażka). Przyboczny Aradesha natychmiast doskakuje do Petera, dostrzegając pod jego połami obrys przemyconego pistoletu 10 mm. – On ma gnata pod kurtką! – ryczy strażnik, unosząc broń.
+
+💬 **Okazje w rozmowie:**
+• Paul Olbinson [Retoryka 60%]: Aradesh waha się między obietnicą pomocy a natychmiastową egzekucją za wniesienie broni do ratusza.
+
+🛒 Można handlować: Razlo (/sklep)
+
+--- TURA 87 ---
+Deklaracje: Gregor: "dobra, dam jeden gruczoły zamiast 50 kapsli" wzdycham ciężko widząc że nic więcej nie ugram. Wyjdę na tym bardzo stratny, ale Dexter mi się za to wypłaci; Paul Olbinson: Mówię do strażnika zwracającego się do Petera, że też mam broń przy sobie i jeżeli kogokolwiek teraz winić to kiepską ochronę która nas nie sprawdzała gdy wróciliśmy. Rozkazującym głosem mówię do Aradesha żeby jego człowiek biegł do Razlo i przekazał że ma natychmiast leczyć Dextera; Peter_Łolker: Mam i jest ze mną bezpieczna, tak jak wszyscy tutaj zebrani. Ratuj nam kumpla, tak jak zgodził się Aradesh - mówię do strażnika
+Dexter leży bezwładnie w kącie chaty, rzężąc przez pianę zalewającą usta. W ratuszu Paul natychmiast przejmuje kontrolę – twardym, władczym tonem oświadcza, że sam również ma broń, zrzucając winę na nieudolną straż, po czym rozkazuje Aradeshowi natychmiast wysłać gońca do Razlo. Wódz, zbity z tropu chłodną bezczelnością, na moment zamiera, dając wiarę słowom dyplomaty. Jednak Peter nie ma tyle szczęścia – jego próba uspokojenia sytuacji spala na panewce. Zanim dokończy zdanie o bezpiecznej broni, przyboczny Aradesha wyprowadza brutalne uderzenie kolbą prosto w jego splot słoneczny. Cios zwala Petera z nóg, rozrywając skórę i wybijając powietrze z płuc w charkocie krwi (-7 HP). W chacie medyka Gregor próbuje ratować sytuację, proponując gruczoł jadowy zamiast gotówki, ale chciwy Razlo parska śmiechem, odrzucając targi. Nim mutant zdąży zareagować, czuwający strażnik wypala z bliska – ołowiana kula z karabinu szarpie mięśnie ramienia olbrzyma, rozbryzgując gęstą posokę po glinianej ścianie (-8 HP). Shady Sands staje się śmiertelną pułapką.
+
+--- TURA 88 ---
+Deklaracje: Paul Olbinson: Wołam do Aradesha aby uspokoił swojego psa i jeżeli natychmiast nie zaprzestanie walki to znacznie się krwawa jatka; Peter_Łolker: Próbuję złapać oddech i môwić w tym samym momencie „kurwa…co…j j j jest…” kiedy udaje mi się uspokoić dodaję „Aradesh nie taka była umowa…ja….p p p ier … dole”; Gregor: Patrzę z niedowierzaniem to na swoją ranę, to na strażnika. "Ała? Możemy się wszyscy uspokoić? Nie chcę z Wami walczyć"
+Dexter majaczy w malignie na klepisku, tocząc krwawą pianę, podczas gdy jad wypala mu trzewia. W ratuszu Paul Olbinson staje twardo naprzeciw Aradesha. – Uspokój swojego psa! Jeśli natychmiast nie zaprzestaniecie, zacznie się tu krwawa jatka! – grzmi Paul, a jego lodowata pewność siebie paraliżuje przywódcę osady (retoryka: sukces). Zszokowany Aradesh unosi dłoń, lecz pod drzwiami dochodzi do brutalnej egzekucji. Strażnik z dzikim warkotem wymierza Peterowi kolejny potężny cios okutą kolbą w żebra – kości pękają z suchym trzaskiem, a z gardła Łolkera tryska posoka (-8 HP). Leżący we krwi Peter próbuje złapać oddech: – Kurwa... co jest... Aradesh, nie taka była umowa... ja pierdolę... – lecz jego bełkotliwe skargi (retoryka: porażka) kwituje tylko zimny śmiech strażnika. Tymczasem w chacie medyka Gregor gapi się tępo na rozszarpane postrzałem ramię. – Ała? Możemy się wszyscy uspokoić? Nie chcę z wami walczyć – chrząka olbrzym, ale jego prośba brzmi dla obrońców jak tania kpina (retoryka: porażka). W chacie Razlo strażnik ponownie unosi lufę, a w ratuszu Peter krztusi się krwią pod butem wartownika.
+
+--- TURA 89 ---
+Deklaracje: Gregor: Nim strażnik podniesie broń szybkim ruchem włóczni wykonuje pchnięcie tępa stroną prosto w jego twarz by go ogłuszyć. Nie chcę go zabijać, dlatego tym razem nie ostrzem. "Spokój!" Wrzeszczę; Paul Olbinson: Mówię do Aradesha że jego strażnik ma ponieść karę za ten czyn ale najpierw ma biec do Razlo i powiedzieć mu co ustaliliśmy że leczy Dextera za darmo; Peter_Łolker: leżąc na ziemi i plując krwią, szukam momentu kiedy strażnik jest bardziej zainteresowany Paulem niż mną, wyjmuję nóż tak aby tego nie widział i przecinam mu ścięgno achillesa, aby zwalić go z nóg, jeżeli mi się udaje zabieram mu broń i walę kolbą w twarz odpłacając się, po czym mówię do Aradesha "starczy tych głupot- spluwam krwią na ziemię - wyślij kogoś, aby uratował nam kumpla"
+Dexter leży w malignie, tocząc pianę, podczas gdy sekundy dzielą go od śmierci. W ratuszu Paul Olbinson nie traci rezonu – lodowatym, twardym tonem żąda ukarania nadgorliwego strażnika i natychmiastowego wysłania rozkazu do Razlo. Jego słowa uderzają w Aradesha z siłą młota (retoryka: sukces), sprawiając, że wódz zastyga w bezruchu. Tymczasem w chacie medyka Gregor przechodzi do czynów: potężny drzewiec włóczni śmiga w powietrzu, gruchocząc kości twarzy strażnika, po czym poprawka tępym końcem posyła wartownika na deski w kałuży krwi i zębów (-13 HP, trup na miejscu). W tym samym momencie w ratuszu strażnik nie zamierza odpuszczać – butem i kolbą ponownie miażdży żebra Petera (-8 HP), doprowadzając go na skraj utraty przytomności. Zbroczony posoką Peter wyrywa zza cholewy nóż. Pierwsze cięcie pruje tylko powietrze, lecz drugie sięga celu – stal wbija się głęboko w ścięgno Achillesa strażnika (-2 HP), który z wyciem bólu osuwa się na jedno kolano. – Starczy tych głupot! – chrypi Peter, plując krwią na podłogę.
+
+--- TURA 90 ---
+Deklaracje: Gregor: Doskakuje szybko do Razlo i chwytam go za fraki i uderzam nim o blat. "Ulecz młodego!" Uderzam ponownie "natyhmiast"; Peter_Łolker: zabieram broń strażnika i walę go kolbą w mordę, krzycząc do Aradesha "Pomoc dla Dextera - JUŻ!"; Paul Olbinson: Wyciągam swoją dziesiątkę i strzelam w strażnika
+Dexter leży bezwładnie na klepisku u Razlo, tocząc krwawą pianę w malignie. W ratuszu Paul Olbinson wyszarpuje pistolet dziesięciomilimetrowy i wypala do rannego strażnika, lecz spudłowany pocisk rykoszetuje z metalicznym jękiem od glinianej ściany. W chacie medyka Gregor dopada do skamieniałego ze zgrozy Razlo. Łapska wielkoluda chwytają doktora za fraki i ciskają nim z głuchym łomotem o blat stołu operacyjnego. – Ulecz młodego! Natychmiast! – ryczy olbrzym, powtórnie tłukąc lekarzem o deski, aż fiolki z chemikaliami dzwonią o podłogę. W ratuszu broczący juchą Peter rzuca się na klęczącego wartownika, próbując wyrwać mu broń. Pierwszy zamach mija cel, ale drugi potężny cios pięścią miażdży nos strażnika w chrupnięciu chrząstek (-3 HP). – Pomoc dla Dextera, już! – wrzeszczy Peter ku zszokowanemu Aradeshowi. Ranny strażnik wyje z bólu i w akcie desperacji wypala z przyłożenia w brzuch Petera (-6 HP). Kula rozrywa tkanki Łolkera, rzucając go na skraj śmierci; w ratuszu unosi się siwy dym prochu, a Aradesh sięga ku własnej broni.
+
+--- TURA 91 ---
+Deklaracje: Gregor: Puszczam medyka i pytam go czy zacznie w końcu współpracę; Paul Olbinson: 📝 **Paul Olbinson:** Leczę Petera stimpackiem. Następnie mówię do Aradesha że on i strażnik mają rzucić broń i się poddać; Peter_Łolker: "pojebana akcja" chrypię, wyjmuję pistolet i strzelam do strażnika w głowę
+Dexter leży bez ruchu na klepisku, tocząc siną pianę pod ścianą lecznicy. Paul Olbinson dopada do zmasakrowanego Petera, rozrywa opakowanie stimpaka i w panice wbija igłę, lecz drżące dłonie partaczą zabieg – cenny płyn rozbryzguje się po podłodze, a rana w brzuchu dalej broczy posoką. – Rzućcie broń i poddajcie się! – krzyczy Paul do Aradesha, lecz wódz tylko zaciska zęby, mierząc ku nim z pistoletu. W chacie medyka Gregor puszcza potłuczonego Razlo i warczy basem: – Zaczniesz w końcu współpracę?! – Lekarz jednak kuli się w kącie i kategorycznie odmawia podania leku potworowi. W ratuszu ranny strażnik z rozciętym ścięgnem znowu wypala z bliska, rozrywając bok Petera (-5 HP). Łolker, wisząc na krawędzi zgonu, chrypi tylko przez krew: – Pojebana akcja... – po czym unosi dziesiątkę i strzela z przyłożenia prosto w twarz oprawcy. Huk rozrywa bębenki, a czaszka strażnika eksploduje w fontannie mózgu, kości i zębów (-11 HP). Bezgłowe truchło zwala się na deski.
+
+--- TURA 92 ---
+Deklaracje: Gregor: Podnoszę lekarza za szyję do góry. " Pokaż palcem antidotum" rozkazuje; Paul Olbinson: Mówię do strażnika walczącego z Peterem że mam miecz świetlny Lorda Vadera oraz że przeszedłem Star Citizena więc ma się poddać; Peter_Łolker: biorę swój stimpak i staram się go sobie zaaplikować
+Dexter leży bezwładnie na klepisku, tocząc gęstą pianę, podczas gdy neurotoksyna paraliżuje jego płuca. W ratuszu Paul Olbinson staje naprzeciw Aradesha i z kamienną powagą rzuca absurdalną tyradę o mieczu świetlnym Lorda Vadera i symulacji ze Star Citizena. O dziwo, pewność siebie Paula dezorientuje przywódcę – Aradesh waha się przez ułamek sekundy, opuszczając nieznacznie lufę (retoryka: sukces). W tym samym czasie w lecznicy Gregor łapie Razlo za gardło i podnosi skamlącego starca pod sam sufit. – Pokaż palcem antidotum! – ryczy mutant, a przerażony doktor trzęsącą się ręką wskazuje skrzynkę pod ladą. W ratuszu sekunda wahania dobiega jednak końca. Aradesh widzi zmasakrowanego strażnika i odzyskuje rezon. Zanim klęczący Peter zdoła sięgnąć po stimpak, wódz pociąga za spust. Ołowiana kula rozrywa klatkę piersiową Łolkera z głuchym mlaśnięciem (-5 HP). Peter pluje fontanną ciemnej, spienionej krwi i zwala się martwy na zakrwawione deski. Aradesh natychmiast przenosi lufę na Paula.
+
+--- TURA 93 ---
+Deklaracje: Paul Olbinson: Mówię że Aradesh splamił pamięć przodków oraz sprowadził hańbę na swoją rodzinę czyli Tandi. Żądam aby włożył pistolet do ust i pociągnął za spust; Gregor: Rzucam lekarzem w kąt niczym kukiełką. Wyciągam z kuferka antidotum oraz kapsle. Kucam przed Dexterem i aplikuję mu antidotum oraz stimpaka. Następnie rozglądam się co tu jeszce może mieć cenne Razlo nim Dexter się ocknie
+Dexter McFrog majaczy w malignie, leżąc bezwładnie na zakrwawionym klepisku i dławiąc się własną śliną. W ratuszu Paul Olbinson stawia wszystko na jedną kartę – patrząc w lufę pistoletu, ciska w twarz przywódcy osady jadowite oskarżenia o splamienie pamięci przodków i pohańbienie Tandi, żądając, by ten strzelił sobie w usta. Aradesh nie daje się jednak złamać. Twarz wodza tężeje w grymasie czystej furii, a jego palec bez wahania naciska na spust. Ołowiana kula rozrywa ramię Paula (-5 HP), bryzgając juchą na glinianą ścianę i niemal zwalając go z nóg. W tym samym czasie w lecznicy Gregor ciska starym lekarzem w kąt niczym szmacianą lalką. Wielkolud wyrywa z rozbitej skrytki antidotum oraz mieszek brzęczący czterdziestoma pięcioma kapslami. Olbrzym dopada do siniejącego Dextera, ładuje w niego fiolkę odtrutki i wbija stimpak prosto w udo, jednak grube, zmutowane paluchy partaczą procedurę medyczną – igła wykrzywia się w mięśniu, a cenny płyn wycieka na deski, nie przynosząc ulgi. W chacie unosi się smród krwi zabitego strażnika, a z ratusza dobiega echo kolejnego wystrzału.
+
+--- TURA 94 ---
+Deklaracje: Gregor: "hmmmmm" warczę z niezadowoleniem. Biorę kolejną ampułkę z antidotum i tym razem po prostu wkładam ją Dexterowi do ust i rozbijam. "Może pomoże, na mnie już pora". Zgarniam jeszcze broń i amunicję strażnika po czym podchodzę do drzwi i delikatnie przez nie wyglądam.; Paul Olbinson: Aradesh nie krępuj się. Spróbuj jeszcze raz. Gnat, usta, strzał. Zajmiemy się Tandi, naprawimy ją
+Dexter McFrog majaczy w malignie na deskach, niezdolny do wykonania jakiegokolwiek ruchu, podczas gdy jad powoli trawi jego wnętrzności. W ratuszu Paul Olbinson, brocząc juchą, syczy z jadowitą pogardą prosto w twarz przywódcy: – Aradesh, nie krępuj się. Spróbuj jeszcze raz. Gnat, usta, strzał. Zajmiemy się Tandi, naprawimy ją. Słowa uderzają w Aradesha z porażającą siłą (retoryka: sukces). Wódz blednie, a jego dłoń zaczyna drżeć pod naporem wstrząsu, lecz instynkt zabójcy bierze górę – pociąga za spust. Pocisk rozrywa mięśnie boku Paula (-7 HP), rzucając nim o ścianę w fontannie krwi i palącego bólu. W chacie medyka Gregor warczy zniecierpliwiony, po czym bez cackania wciska szklaną ampułkę z antidotum w gardło Dextera i miażdży ją kciukiem. Zmutowane łapy partaczą sprawę (pierwsza pomoc: porażka) – szkło kaleczy dziąsła, a cenny płyn miesza się z krwią i wycieka kącikiem ust. – Może pomoże, na mnie już pora – mruczy mutant, po czym zdziera z trupa strażnika karabin myśliwski oraz 10 sztuk amunicji .223. Olbrzym podkrada się do wyjścia i ostrożnie wygląda na zalaną słońcem, alarmowaną krzykami osadę.
+
+=== OSTATNIE TURY Z RZUTAMI (history) ===
+
+[Historia 1]
+Deklaracje: {'Gregor': 'Nim strażnik podniesie broń szybkim ruchem włóczni wykonuje pchnięcie tępa stroną prosto w jego twarz by go ogłuszyć. Nie chcę go zabijać, dlatego tym razem nie ostrzem. "Spokój!" Wrzeszczę', 'Paul Olbinson': 'Mówię do Aradesha że jego strażnik ma ponieść karę za ten czyn ale najpierw ma biec do Razlo i powiedzieć mu co ustaliliśmy że leczy Dextera za darmo', 'Peter_Łolker': 'leżąc na ziemi i plując krwią, szukam momentu kiedy strażnik jest bardziej zainteresowany Paulem niż mną, wyjmuję nóż tak aby tego nie widział i przecinam mu ścięgno achillesa, aby zwalić go z nóg, jeżeli mi się udaje zabieram mu broń i walę kolbą w twarz odpłacając się, po czym mówię do Aradesha "starczy tych głupot- spluwam krwią na ziemię - wyślij kogoś, aby uratował nam kumpla"'}
+Wyniki: ['Paul Olbinson, retoryka: 3k6=5 vs 11 → sukces', 'Gregor celuje (1 wolne PA)', 'Gregor (wlocznia): 3k6=11 vs 13 → trafienie, Strażnik u Razlo -4 HP', 'Gregor (wlocznia): 3k6=10 vs 13 → trafienie, Strażnik u Razlo -9 HP', 'Strażnik Aradesha rani: Peter_Łolker -8 HP (zostaje 15)', 'Peter_Łolker celuje (1 wolne PA)', 'Peter_Łolker (noz): 3k6=15 vs 10 → pudło', 'Peter_Łolker (noz): 3k6=10 vs 10 → trafienie, Strażnik Aradesha -2 HP']
+Scena: Dexter leży w malignie, tocząc pianę, podczas gdy sekundy dzielą go od śmierci. W ratuszu Paul Olbinson nie traci rezonu – lodowatym, twardym tonem żąda ukarania nadgorliwego strażnika i natychmiastowego wysłania rozkazu do Razlo. Jego słowa uderzają w Aradesha z siłą młota (retoryka: sukces), sprawiając, że wódz zastyga w bezruchu. Tymczasem w chacie medyka Gregor przechodzi do czynów: potężny drzewiec włóczni śmiga w powietrzu, gruchocząc kości twarzy strażnika, po czym poprawka tępym końcem posyła wartownika na deski w kałuży krwi i zębów (-13 HP, trup na miejscu). W tym samym momencie w ratuszu strażnik nie zamierza odpuszczać – butem i kolbą ponownie miażdży żebra Petera (-8 HP), doprowadzając go na skraj utraty przytomności. Zbroczony posoką Peter wyrywa zza cholewy nóż. Pierwsze cięcie pruje tylko powietrze, lecz drugie sięga celu – stal wbija się głęboko w ścięgno Achillesa strażnika (-2 HP), który z wyciem bólu osuwa się na jedno kolano. – Starczy tych głupot! – chrypi Peter, plując krwią na podłogę.
+
+[Historia 2]
+Deklaracje: {'Gregor': 'Doskakuje szybko do Razlo i chwytam go za fraki i uderzam nim o blat. "Ulecz młodego!" Uderzam ponownie "natyhmiast"', 'Peter_Łolker': 'zabieram broń strażnika i walę go kolbą w mordę, krzycząc do Aradesha "Pomoc dla Dextera - JUŻ!"', 'Paul Olbinson': 'Wyciągam swoją dziesiątkę i strzelam w strażnika'}
+Wyniki: ['Gregor, walka_wrecz: 3k6=9 vs 13 → sukces', 'Paul Olbinson celuje (2 wolne PA)', 'Paul Olbinson (pistolet_10mm): 3k6=10 vs 9 → pudło', 'Peter_Łolker celuje (1 wolne PA)', 'Peter_Łolker (piesci): 3k6=14 vs 11 → pudło', 'Peter_Łolker (piesci): 3k6=8 vs 11 → trafienie, Strażnik Aradesha -3 HP', 'Strażnik Aradesha rani: Peter_Łolker -6 HP (zostaje 9)']
+Scena: Dexter leży bezwładnie na klepisku u Razlo, tocząc krwawą pianę w malignie. W ratuszu Paul Olbinson wyszarpuje pistolet dziesięciomilimetrowy i wypala do rannego strażnika, lecz spudłowany pocisk rykoszetuje z metalicznym jękiem od glinianej ściany. W chacie medyka Gregor dopada do skamieniałego ze zgrozy Razlo. Łapska wielkoluda chwytają doktora za fraki i ciskają nim z głuchym łomotem o blat stołu operacyjnego. – Ulecz młodego! Natychmiast! – ryczy olbrzym, powtórnie tłukąc lekarzem o deski, aż fiolki z chemikaliami dzwonią o podłogę. W ratuszu broczący juchą Peter rzuca się na klęczącego wartownika, próbując wyrwać mu broń. Pierwszy zamach mija cel, ale drugi potężny cios pięścią miażdży nos strażnika w chrupnięciu chrząstek (-3 HP). – Pomoc dla Dextera, już! – wrzeszczy Peter ku zszokowanemu Aradeshowi. Ranny strażnik wyje z bólu i w akcie desperacji wypala z przyłożenia w brzuch Petera (-6 HP). Kula rozrywa tkanki Łolkera, rzucając go na skraj śmierci; w ratuszu unosi się siwy dym prochu, a Aradesh sięga ku własnej broni.
+
+[Historia 3]
+Deklaracje: {'Gregor': 'Puszczam medyka i pytam go czy zacznie w końcu współpracę', 'Paul Olbinson': '📝 **Paul Olbinson:** Leczę Petera stimpackiem. Następnie mówię do Aradesha że on i strażnik mają rzucić broń i się poddać', 'Peter_Łolker': '"pojebana akcja" chrypię, wyjmuję pistolet i strzelam do strażnika w głowę'}
+Wyniki: ['Gregor, retoryka: 3k6=11 vs 6 → porażka', 'Paul Olbinson, pierwsza_pomoc: 3k6=17 vs 11 → porażka', 'Strażnik Aradesha rani: Peter_Łolker -5 HP (zostaje 4)', 'Peter_Łolker celuje (2 wolne PA)', 'Peter_Łolker (pistolet_10mm): 3k6=7 vs 10 → trafienie, Strażnik Aradesha -11 HP', '📦 Paul Olbinson traci/oddaje: stimpak x1']
+Scena: Dexter leży bez ruchu na klepisku, tocząc siną pianę pod ścianą lecznicy. Paul Olbinson dopada do zmasakrowanego Petera, rozrywa opakowanie stimpaka i w panice wbija igłę, lecz drżące dłonie partaczą zabieg – cenny płyn rozbryzguje się po podłodze, a rana w brzuchu dalej broczy posoką. – Rzućcie broń i poddajcie się! – krzyczy Paul do Aradesha, lecz wódz tylko zaciska zęby, mierząc ku nim z pistoletu. W chacie medyka Gregor puszcza potłuczonego Razlo i warczy basem: – Zaczniesz w końcu współpracę?! – Lekarz jednak kuli się w kącie i kategorycznie odmawia podania leku potworowi. W ratuszu ranny strażnik z rozciętym ścięgnem znowu wypala z bliska, rozrywając bok Petera (-5 HP). Łolker, wisząc na krawędzi zgonu, chrypi tylko przez krew: – Pojebana akcja... – po czym unosi dziesiątkę i strzela z przyłożenia prosto w twarz oprawcy. Huk rozrywa bębenki, a czaszka strażnika eksploduje w fontannie mózgu, kości i zębów (-11 HP). Bezgłowe truchło zwala się na deski.
+
+[Historia 4]
+Deklaracje: {'Gregor': 'Podnoszę lekarza za szyję do góry. " Pokaż palcem antidotum" rozkazuje', 'Paul Olbinson': 'Mówię do strażnika walczącego z Peterem że mam miecz świetlny Lorda Vadera oraz że przeszedłem Star Citizena więc ma się poddać', 'Peter_Łolker': 'biorę swój stimpak i staram się go sobie zaaplikować'}
+Wyniki: ['Pojawia się: Aradesh', 'Gregor, walka_wrecz: 3k6=10 vs 14 → sukces', 'Paul Olbinson, retoryka: 3k6=8 vs 9 → sukces', 'Aradesh rani: Peter_Łolker -5 HP (zostaje 0)', '☠️ Peter_Łolker ginie na stałe.']
+Scena: Dexter leży bezwładnie na klepisku, tocząc gęstą pianę, podczas gdy neurotoksyna paraliżuje jego płuca. W ratuszu Paul Olbinson staje naprzeciw Aradesha i z kamienną powagą rzuca absurdalną tyradę o mieczu świetlnym Lorda Vadera i symulacji ze Star Citizena. O dziwo, pewność siebie Paula dezorientuje przywódcę – Aradesh waha się przez ułamek sekundy, opuszczając nieznacznie lufę (retoryka: sukces). W tym samym czasie w lecznicy Gregor łapie Razlo za gardło i podnosi skamlącego starca pod sam sufit. – Pokaż palcem antidotum! – ryczy mutant, a przerażony doktor trzęsącą się ręką wskazuje skrzynkę pod ladą. W ratuszu sekunda wahania dobiega jednak końca. Aradesh widzi zmasakrowanego strażnika i odzyskuje rezon. Zanim klęczący Peter zdoła sięgnąć po stimpak, wódz pociąga za spust. Ołowiana kula rozrywa klatkę piersiową Łolkera z głuchym mlaśnięciem (-5 HP). Peter pluje fontanną ciemnej, spienionej krwi i zwala się martwy na zakrwawione deski. Aradesh natychmiast przenosi lufę na Paula.
+
+[Historia 5]
+Deklaracje: {'Paul Olbinson': 'Mówię że Aradesh splamił pamięć przodków oraz sprowadził hańbę na swoją rodzinę czyli Tandi. Żądam aby włożył pistolet do ust i pociągnął za spust', 'Gregor': 'Rzucam lekarzem w kąt niczym kukiełką. Wyciągam z kuferka antidotum oraz kapsle. Kucam przed Dexterem i aplikuję mu antidotum oraz stimpaka. Następnie rozglądam się co tu jeszce może mieć cenne Razlo nim Dexter się ocknie'}
+Wyniki: ['Gregor, pierwsza_pomoc: 3k6=12 vs 7 → porażka', 'Paul Olbinson, retoryka: 3k6=13 vs 9 → porażka', 'Aradesh rani: Paul Olbinson -5 HP (zostaje 27)', '📦 Gregor traci/oddaje: stimpak x1', 'Gregor zdobywa: antidotum x1', 'Gregor zdobywa: kapsle x45']
+Scena: Dexter McFrog majaczy w malignie, leżąc bezwładnie na zakrwawionym klepisku i dławiąc się własną śliną. W ratuszu Paul Olbinson stawia wszystko na jedną kartę – patrząc w lufę pistoletu, ciska w twarz przywódcy osady jadowite oskarżenia o splamienie pamięci przodków i pohańbienie Tandi, żądając, by ten strzelił sobie w usta. Aradesh nie daje się jednak złamać. Twarz wodza tężeje w grymasie czystej furii, a jego palec bez wahania naciska na spust. Ołowiana kula rozrywa ramię Paula (-5 HP), bryzgając juchą na glinianą ścianę i niemal zwalając go z nóg. W tym samym czasie w lecznicy Gregor ciska starym lekarzem w kąt niczym szmacianą lalką. Wielkolud wyrywa z rozbitej skrytki antidotum oraz mieszek brzęczący czterdziestoma pięcioma kapslami. Olbrzym dopada do siniejącego Dextera, ładuje w niego fiolkę odtrutki i wbija stimpak prosto w udo, jednak grube, zmutowane paluchy partaczą procedurę medyczną – igła wykrzywia się w mięśniu, a cenny płyn wycieka na deski, nie przynosząc ulgi. W chacie unosi się smród krwi zabitego strażnika, a z ratusza dobiega echo kolejnego wystrzału.
+
+[Historia 6]
+Deklaracje: {'Gregor': '"hmmmmm" warczę z niezadowoleniem. Biorę kolejną ampułkę z antidotum i tym razem po prostu wkładam ją Dexterowi do ust i rozbijam. "Może pomoże, na mnie już pora". Zgarniam jeszcze broń i amunicję strażnika po czym podchodzę do drzwi i delikatnie przez nie wyglądam.', 'Paul Olbinson': 'Aradesh nie krępuj się. Spróbuj jeszcze raz. Gnat, usta, strzał. Zajmiemy się Tandi, naprawimy ją'}
+Wyniki: ['Gregor, pierwsza_pomoc: 3k6=10 vs 6 → porażka', 'Paul Olbinson, retoryka: 3k6=5 vs 10 → sukces', 'Aradesh rani: Paul Olbinson -7 HP (zostaje 20)', '📦 Gregor traci/oddaje: antidotum x1', 'Gregor zdobywa: karabin x1', 'Gregor zdobywa: .223 x10']
+Scena: Dexter McFrog majaczy w malignie na deskach, niezdolny do wykonania jakiegokolwiek ruchu, podczas gdy jad powoli trawi jego wnętrzności. W ratuszu Paul Olbinson, brocząc juchą, syczy z jadowitą pogardą prosto w twarz przywódcy: – Aradesh, nie krępuj się. Spróbuj jeszcze raz. Gnat, usta, strzał. Zajmiemy się Tandi, naprawimy ją. Słowa uderzają w Aradesha z porażającą siłą (retoryka: sukces). Wódz blednie, a jego dłoń zaczyna drżeć pod naporem wstrząsu, lecz instynkt zabójcy bierze górę – pociąga za spust. Pocisk rozrywa mięśnie boku Paula (-7 HP), rzucając nim o ścianę w fontannie krwi i palącego bólu. W chacie medyka Gregor warczy zniecierpliwiony, po czym bez cackania wciska szklaną ampułkę z antidotum w gardło Dextera i miażdży ją kciukiem. Zmutowane łapy partaczą sprawę (pierwsza pomoc: porażka) – szkło kaleczy dziąsła, a cenny płyn miesza się z krwią i wycieka kącikiem ust. – Może pomoże, na mnie już pora – mruczy mutant, po czym zdziera z trupa strażnika karabin myśliwski oraz 10 sztuk amunicji .223. Olbrzym podkrada się do wyjścia i ostrożnie wygląda na zalaną słońcem, alarmowaną krzykami osadę.

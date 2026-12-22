@@ -1,0 +1,5 @@
+discord.py>=2.7,<3
+google-genai
+anthropic
+python-dotenv
+tzdata

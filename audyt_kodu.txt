@@ -1,0 +1,397 @@
+=== GM.PY ===
+"""Warstwa komunikacji z modelem (zoptymalizowana pod kątem zużycia tokenów i jakości)."""
+import json, logging, os, re
+from google import genai
+from google.genai import types
+import game
+
+NARRATE_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-neon")
+PLAN_MODEL = os.getenv("GEMINI_PLAN_MODEL", "gemini-3.5-flash-lite")
+FALLBACK_MODEL = os.getenv("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash-lite")
+API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+client = genai.Client(api_key=API_KEY)
+
+with open(os.getenv("PROMPT_FILE", "prompt.md"), encoding="utf-8") as f:
+    SYSTEM_PROMPT = f.read().strip()
+
+def parse(raw):
+    raw = raw.strip()
+    m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", raw, re.S)
+    if m:
+        raw = m.group(1)
+    else:
+        a, b = raw.find("{"), raw.rfind("}")
+        if a != -1 and b != -1:
+            raw = raw[a:b+1]
+    import re as _re
+    cleaned = raw.strip()
+    if cleaned.startswith("```"):
+        cleaned = _re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = _re.sub(r"\s*```$", "", cleaned)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        # Usuń trailing commas i spróbuj wyciągnąć sam obiekt JSON
+        cleaned = _re.sub(r",\s*([}\]])", r"\1", cleaned)
+        m = _re.search(r"\{.*\}", cleaned, _re.S)
+        if m:
+            cleaned = m.group(0)
+        return json.loads(cleaned)
+
+def _build_config(expect_json, thinking_budget):
+    kwargs = dict(
+        system_instruction=SYSTEM_PROMPT,
+        temperature=0.6 if expect_json else 0.85,
+        response_mime_type="application/json" if expect_json else "text/plain",
+        safety_settings=[
+            types.SafetySetting(category="HARM_CATEGORY_HATE_SPEECH", threshold="BLOCK_NONE"),
+            types.SafetySetting(category="HARM_CATEGORY_HARASSMENT", threshold="BLOCK_NONE"),
+            types.SafetySetting(category="HARM_CATEGORY_DANGEROUS_CONTENT", threshold="BLOCK_NONE"),
+            types.SafetySetting(category="HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold="BLOCK_NONE"),
+        ],
+    )
+    try:
+        kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=thinking_budget)
+    except Exception:
+        pass
+    return types.GenerateContentConfig(**kwargs)
+
+async def ask(user_prompt, context_str, expect_json=True, primary_model=None, thinking_budget=1024):
+    cfg = _build_config(expect_json, thinking_budget)
+    full = f"{user_prompt}\n\n---\nKONTEKST GRY:\n{context_str}"
+    first = primary_model or (PLAN_MODEL if expect_json else NARRATE_MODEL)
+    models = (first, FALLBACK_MODEL) if first != FALLBACK_MODEL else (first, NARRATE_MODEL)
+    for m in models:
+        try:
+            resp = await client.aio.models.generate_content(model=m, contents=full, config=cfg)
+            if resp and resp.text:
+                return resp.text
+        except Exception:
+            logging.exception("Błąd modelu %s", m)
+    raise RuntimeError("Wszystkie modele Gemini zawiodły.")
+
+def context(s, mode="narrate"):
+    """Kompaktowy format tekstowy kontekstu (~45% mniej tokenów niż pełny JSON)."""
+    lines = [f"TRYB: {s.get('mode', 'eksploracja')} | KLIMAT: {s.get('tone', 'mieszany')}"]
+
+    if s.get("enemies"):
+        enemies_str = ", ".join(f"{k}({v} HP)" for k, v in s["enemies"].items())
+        lines.append(f"WROGOWIE: {enemies_str}")
+    if s.get("trader"):
+        t = s["trader"]
+        lines.append(f"HANDLARZ: {t['nazwa']} [{', '.join(t.get('towary', []))}]")
+
+    lines.append("GRACZE:")
+    for uid, p in s.get("players", {}).items():
+        if not p.get("alive"):
+            continue
+        eq = {**p.get("items", {}), **p.get("story", {})}
+        eq_str = ",".join(f"{k}:{v}" for k, v in eq.items() if v) or "brak"
+        base = (
+            f"- {p['name']} | HP:{p['hp']}/{p['max_hp']} | Stan:{game.format_statuses(p)} | "
+            f"Ini:{game.initiative(p)} | PA:{game.max_ap(p)} | Broń:{p.get('weapon')} | "
+            f"Pancerz:{p.get('armor') or 'brak'} | Eq:[{eq_str}]"
+        )
+        if mode == "plan":
+            tagged = set(p.get("tagged", []))
+            sk = ",".join(f"{k}:{v}" for k, v in p.get("skills", {}).items() if v >= 30 or k in tagged)
+            base += f" | Um:[{sk}]"
+        elif p.get("opis"):
+            base += f" | Opis:{p['opis'][:120]}"
+        lines.append(base)
+
+    bs_lines = []
+    for _uid, _p in s.get("players", {}).items():
+        if _p.get("alive") and _p.get("backstory_secrets"):
+            _joined = " | ".join(str(x)[:1000] for x in _p["backstory_secrets"][-8:])
+            bs_lines.append(f"* {_p['name']}: {_joined}")
+    if bs_lines:
+        lines.append("TAJNE BACKSTORY (WYŁĄCZNIE DO WIEDZY MG — NIE UJAWNIAJ WPROST INNYM GRACZOM):\n" + "\n".join(bs_lines))
+
+    if s.get("scene_state"):
+        lines.append("STAN SCENY:\n" + "\n".join(f"* {x}" for x in s["scene_state"][:10]))
+    if s.get("chronicle"):
+        lines.append("KRONIKA:\n" + "\n".join(f"* {x}" for x in s["chronicle"][-20:]))
+    if s.get("summary"):
+        lines.append(f"TŁO: {s['summary']}")
+
+    hist = s.get("history", [])
+    if hist:
+        if mode == "plan":
+            last = hist[-1]
+            lines.append(f"OSTATNIA SCENA: {last.get('scena', '')[:600]}")
+        else:
+            recent = []
+            for h in hist[-3:]:
+                dekl = "; ".join(f"{k}: {v}" for k, v in (h.get("deklaracje") or {}).items())
+                recent.append(f"Deklaracje: {dekl}\nScena: {h.get('scena', '')}")
+            lines.append("OSTATNIE TURY:\n" + "\n---\n".join(recent))
+
+    return "\n".join(lines)
+
+PLAN_PROMPT = """Przeanalizuj deklaracje graczy i zaplanuj mechaniczne rzuty oraz zmiany stanu.
+Zwróć WYŁĄCZNIE poprawny JSON:
+{
+  "tryb_akcji": false,
+  "nowi_wrogowie": [{"nazwa": "Bandzior", "hp": 18}],
+  "testy": [{"gracz": "Imię", "umiejetnosc": "retoryka", "bron": null, "cel": null, "modyfikator": 0, "koszt_pa": 0}],
+  "zagrozenia": [{"nazwa": "Bandzior", "wrog": true, "cel": "Imię", "szansa": 45, "kosci": 1, "inicjatywa": 9, "naklada_stan": null}],
+  "leczenie_sojusznika": [{"kto": "ImięDawcy", "komu": "ImięBiorcy", "przedmiot": "stimpak"}],
+  "transakcje": [{"gracz": "Imię", "typ": "kup", "przedmiot": "stimpak", "ilosc": 1}],
+  "utracone_przedmioty": [{"gracz": "Imię", "przedmiot": "kapsle", "ilosc": 20}],
+  "lupy": [{"gracz": "Imię", "przedmiot": "kapsle", "ilosc": 15, "typ": null, "klasa": "zwykla"}],
+  "nowe_stany": [{"gracz": "Imię", "stan": "krwawienie", "czas": 3}],
+  "usun_stany": [{"gracz": "Imię", "stan": "krwawienie"}],
+  "hasla": ["krótka wskazówka narracyjna"]
+}
+
+ZASADY:
+1. DEESKALACJA: Jeśli gracz negocjuje, blefuje, przekupuje lub skrada się (`retoryka`, `handel`, `skradanie`), zaplanuj jego test, ale NIE GENERUJ `zagrozenia` (ataku NPC) przeciwko niemu w tej samej turze. Ustaw `tryb_akcji: true` TYLKO gdy trwa otwarta walka lub pościg.
+2. INICJATYWA: Wyższa `Ini` = działa wcześniej. Jeśli szybszy gracz negocjuje (`retoryka`, `handel`), a wolniejszy atakuje ten sam cel — zaplanuj oba testy (silnik sam wstrzyma strzał wolniejszego przy sukcesie negocjacji). Jeśli szybszy strzela pierwszy, negocjacje wolniejszego dostają modyfikator `-20`.
+3. LEKI: Użycie `stimpak`, `bandaz`, `antidotum`, `radaway`, `krople_do_oczu` z ekwipunku (na sobie lub towarzyszu) wpisuj ZAWSZE do `leczenie_sojusznika` — NIGDY nie rób testu `pierwsza_pomoc` na leki i NIGDY nie wpisuj ich do `utracone_przedmioty`.
+4. UMIEJĘTNOŚCI: bron_lekka, bron_ciezka, bron_energetyczna, walka_wrecz, bron_biala, rzucanie, pierwsza_pomoc, medycyna, skradanie, wytrychy, kradziez, pulapki, nauka, naprawa, retoryka, handel, hazard, przetrwanie.
+5. BRONIE: piesci, noz, wlocznia, pistolet_10mm, strzelba, karabin, minigun, pistolet_laserowy, granat.
+6. STANY: krwawienie, ogluszenie, oslepienie, zatrucie, napromieniowanie.
+7. Nie wymyślaj rzutów dla prostych, bezpiecznych czynności."""
+
+PLAN_PROMPT += "\n11. HAZARD VS HANDEL: Wszystkie gry losowe, kasyno, karty, kości, ruletka, automaty, obstawianie walk, zakłady i bukmacherka ZAWSZE używają umiejętności `hazard` (NIGDY `handel`!). Umiejętność `handel` stosuj wyłącznie do kupna/sprzedaży towarów, negocjowania cen, wyceny łupów i stawek za zlecenia."
+
+PLAN_PROMPT += "\n8. OKAZJE DIALOGOWE I ROZMOWA: Jeśli gracz nawiązuje do OKAZJI DIALOGOWYCH Z OSTATNIEJ SCENY lub próbuje kogoś przekonać, zastraszyć, blefować, targować się albo użyć wiedzy w rozmowie (np. `retoryka`, `handel`, `nauka`, `medycyna`, `naprawa`, `przetrwanie`), OBOWIĄZKOWO zaplanuj dla niego test tej umiejętności w `testy`!"
+
+
+PLAN_PROMPT += """
+9. HANDEL, PACZKI I PRZEKAZYWANIE PRZEDMIOTÓW: W "transakcje" podawaj opcjonalne pole "cena" (całkowity wynegocjowany koszt w kapslach, np. 50 za nóż z informacją lub 4 za paczkę 12 szt. śrutu: {"gracz":"Imię","typ":"kup","przedmiot":"srut","ilosc":12,"cena":4}). Gdy gracz oddaje lub podaje przedmiot innemu graczowi (również tuż po zakupie!), dodaj wpis do listy "przekazania": [{"od":"Imię dawcy","do":"Imię odbiorcy","przedmiot":"klucz_przedmiotu","ilosc":1}]."""
+
+PLAN_PROMPT += """
+10. TRYB NAPIĘCIA (`"tryb_napiecia": true/false` w JSON planu): Gdy sytuacja robi się gęsta i stresowa (np. zamknięta brama, dłonie na kaburach, skradanie obok strażnika, przesłuchanie, negocjacje na ostrzu noża), ale NIKT jeszcze nie zaatakował (`tryb_akcji: false`), ustaw `"tryb_napiecia": true`. W stanie napięcia kolejność graczy decyduje o tym, kto pierwszy zareaguje, a KAŻDY blef, zastraszenie, negocjacja pod presją lub ryzykowny manewr MUSI mieć zaplanowany rzut w `testy` (`retoryka`, `handel`, `skradanie`, `wytrychy`) – nie dawaj automatycznego sukcesu za sam opis! Gdy napięcie opadnie (udane dogadanie się, wycofanie), ustaw `"tryb_napiecia": false`."""
+
+PLAN_PROMPT += """
+11. ZAPŁATA ZA ZLECENIA, NAGRODY I WYGRANE INDYWIDUALNE:
+- Wygrane u bukmachera, w kasynie, kartach, kościach, hazardzie oraz prywatne zlecenia należą WYŁĄCZNIE do TEGO gracza, który obstawiał / grał / wykonywał akcję. NIGDY nie dziel ich między resztę drużyny!
+- Wpisy {"gracz":"Imię","przedmiot":"kapsle","ilosc":KWOTA} w "lupy" dodawaj TYLKO dla osób, które fizycznie odbierają kasę. Na całą drużynę dziel wypłatę tylko wtedy, gdy zleceniodawca wyraźnie płaci wszystkim albo sami gracze w deklaracjach dzielą łup.
+- Przed przyjęciem zakładu u bukmachera, w hazardzie lub zapłaty sprawdź aktualną liczbę kapsli gracza w kontekście – NIGDY nie pozwól postawić ani wydać więcej, niż ma w ekwipunku (jeśli nie ma tyle, przyjmij tylko posiadaną kwotę lub odrzuć zakład/transakcję).
+- ROZRÓŻNIENIE "utracone" vs "lupy": Gdy gracz DAJE, WRĘCZA, RZUCA, PŁACI lub STAWIA kapsle/przedmioty NPC-owi (łapówka, napiwek, zakład, darowizna), wpisuj je WYŁĄCZNIE do "utracone" – NIGDY do "lupy"! Do "lupy" wpisuj TYLKO to, co gracz DOSTAJE, ZDOBYWA lub ZNAJDUJE.
+- Jeśli konkretna kwota nie padła wcześniej w rozmowie, ustal uczciwą stawkę (np. 100–250 kapsli za transport/eskortę) – NIGDY nie zostawiaj pustego "lupy" przy wypłacie!"""
+
+async def plan(s):
+    ctx = context(s, mode="plan")
+    hidden_set = set(s.get("hidden", []))
+    acts = {
+        s["players"][u]["name"]: (f"[TAJNA AKCJA - SKRYCIE] {a}" if u in hidden_set else a)
+        for u, a in s["actions"].items() if u in s["players"]
+    }
+    last_hist = (s.get("history") or [{}])[-1]
+    last_opps = last_hist.get("okazje_dialogowe") or last_hist.get("okazje") or []
+    opp_note = f"\nOKAZJE DIALOGOWE Z OSTATNIEJ SCENY (użycie wymaga zaplanowania testu umiejętności!): {json.dumps(last_opps, ensure_ascii=False)}" if last_opps else ""
+    fd = s.get("forced_danger")
+    danger_map = {
+        "male": (
+            "PRIORYTET ABSOLUTNY (NADPISUJE ZASADĘ 1) — WYMUSZONE ZAGROŻENIE MAŁE: "
+            "W tej turze MUSI dojść do nagłej komplikacji lub pułapki (np. kradzież, urwany pasek plecaka, awaria/zacięcie sprzętu, żrący wyciek). "
+            "OBOWIĄZKOWO wpisz utratę 1 przedmiotu lub kapsli w 'utracone_przedmioty' (albo zaplanuj trudny test ratunkowy z modyfikatorem -20)!"
+        ),
+        "srednie": (
+            "PRIORYTET ABSOLUTNY (NADPISUJE ZASADĘ 1) — WYMUSZONE ZAGROŻENIE ŚREDNIE: "
+            "W tej turze MUSI dojść do nagłego ataku, zasadzki lub wypadku (np. ostrzał z ukrycia, atak mutanta, zawalenie stropu)! "
+            "OBOWIĄZKOWO ustaw 'tryb_akcji': true ORAZ dodaj wpis w 'zagrozenia' zadający realne obrażenia HP jednemu lub kilku graczom w tej turze!"
+        ),
+        "duze": (
+            "PRIORYTET ABSOLUTNY (NADPISUJE ZASADĘ 1) — WYMUSZONE ZAGROŻENIE DUŻE (ŚMIERTELNE): "
+            "W tej turze MUSI dojść do śmiertelnie groźnego zdarzenia (np. snajper, eksplozja miny/granatu, elitarny wróg, zawalenie budynku)! "
+            "OBOWIĄZKOWO ustaw 'tryb_akcji': true ORAZ dodaj w 'zagrozenia' potężny atak lub śmiertelną pułapkę o wysokich obrażeniach, która może zabić lub ciężko ranić postać!"
+        ),
+    }
+    danger_note = f"\n{danger_map[fd]}" if fd in danger_map else ""
+    prompt = f"{PLAN_PROMPT}{opp_note}{danger_note}\n\nDEKLARACJE GRACZY:\n{json.dumps(acts, ensure_ascii=False)}"
+    for _attempt in range(2):
+        raw = await ask(prompt, ctx, expect_json=True, primary_model=PLAN_MODEL, thinking_budget=768)
+        try:
+            return parse(raw)
+        except json.JSONDecodeError:
+            if _attempt == 1:
+                raise
+
+NARRATE_PROMPT = """Opisz przebieg tury na podstawie kontekstu, deklaracji graczy i DOKŁADNYCH WYNIKÓW Z SILNIKA.
+Zwróć WYŁĄCZNIE poprawny JSON:
+{
+  "scena": "Opis tury po polsku (2-3 zwięzłe akapity) + krótkie pytanie na koniec.",
+  "stan_sceny": ["aktualny, prawdziwy fakt o otoczeniu i NPC-ach, maks 10 pozycji"],
+  "kronika": ["ważny, trwały fakt fabularny, maks 2 pozycje"],
+  "cel_osiagniety": null,
+  "handlarz": null,
+  "okazje_dialogowe": ["Imię [Umiejętność]: krótka podpowiedź do wykorzystania w scenie"],
+  "sekrety": {}
+}
+
+ZASADY:
+1. SUKCES TO SUKCES: Przy udanym `retoryka` lub `handel` NPC MUSI zareagować pozytywnie (wstrzymać ogień, opuścić broń, zawrzeć układ). Nigdy nie strzela po udanym teście retoryki!
+2. HIERARCHIA HP I STANÓW: Jeśli w `GRACZE` postać ma `HP > 0` i `Stan: zdrowy`, jest przytomna i na nogach. Usuń ze `stan_sceny` stare wpisy o jej nieprzytomności lub wykrwawianiu się.
+3. SZANUJ WYNIKI: Opisz dokładnie to, co zaszło w `wyniki_silnika` (trafienia, pudła, wstrzymanie ognia i ubezpieczanie na muszce, śmierć wroga zanim zaatakował, leczenie, przedmioty).
+4. `cel_osiagniety`: `{"opis": "...", "waga": "male|srednie|duze"}` lub `null`.
+5. `handlarz`: `{"nazwa": "Imię", "towary": ["stimpak", "bandaz"]}` (tylko nazwy z cennika) lub `null`."""
+
+NARRATE_PROMPT += """
+8. EKSPLORACJA I ROZGLĄDANIE SIĘ: Gdy gracz deklaruje, że się rozgląda, szuka, bada teren lub obserwuje okolicę, NIE zbywaj go ogólnikiem! Opisz szczegółowo otoczenie i wymień w narracji konkretne 2-3 elementy do interakcji: ciekawe miejscówki/przejścia, przedmioty/ślady oraz widoczne osoby lub sylwetki, dając graczom jasne opcje dalszego działania."""
+
+NARRATE_PROMPT += """
+9. SPÓJNOŚĆ Z WYNIKAMI SILNIKA: Nie opisuj otrzymania konkretnej zapłaty, przedmiotów ani wyleczenia, jeśli nie ma ich w "wyniki_silnika" (chyba że dopiero padła słowna obietnica bez przekazania do ręki)."""
+
+NARRATE_PROMPT += """
+10. TAJNE BACKSTORY GRACZY: Jeśli postać ma wpisy w `TAJNE BACKSTORY`, możesz subtelnie nawiązywać do nich w fabule, spotkaniach lub prywatnych wiadomościach (`sekrety`), ale NIGDY nie zdradzaj ich treści reszcie drużyny w jawnym opisie sceny, chyba że sam gracz wyraźnie ujawnił je w swojej akcji."""
+
+async def narrate(s, log, hasla=None):
+    ctx = context(s, mode="narrate")
+    hidden_set = set(s.get("hidden", []))
+    acts = {
+        s["players"][u]["name"]: (f"[TAJNA AKCJA - SKRYCIE] {a}" if u in hidden_set else a)
+        for u, a in s["actions"].items() if u in s["players"]
+    }
+    secret_players = [s["players"][u]["name"] for u in hidden_set if u in s["players"]]
+    payload = {"deklaracje": acts, "wyniki_silnika": log, "wskazowki": hasla or []}
+    prompt = f"{NARRATE_PROMPT}\n\nDANE TURY:\n{json.dumps(payload, ensure_ascii=False)}"
+    raw = await ask(prompt, ctx, expect_json=True, primary_model=NARRATE_MODEL, thinking_budget=768)
+    return parse(raw)
+
+async def summarize(s):
+    data = {
+        "stare_streszczenie": s.get("summary", ""),
+        "kronika": s.get("chronicle", [])[-15:],
+        "sceny": [h.get("scena", "") for h in s.get("history", [])[:-10]],
+    }
+    return await ask(
+        "Streść dotychczasowy przebieg kampanii w JEDNYM zwięzłym akapicie po polsku (maks. 100 słów), zachowując kluczowe imiona, długi, sojusze i aktualny cel.",
+        json.dumps(data, ensure_ascii=False),
+        expect_json=False,
+        primary_model=PLAN_MODEL,
+        thinking_budget=256,
+    )
+
+=== GAME.PY (od linii 550 do końca) ===
+        st = rem.get("stan")
+        if uid and st in STATUSES and remove_status(s["players"][uid], st):
+            log.append(f"🩹 {rem['gracz']}: usunięto stan {STATUSES[st]['nazwa']}.")
+
+    for ns in plan.get("nowe_stany", []):
+        uid = name_to_uid.get(ns.get("gracz"))
+        st = ns.get("stan")
+        dur = max(1, min(99, int(ns.get("czas", 3))))
+        if uid and st in STATUSES and add_status(s["players"][uid], st, dur):
+            log.append(f"{STATUSES[st]['ikona']} {ns['gracz']} wpada w stan: {STATUSES[st]['nazwa']}!")
+
+    # Transakcje handlowe zadeklarowane bezpośrednio w /akcja
+    trader = s.get("trader")
+    for tr in plan.get("transakcje", [])[:8]:
+        n = tr.get("gracz")
+        uid = name_to_uid.get(n)
+        kind = str(tr.get("typ", "")).lower().strip()
+        item = _norm_item_key(tr.get("przedmiot", ""))
+        qty = max(1, min(200, int(tr.get("ilosc", 1))))
+        raw_cost = tr.get("cena")
+        custom_cost = int(raw_cost) if raw_cost is not None and str(raw_cost).isdigit() else None
+        if not uid or not item or kind not in ("kup", "sprzedaj"):
+            continue
+        p = s["players"][uid]
+        if s["enemies"] or not trader or s.get("mode") == "napiecie":
+            log.append(f"🛒 {n}: handel niemożliwy (brak handlarza lub trwa walka).")
+            continue
+        if kind == "kup":
+            if item not in trader.get("towary", []) and item not in PRICES:
+                log.append(f"🛒 {n}: {trader['nazwa']} nie ma na sprzedaż: {item}.")
+            elif trade(p, item, qty, True, custom_total=custom_cost):
+                cost = custom_cost if custom_cost is not None else PRICES[item] * qty
+                log.append(f"🛒 {n} kupuje: {item} x{qty} (-{cost} kapsli, zostało {p['items'].get('kapsle', 0)})")
+            else:
+                need = custom_cost if custom_cost is not None else PRICES.get(item, 0) * qty
+                log.append(f"🛒 {n}: za mało kapsli na {item} x{qty} (koszt: {need}).")
+        else:
+            if trade(p, item, qty, False, custom_total=custom_cost):
+                gain = custom_cost if custom_cost is not None else (PRICES[item] * qty) // 2
+                log.append(f"🛒 {n} sprzedaje: {item} x{qty} (+{gain} kapsli, ma {p['items'].get('kapsle', 0)})")
+            else:
+                log.append(f"🛒 {n}: nie może sprzedać {item} x{qty} (brak towaru lub handlarz nie skupuje).")
+
+    # Przekazywanie przedmiotów i kapsli między graczami
+    for gv in plan.get("przekazania", [])[:10]:
+        g_name = gv.get("od")
+        r_name = gv.get("do")
+        g_uid = name_to_uid.get(g_name)
+        r_uid = name_to_uid.get(r_name)
+        item = _norm_item_key(gv.get("przedmiot", ""))
+        qty = max(1, min(500, int(gv.get("ilosc", 1))))
+        if not g_uid or not r_uid or g_uid == r_uid or not item:
+            continue
+        gp, rp = s["players"][g_uid], s["players"][r_uid]
+        have = gp["items"].get(item, 0)
+        if have <= 0:
+            continue
+        moved = min(have, qty)
+        remove_item(gp, item, moved)
+        give_item(rp, item, moved)
+        log.append(f"🤝 {gp['name']} przekazuje {rp['name']}: {item} x{moved}")
+
+    # Utrata / oddanie przedmiotów w wyniku fabuły
+    for lost in plan.get("utracone_przedmioty", [])[:12]:
+        uid = name_to_uid.get(lost.get("gracz"))
+        item = str(lost.get("przedmiot") or "").strip()
+        qty = max(1, min(10000, int(lost.get("ilosc", 1))))
+        if not uid or not item: continue
+        if item == "kapsle":
+            have = max(0, int(s["players"][uid].get("items", {}).get("kapsle", 0)))
+            if qty > have:
+                log.append(f"⚠️ {lost['gracz']}: próba wydania/postawienia {qty} kapsli (ma tylko {have}) — ucięto do {have}.")
+                qty = have
+            if qty <= 0:
+                continue
+        taken = remove_item(s["players"][uid], item, qty)
+        if taken > 0:
+            log.append(f"📦 {lost['gracz']} traci/oddaje: {item} x{taken}")
+
+    # Łupy
+    for l in plan.get("lupy", [])[:8]:
+        n, item = l.get("gracz"), create_item(s, l)
+        max_q = 5000 if item in ("kapsle", "naboje_10mm", "srut_12", "naboje_556", "ogniwo") else 100
+        qty = max(1, min(max_q, int(l.get("ilosc", 1))))
+        if n not in ids or not s["players"][ids[n]]["alive"]: continue
+        p = s["players"][ids[n]]
+        if not item: continue
+        if item == "stimpak": qty = min(qty, 3)
+        give_item(p, item, qty)
+        log.append(f"{n} zdobywa: {item} x{qty}")
+
+    # Rozliczenie efektów stanów na koniec tury (DoT) i przeniesienie niewykorzystanych PA na Inicjatywę
+    want_action = (bool(plan.get("tryb_akcji")) or bool(s["enemies"])) and not peace_achieved
+    for uid, p in living(s).items():
+        tick_statuses(p, log)
+        unused_pa = max(0, max_ap(p) - p.get("ap_spent", 0))
+        if want_action and uid in s["actions"] and unused_pa > 0:
+            p["pa_carry"] = unused_pa
+        elif not want_action:
+            p["pa_carry"] = 0
+        p["ap_spent"] = 0
+
+    # Automatyczne przełączanie trybu Eksploracja <-> Napięcie <-> Akcja
+    old_mode = s.get("mode", "eksploracja")
+    raw_tension = plan.get("tryb_napiecia")
+    want_tension = (
+        not want_action
+        and not peace_achieved
+        and (bool(raw_tension) if raw_tension is not None else old_mode == "napiecie")
+    )
+    if want_action and old_mode != "akcja":
+        s["mode"] = "akcja"
+        s["turn_order"] = compute_turn_order(s)
+        order_names = " → ".join(s["players"][u]["name"] for u in s["turn_order"] if u in s["players"])
+        log.append(f"⚔️ TRYB AKCJI! Kolejność wg Inicjatywy: {order_names}")
+    elif want_tension and old_mode != "napiecie":
+        s["mode"] = "napiecie"
+        s["turn_order"] = compute_turn_order(s)
+        order_names = " → ".join(s["players"][u]["name"] for u in s["turn_order"] if u in s["players"])
+        log.append(f"⚠️ STAN NAPIĘCIA! Kolejność działań wg Inicjatywy: {order_names}")
+    elif not want_action and not want_tension and old_mode in ("akcja", "napiecie"):
+        s["mode"] = "eksploracja"
+        s["turn_order"] = []
+        log.append("🧭 Napięcie opadło – powrót do trybu EKSPLORACJI.")
+    elif s["mode"] in ("akcja", "napiecie"):
+        s["turn_order"] = compute_turn_order(s)
+
+    return log
