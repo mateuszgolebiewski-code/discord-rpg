@@ -4,7 +4,7 @@ from discord import app_commands
 from discord.ext import tasks
 from dotenv import load_dotenv
 load_dotenv()
-import game, gm, creator, turns
+import game, gm, creator, turns, bug_fixer
 
 logging.basicConfig(level=logging.INFO)
 GUILD = discord.Object(id=int(os.getenv("GUILD_ID", "0")))
@@ -14,7 +14,9 @@ lock = asyncio.Lock()
 
 class Bot(discord.Client):
     def __init__(self):
-        super().__init__(intents=discord.Intents.default())
+        _intents = discord.Intents.default()
+        _intents.message_content = True
+        super().__init__(intents=_intents)
         self.tree = app_commands.CommandTree(self)
     async def setup_hook(self):
         self.add_view(TurnView())
@@ -1332,6 +1334,11 @@ async def deadline():
 
 @deadline.before_loop
 async def _wait(): await bot.wait_until_ready()
+
+
+@bot.event
+async def on_raw_reaction_add(payload):
+    await bug_fixer.handle_reaction(bot, payload)
 
 if __name__ == "__main__":
     bot.run(os.environ["DISCORD_TOKEN"])
