@@ -1,0 +1,75 @@
+=== KATALOG ===
+/home/ubuntu/fallout-bot
+
+=== PLIKI ===
+total 964
+drwxr-xr-x  6 ubuntu ubuntu   4096 Dec 23 11:55 .
+drwxr-x--- 14 ubuntu ubuntu   4096 Dec 23 11:52 ..
+-rw-r--r--  1 ubuntu ubuntu     10 Dec 13 20:25 .dockerignore
+-rw-r--r--  1 ubuntu ubuntu   1025 Dec 23 08:33 .env
+-rw-rw-r--  1 ubuntu ubuntu    338 Dec 22 20:50 .env.example
+drwxrwxr-x  8 ubuntu ubuntu   4096 Dec 23 11:30 .git
+-rw-rw-r--  1 ubuntu ubuntu    160 Dec 22 20:50 .gitignore
+-rw-r--r--  1 ubuntu ubuntu    148 Dec 13 20:25 Dockerfile
+-rw-r--r--  1 ubuntu ubuntu   2838 Dec 13 20:25 INSTRUKCJA.md
+-rw-rw-r--  1 ubuntu ubuntu   6074 Dec 22 21:03 README.md
+drwxrwxr-x  2 ubuntu ubuntu   4096 Dec 23 11:29 __pycache__
+-rw-rw-r--  1 ubuntu ubuntu  23511 Dec 17 21:24 audyt_kodu.txt
+drwxrwxr-x  3 ubuntu ubuntu   4096 Dec 23 08:34 backups
+-rw-rw-r--  1 ubuntu ubuntu  75652 Dec 23 11:29 bot.py
+-rw-rw-r--  1 ubuntu ubuntu  15497 Dec 23 08:35 bug_fixer.py
+-rw-rw-r--  1 ubuntu ubuntu 219841 Dec 23 11:44 bundle.txt
+-rw-r--r--  1 ubuntu ubuntu  11568 Dec 19 23:03 creator.py
+drwxr-xr-x  2 root   root     4096 Dec 23 10:51 data
+-rw-r--r--  1 ubuntu ubuntu    115 Dec 13 20:25 docker-compose.yml
+-rwxrwxr-x  1 ubuntu ubuntu   1617 Dec 18 12:08 dump.sh
+-rw-r--r--  1 ubuntu ubuntu  52792 Dec 23 11:28 game.py
+-rw-r--r--  1 ubuntu ubuntu  28128 Dec 23 11:28 gm.py
+-rw-rw-r--  1 ubuntu ubuntu  21380 Dec 19 23:03 items.json
+-rw-r--r--  1 ubuntu ubuntu    904 Dec 13 20:25 lore.py
+-rw-rw-r--  1 ubuntu ubuntu 177547 Dec 17 20:21 pelne_archive.txt
+-rw-r--r--  1 root   root     5820 Dec 21 07:09 postacie_do_grafik.md
+-rw-r--r--  1 ubuntu ubuntu   4047 Dec 19 23:03 prompt.md
+-rw-rw-r--  1 ubuntu ubuntu 194651 Dec 15 18:01 raport_sesji.txt
+-rw-r--r--  1 ubuntu ubuntu     62 Dec 14 19:02 requirements.txt
+-rw-r--r--  1 ubuntu ubuntu   1136 Dec 19 23:07 turns.py
+-rw-rw-r--  1 ubuntu ubuntu  60704 Dec 23 11:55 zrzut_dla_ai.txt
+
+=== DOCKER COMPOSE ===
+
+--- docker-compose.yml ---
+services:
+  bot:
+    build: .
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+
+--- Dockerfile ---
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+CMD ["python","-u","bot.py"]
+
+
+=== OSTATNIE COMMITI GIT ===
+fd45161 feat: add lightweight private character karma (/karta + DM deltas)
+07082e7 feat: separate turn narrative from mechanics into compact grey embed
+7399d24 feat: add faction reputation system (/reputacja, /rep) with GM integration
+4092636 feat: add public quest journal (/zadania, /zadanie) with secret filtering
+deb58d6 feat: add quest journal (/zadania, /zadanie) integrated with gm.narrate()
+6825121 feat: auto-report resolve() exceptions with traceback to #bugi
+d288a6a feat: render /status and /karta as colored Discord embeds with HP/XP bars
+d4b7fc2 feat: inject matching lore.py snippets into gm.narrate()
+f16371e feat: post changelog on restart when PRs are merged
+78a4bba Merge pull request #1 from mateuszgolebiewski-code/fix/bug-1585209937066328087-4212
+
+=== KONTENERY ===
+NAMES               IMAGE                     STATUS          PORTS
+fallout-bot-bot-1   fallout-bot-bot           Up 30 minutes   
+signal-bot          signal-bot                Up 3 weeks      
+n8n                 docker.n8n.io/n8nio/n8n   Up 5 weeks      0.0.0.0:5678->5678/tcp, [::]:5678->5678/tcp

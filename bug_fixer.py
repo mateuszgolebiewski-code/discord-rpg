@@ -1,3 +1,43 @@
+
+def _safe_json_loads_fixer(raw: str):
+    import json, re
+    txt = (raw or "").strip()
+    if not txt:
+        return {}
+    if txt.startswith("```"):
+        txt = re.sub(r"^```(?:json)?\s*", "", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"\s*```$", "", txt).strip()
+    dec = json.JSONDecoder(strict=False)
+    try:
+        obj, _ = dec.raw_decode(txt)
+        return obj
+    except Exception:
+        start_obj, start_arr = txt.find("{"), txt.find("[")
+        starts = [i for i in (start_obj, start_arr) if i != -1]
+        if starts:
+            txt = txt[min(starts):]
+        out = []
+        in_str = False
+        esc = False
+        for ch in txt:
+            if esc:
+                out.append(ch); esc = False; continue
+            if ch == "\\":
+                out.append(ch); esc = True; continue
+            if ch == '"':
+                in_str = not in_str; out.append(ch); continue
+            if in_str and ch == "\n":
+                out.append("\\n"); continue
+            if in_str and ch == "\r":
+                out.append("\\r"); continue
+            if in_str and ch == "\t":
+                out.append("\\t"); continue
+            if ord(ch) < 32:
+                continue
+            out.append(ch)
+        obj, _ = dec.raw_decode("".join(out).lstrip())
+        return obj
+
 """Automatyczna analiza zgłoszeń bugów na Discordzie i otwieranie PR na GitHubie."""
 import asyncio
 import base64
@@ -58,7 +98,7 @@ def _parse_json(raw: str):
         a, b = raw.find("{"), raw.rfind("}")
         if a != -1 and b != -1:
             raw = raw[a:b + 1]
-    return json.loads(raw)
+    return _safe_json_loads_fixer(raw)
 
 
 def _gh_request(method: str, path: str, payload=None):
@@ -79,7 +119,7 @@ def _gh_request(method: str, path: str, payload=None):
     try:
         with urllib.request.urlopen(req, timeout=25) as resp:
             body = resp.read().decode("utf-8")
-            return json.loads(body) if body else {}
+            return _safe_json_loads_fixer(body) if body else {}
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"GitHub API {e.code} ({path}): {detail[:400]}")
@@ -165,7 +205,7 @@ def _apply_edits(files_map: dict, edits: list):
         if fname.endswith(".py"):
             compile(updated[fname], fname, "exec")
         elif fname.endswith(".json"):
-            json.loads(updated[fname])
+            _safe_json_loads_fixer(updated[fname])
 
     return {f: updated[f] for f in sorted(touched)}
 

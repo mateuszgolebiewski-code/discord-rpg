@@ -1,0 +1,945 @@
+
+============================================================
+FILE: game.py
+============================================================
+  ...
+  20:     "wytrychy": ("PE", 1),
+  21:     "kradziez": ("AG", 2),
+  22:     "pulapki": ("PE", 1),
+  23:     "nauka": ("IN", 3),
+  24:     "naprawa": ("IN", 2),
+  25:     "retoryka": ("CH", 3),
+  26:     "handel": ("CH", 2),
+  27:     "hazard": ("LK", 3),
+  28:     "przetrwanie": ("EN", 2),
+  29: }
+  30: 
+  31: ITEMS_PATH = os.getenv("ITEMS_PATH", "items.json")
+  32: 
+  ...
+  46:     for k, v in ITEMS.items() if v.get("typ") == "pancerz"
+  47: }
+  48: MEDICAL = {
+  49:     k: (v["efekt"], v["wartosc"])
+  50:     for k, v in ITEMS.items() if v.get("typ") == "medykament"
+  51: }
+  52: PRICES = {
+  53:     k: int(v["cena"])
+  54:     for k, v in ITEMS.items() if int(v.get("cena", 0)) > 0 and k != "kapsle"
+  55: }
+  56: ITEM_DESC = {
+  57:     k: str(v.get("opis", "")).strip()
+  58:     for k, v in ITEMS.items() if v.get("opis")
+  59: }
+  60: UNIQUE_ITEMS = {
+  ...
+  98:     "tu_i_teraz": "[poz.3] Natychmiastowy awans o 1 poziom",
+  99:     "uwodziciel": "[poz.3, EN 5, AG 5] Większa szansa na sukcesy w uwodzeniu (fabularnie)",
+ 100:     "dlugowieczny": "[poz.12, EN 4] +4 dodatkowe max HP przy każdym awansie",
+ 101:     "lekki_krok": "[poz.9, AG 5, LK 5] Jednorazowo +15% do pulapki",
+ 102:     "zywa_anatomia": "[poz.12, medycyna 60%] +10% do medycyna i +3 obr. w walce",
+ 103:     "mistrz_zlodziei": "[poz.12, wytrychy 50%, kradziez 50%] +15% do wytrychy i kradziez",
+ 104:     "mistrz_handlu": "[poz.12, CH 7, handel 65%] -25% do cen zakupów u handlarzy",
+ 105:     "medyk": "[poz.12, pierwsza_pomoc 40% lub medycyna 40%] +10% do pierwsza_pomoc i medycyna",
+ 106:     "wiecej_krytykow": "[poz.6, LK 6] Łatwiejszy krytyk (3k6 <= 5 przy trafieniu)",
+ 107:     "zlota_raczka": "[poz.12, nauka 40% lub naprawa 40%] +10% do nauka i naprawa",
+ 108:     "negocjator": "[poz.6, handel 50%, retoryka 50%] +10% do handel i retoryka",
+ 109:     "odpornosc_rad": "[poz.6, EN 6, IN 4] -1 obr. od stanu napromieniowanie",
+ 110:     "piroman": "[poz.9, bron_ciezka 60%] +4 obr. z miotacz_ognia i koktajl_molotowa",
+ 111:     "sprzedawca": "[poz.6, handel 50%] Jednorazowo +20% do handel",
+ 112:     "cicha_smierc": "[poz.18, AG 9, skradanie 70%, walka_wrecz 70%] +50% obr. wręcz/białą (styl skrytobójcy)",
+ 113:     "odpornosc_jad": "[poz.6, EN 3] -2 obr. od stanu zatrucie",
+ 114:     "mowca": "[poz.9, retoryka 50%] Jednorazowo +20% do retoryka",
+ 115:     "przetrwaniec": "[poz.3, EN 6, IN 6, przetrwanie 40%] Jednorazowo +20% do przetrwanie",
+ 116:     "pojetny_uczen": "[poz.3, IN 4] +10% bonusowego XP",
+ 117:     "zlodziej": "[poz.3] +10% do skradanie, wytrychy, kradziez i pulapki",
+  ...
+ 147:     "tu_i_teraz": {"lvl": 3},
+ 148:     "uwodziciel": {"lvl": 3, "sp": {"EN": 5, "AG": 5}},
+ 149:     "dlugowieczny": {"lvl": 12, "sp": {"EN": 4}},
+ 150:     "lekki_krok": {"lvl": 9, "sp": {"AG": 5, "LK": 5}},
+ 151:     "zywa_anatomia": {"lvl": 12, "sk": {"medycyna": 60}},
+ 152:     "mistrz_zlodziei": {"lvl": 12, "sk": {"wytrychy": 50, "kradziez": 50}},
+ 153:     "mistrz_handlu": {"lvl": 12, "sp": {"CH": 7}, "sk": {"handel": 65}},
+ 154:     "medyk": {"lvl": 12, "sk_any": {"pierwsza_pomoc": 40, "medycyna": 40}},
+ 155:     "wiecej_krytykow": {"lvl": 6, "sp": {"LK": 6}},
+ 156:     "zlota_raczka": {"lvl": 12, "sk_any": {"nauka": 40, "naprawa": 40}},
+ 157:     "negocjator": {"lvl": 6, "sk": {"handel": 50, "retoryka": 50}},
+ 158:     "odpornosc_rad": {"lvl": 6, "sp": {"EN": 6, "IN": 4}},
+ 159:     "piroman": {"lvl": 9, "sk": {"bron_ciezka": 60}},
+ 160:     "sprzedawca": {"lvl": 6, "sk": {"handel": 50}},
+ 161:     "cicha_smierc": {"lvl": 18, "sp": {"AG": 9}, "sk": {"skradanie": 70, "walka_wrecz": 70}},
+ 162:     "odpornosc_jad": {"lvl": 6, "sp": {"EN": 3}},
+ 163:     "mowca": {"lvl": 9, "sk": {"retoryka": 50}},
+ 164:     "przetrwaniec": {"lvl": 3, "sp": {"EN": 6, "IN": 6}, "sk": {"przetrwanie": 40}},
+ 165:     "pojetny_uczen": {"lvl": 3, "sp": {"IN": 4}},
+ 166:     "zlodziej": {"lvl": 3},
+  ...
+ 211:     "archive": [],
+ 212:     "summary": "",
+ 213:     "chronicle": [],
+ 214:     "scene_state": [],
+ 215:     "achieved": [],
+ 216:     "quests": [],
+ 217:     "reputation": {},
+ 218:     "trader": None,
+ 219:     "traders": [],
+ 220:     "enemy_statuses": {},
+ 221:     "votes": {},
+ 222:     "vote_since": 0,
+ 223:     "skip": [],
+ 224:     "away": [],
+ 225:     "hidden": [],
+  ...
+ 386:     if p.get("weapon") != "piesci" and p["items"].get(p.get("weapon"), 0) < 1:
+ 387:         p["weapon"] = "piesci"
+ 388:     if p.get("armor") and p["items"].get(p["armor"], 0) < 1:
+ 389:         p["armor"] = None
+ 390: 
+ 391: def give_item(p, item, qty=1):
+ 392:     if item in ITEMS or item in PRICES or item in WEAPONS or item in ARMOR or item in MEDICAL or item == "kapsle" or item.startswith(("naboje_", "srut_", "ogniwo")):
+ 393:         p["items"][item] = p["items"].get(item, 0) + qty
+ 394:     else:
+ 395:         p.setdefault("story", {})[item] = p.get("story", {}).get(item, 0) + qty
+ 396: 
+ 397: def remove_item(p, item, qty=1):
+ 398:     if p["items"].get(item, 0) > 0:
+  ...
+ 428:     return n
+ 429: 
+ 430: def _apply_item_def(k, v):
+ 431:     ITEMS[k] = v
+ 432:     if v.get("opis"):
+ 433:         ITEM_DESC[k] = str(v["opis"]).strip()
+ 434:     price = _safe_int(v.get("cena"), 0, 0)
+ 435:     if price > 0 and k != "kapsle":
+ 436:         PRICES[k] = price
+ 437:     if v.get("unikat"):
+ 438:         UNIQUE_ITEMS.add(k)
+ 439:     typ = v.get("typ")
+ 440:     if typ == "bron" and v.get("umiejetnosc") in SKILLS:
+ 441:         WEAPONS[k] = (
+ 442:             v["umiejetnosc"],
+  ...
+ 452:         MEDICAL[k] = (v["efekt"], v.get("wartosc"))
+ 453: 
+ 454: def reset_custom_items():
+ 455:     base = load_items()
+ 456:     ITEMS.clear(); ITEMS.update(base)
+ 457:     WEAPONS.clear(); ARMOR.clear(); MEDICAL.clear()
+ 458:     PRICES.clear(); ITEM_DESC.clear(); UNIQUE_ITEMS.clear()
+ 459:     for k, v in base.items():
+ 460:         _apply_item_def(k, v)
+ 461: 
+ 462: def sync_custom_items(s):
+ 463:     for k, v in (s.get("custom") or {}).items():
+ 464:         if isinstance(v, dict):
+  ...
+ 475:     opis = str(l.get("opis") or "").strip()
+ 476:     if not typ and not opis:
+ 477:         return raw
+ 478:     entry = {
+ 479:         "nazwa": raw.replace("_", " ").capitalize(),
+ 480:         "typ": typ or "inne",
+ 481:         "cena": _safe_int(l.get("cena"), 0, 0, 5000),
+ 482:         "opis": opis[:300] or "Niezwykły przedmiot znaleziony na pustkowiach.",
+ 483:     }
+ 484:     if l.get("unikat") or l.get("klasa") == "unikat":
+ 485:         entry["unikat"] = True
+ 486:     if entry["typ"] == "bron":
+ 487:         entry["umiejetnosc"] = l.get("umiejetnosc") if l.get("umiejetnosc") in SKILLS else "bron_lekka"
+  ...
+ 548:         _boost("wytrychy", 15); _boost("kradziez", 15)
+ 549:     elif name == "medyk":
+ 550:         _boost("pierwsza_pomoc", 10); _boost("medycyna", 10)
+ 551:     elif name == "zlota_raczka":
+ 552:         _boost("nauka", 10); _boost("naprawa", 10)
+ 553:     elif name == "negocjator":
+ 554:         _boost("handel", 10); _boost("retoryka", 10)
+ 555:     elif name == "sprzedawca":
+ 556:         _boost("handel", 20)
+ 557:     elif name == "mowca":
+ 558:         _boost("retoryka", 20)
+ 559:     elif name == "przetrwaniec":
+ 560:         _boost("przetrwanie", 20)
+ 561:     elif name == "zlodziej":
+ 562:         for k in ("skradanie", "wytrychy", "kradziez", "pulapki"):
+  ...
+ 664: def _norm_item_key(raw):
+ 665:     t = unicodedata.normalize("NFKD", str(raw).lower().strip()).encode("ascii", "ignore").decode("ascii")
+ 666:     t = re.sub(r"[^a-z0-9]+", "_", t).strip("_")
+ 667:     aliases = {"srut": "srut_12", "pudelko_srutu": "srut_12", "paczka_srutu": "srut_12", "naboje_srut": "srut_12", "nozyk": "noz"}
+ 668:     return aliases.get(t, t)
+ 669: 
+ 670: def trade(p, item, qty, buy, custom_total=None):
+ 671:     item = _norm_item_key(item)
+ 672:     if item not in PRICES:
+ 673:         return False
+ 674:     price = PRICES[item]
+ 675:     if buy:
+ 676:         base_cost = max(0, int(custom_total)) if custom_total is not None else price * qty
+ 677:         cost = int(base_cost * 0.75) if "mistrz_handlu" in p.get("perks", []) else base_cost
+ 678:         if p["items"].get("kapsle", 0) < cost:
+ 679:             return False
+ 680:         p["items"]["kapsle"] -= cost
+ 681:         give_item(p, item, qty)
+ 682:         return True
+ 683:     if p["items"].get(item, 0) < qty:
+ 684:         return False
+ 685:     remove_item(p, item, qty)
+ 686:     gain = max(0, int(custom_total)) if custom_total is not None else (price * qty) // 2
+ 687:     p["items"]["kapsle"] = p["items"].get("kapsle", 0) + gain
+ 688:     return True
+ 689: 
+ 690: def get_traders(s):
+ 691:     ts = s.get("traders")
+ 692:     if isinstance(ts, list) and ts:
+ 693:         return ts
+ 694:     t = s.get("trader")
+ 695:     return [t] if isinstance(t, dict) and t.get("nazwa") else []
+ 696: 
+ 697: def set_trader(s, data):
+ 698:     items = data if isinstance(data, list) else ([data] if isinstance(data, dict) else [])
+ 699:     valid = []
+ 700:     for d in items:
+ 701:         if not isinstance(d, dict) or not d.get("nazwa"):
+ 702:             continue
+ 703:         goods = list(dict.fromkeys(_norm_item_key(x) for x in d.get("towary", []) if _norm_item_key(x) in PRICES and _norm_item_key(x) not in UNIQUE_ITEMS))
+ 704:         if goods:
+ 705:             valid.append({"nazwa": str(d["nazwa"])[:40], "towary": goods})
+ 706:     s["traders"] = valid
+ 707:     s["trader"] = valid[0] if valid else None
+ 708: 
+ 709: def remember(s, facts):
+ 710:     added = False
+ 711:     for f in facts:
+ 712:         f = str(f).strip()[:200]
+ 713:         if f and f not in s["chronicle"] and len(s["chronicle"]) < 100:
+  ...
+ 849:                     ok, crit, shown = check(p, p["skills"][skill], mod)
+ 850:                 if ok:
+ 851:                     result = "krytyczny sukces" if crit else "sukces"
+ 852:                 else:
+ 853:                     result = "krytyczna porażka" if crit else "porażka"
+ 854:                 log.append(f"{p['name']}, {skill}: {shown} → {result}")
+ 855:                 if ok and skill in ("retoryka", "handel"):
+ 856:                     peace_achieved = True
+ 857:                     peace_maker = p["name"]
+ 858:         else:
+ 859:             p = s["players"][ids[t["cel"]]]
+ 860:             enemy_name = str(t.get("nazwa") or "Wróg")
+ 861:             if not p["alive"]:
+  ...
+ 951:         st = ns.get("stan")
+ 952:         dur = _safe_int(ns.get("czas"), 3, 1, 99)
+ 953:         if uid and st in STATUSES and add_status(s["players"][uid], st, dur):
+ 954:             log.append(f"{STATUSES[st]['ikona']} {ns['gracz']} wpada w stan: {STATUSES[st]['nazwa']}!")
+ 955: 
+ 956:     # Transakcje handlowe zadeklarowane bezpośrednio w /akcja
+ 957:     traders = get_traders(s)
+ 958:     all_goods = {_norm_item_key(x) for t in traders for x in t.get("towary", [])}
+ 959:     for tr in plan.get("transakcje", [])[:8]:
+ 960:         n = tr.get("gracz")
+ 961:         uid = name_to_uid.get(n)
+ 962:         kind = str(tr.get("typ", "")).lower().strip()
+ 963:         item = _norm_item_key(tr.get("przedmiot", ""))
+ 964:         qty = _safe_int(tr.get("ilosc"), 1, 1, 200)
+ 965:         raw_cost = tr.get("cena")
+ 966:         custom_cost = _safe_int(raw_cost, None, 0) if raw_cost is not None else None
+ 967:         if custom_cost is not None and item in PRICES:
+ 968:             base_total = (PRICES[item] * qty) if kind == "kup" else ((PRICES[item] * qty) // 2)
+ 969:             if base_total > 0 and not (0.7 * base_total <= custom_cost <= 1.3 * base_total):
+ 970:                 custom_cost = None
+ 971:         if not uid or not item or kind not in ("kup", "sprzedaj"):
+ 972:             continue
+ 973:         p = s["players"][uid]
+ 974:         if s.get("mode") in ("akcja", "napiecie") or s["enemies"] or not traders:
+ 975:             log.append(f"🛒 {n}: handel niemożliwy (brak handlarza lub trwa walka).")
+ 976:             continue
+ 977:         if kind == "kup":
+ 978:             if item in UNIQUE_ITEMS:
+ 979:                 log.append(f"🛒 {n}: unikatu `{item}` nie można kupić u handlarza.")
+ 980:             elif item not in all_goods or item not in PRICES:
+ 981:                 log.append(f"🛒 {n}: żaden z handlarzy nie ma na sprzedaż: {item}.")
+ 982:             elif trade(p, item, qty, True, custom_total=custom_cost):
+ 983:                 cost = custom_cost if custom_cost is not None else PRICES[item] * qty
+ 984:                 log.append(f"🛒 {n} kupuje: {item} x{qty} (-{cost} kapsli, zostało {p['items'].get('kapsle', 0)})")
+ 985:             else:
+ 986:                 need = custom_cost if custom_cost is not None else PRICES.get(item, 0) * qty
+ 987:                 log.append(f"🛒 {n}: za mało kapsli na {item} x{qty} (koszt: {need}).")
+ 988:         else:
+ 989:             if trade(p, item, qty, False, custom_total=custom_cost):
+ 990:                 gain = custom_cost if custom_cost is not None else (PRICES[item] * qty) // 2
+ 991:                 log.append(f"🛒 {n} sprzedaje: {item} x{qty} (+{gain} kapsli, ma {p['items'].get('kapsle', 0)})")
+ 992:             else:
+ 993:                 log.append(f"🛒 {n}: nie może sprzedać {item} x{qty} (brak towaru lub handlarz nie skupuje).")
+ 994: 
+ 995:     # Przekazywanie przedmiotów (items + story) i kapsli między graczami
+ 996:     for gv in plan.get("przekazania", [])[:10]:
+ 997:         g_uid = name_to_uid.get(gv.get("od"))
+ 998:         r_uid = name_to_uid.get(gv.get("do"))
+ 999:         item = _norm_item_key(gv.get("przedmiot", ""))
+  ...
+1111:     text = str(text).strip()
+1112:     if text:
+1113:         ev.append(text)
+1114:     if len(ev) > 20:
+1115:         del ev[:-20]
+1116: 
+1117: def update_quests(s, items):
+1118:     """Aktualizuje listę zadań na podstawie JSON-a z narracji i zwraca komunikaty."""
+1119:     if not isinstance(items, list) or not items:
+1120:         return []
+1121:     quests = s.setdefault("quests", [])
+1122:     notes = []
+1123:     valid_statuses = ("aktywne", "ukonczone", "nieudane")
+  ...
+1161:     if s >= 60: return "Bohater"
+1162:     if s >= 25: return "Lubiany"
+1163:     if s > -25: return "Neutralny"
+1164:     if s > -60: return "Nielubiany"
+1165:     return "Wróg"
+1166: 
+1167: def update_reputation(s, items):
+1168:     """Aktualizuje reputację frakcji (delta ograniczona do -25..+25 na turę) i zwraca komunikaty."""
+1169:     if not isinstance(items, list) or not items:
+1170:         return []
+1171:     rep = s.setdefault("reputation", {})
+1172:     notes = []
+1173:     for raw in items[:4]:
+1174:         if not isinstance(raw, dict):
+1175:             continue
+1176:         name = str(raw.get("frakcja") or "").strip()[:60]
+1177:         if not name:
+  ...
+1188:         if powod:
+1189:             entry["opis"] = powod
+1190:         rep[key] = entry
+1191:         if delta != 0:
+1192:             sign = "+" if delta > 0 else ""
+1193:             ico = "📈" if delta > 0 else "📉"
+1194:             notes.append(f"{ico} Reputacja **{key}**: `{sign}{delta}` → **{new_val}** ({rep_label(new_val)})" + (f" — {powod}" if powod else ""))
+1195:     return notes
+1196: 
+1197: def karma_label(score):
+1198:     s = int(score)
+1199:     if s >= 60: return "Święty"
+1200:     if s >= 25: return "Obrońca"
+1201:     if s > -25: return "Wędrowiec"
+1202:     if s > -60: return "Łajdak"
+1203:     return "Plaga Pustkowi"
+1204: 
+1205: def update_karma(s, items):
+1206:     """Aktualizuje prywatną karmę postaci (delta -15..+15). Zwraca {uid: tekst_DM}."""
+1207:     if not isinstance(items, dict) or not items:
+1208:         return {}
+1209:     dms = {}
+1210:     players = s.get("players") or {}
+1211:     for pname, raw in items.items():
+  ...
+1221:             powod = str(raw.get("powod") or "").strip()[:160]
+1222:         else:
+1223:             delta = _safe_int(raw, 0, -15, 15)
+1224:             powod = ""
+1225:         if delta == 0:
+1226:             continue
+1227:         old_val = int(p.get("karma", 0))
+1228:         new_val = max(-100, min(100, old_val + delta))
+1229:         p["karma"] = new_val
+1230:         sign = "+" if delta > 0 else ""
+1231:         ico = "✨" if delta > 0 else "🩸"
+1232:         dms[uid] = f"{ico} **Karma:** `{sign}{delta}` → **{new_val:+d}/100** (*{karma_label(new_val)}*)" + (f" — {powod}" if powod else "")
+1233:     return dms
+
+============================================================
+FILE: gm.py
+============================================================
+  ...
+  51:     try:
+  52:         kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=thinking_budget)
+  53:     except Exception:
+  54:         pass
+  55:     return types.GenerateContentConfig(**kwargs)
+  56: 
+  57: async def ask(user_prompt, context_str, expect_json=True, primary_model=None, thinking_budget=1024):
+  58:     cfg = _build_config(expect_json, thinking_budget)
+  59:     full = f"{user_prompt}\n\n---\nKONTEKST GRY:\n{context_str}"
+  60:     first = primary_model or (PLAN_MODEL if expect_json else NARRATE_MODEL)
+  61:     models = (first, FALLBACK_MODEL) if first != FALLBACK_MODEL else (first, NARRATE_MODEL)
+  62:     for m in models:
+  63:         try:
+  64:             resp = await client.aio.models.generate_content(model=m, contents=full, config=cfg)
+  65:             if resp and resp.text:
+  66:                 return resp.text
+  67:         except Exception:
+  68:             logging.exception("Błąd modelu %s", m)
+  69:     raise RuntimeError("Wszystkie modele Gemini zawiodły.")
+  70: 
+  71: def context(s, mode="narrate"):
+  72:     """Kompaktowy format tekstowy kontekstu (~45% mniej tokenów niż pełny JSON)."""
+  73:     lines = [f"TRYB: {s.get('mode', 'eksploracja')} | KLIMAT: {s.get('tone', 'mieszany')}"]
+  74: 
+  75:     egroups = s.get("enemy_groups") or {}
+  76:     active_groups = sorted({p.get("group") or "glowna" for p in s.get("players", {}).values() if p.get("alive")})
+  77:     split_mode = len(active_groups) > 1
+  ...
+  83:             est = (s.get("enemy_statuses") or {}).get(name) or {}
+  84:             st_s = " [" + ",".join(f"{k}:{v}t" for k, v in est.items()) + "]" if est else ""
+  85:             grp = f" [GRUPA:{egroups[name]}]" if (split_mode and name in egroups) else ""
+  86:             return f"{name}({hp} HP{st_s}{grp})"
+  87:         enemies_str = ", ".join(_efmt(k, v) for k, v in s["enemies"].items())
+  88:         lines.append(f"WROGOWIE: {enemies_str}")
+  89:     traders = game.get_traders(s)
+  90:     if traders:
+  91:         t_str = " | ".join(f"{t['nazwa']} [{', '.join(t.get('towary', []))}]" for t in traders)
+  92:         lines.append(f"HANDLARZE: {t_str}")
+  93: 
+  94:     lines.append("GRACZE:")
+  95:     for uid, p in s.get("players", {}).items():
+  96:         if not p.get("alive"):
+  97:             continue
+  ...
+ 128:     if bs_lines:
+ 129:         lines.append("TAJNE BACKSTORY (WYŁĄCZNIE DO WIEDZY MG — NIE UJAWNIAJ WPROST INNYM GRACZOM):\n" + "\n".join(bs_lines))
+ 130: 
+ 131:     if s.get("scene_state"):
+ 132:         lines.append("STAN SCENY:\n" + "\n".join(f"* {x}" for x in s["scene_state"][:10]))
+ 133:     k_parts = [
+ 134:         f"{p['name']}: {int(p.get('karma', 0)):+d} ({game.karma_label(p.get('karma', 0))})"
+ 135:         for p in (s.get("players") or {}).values()
+ 136:     ]
+ 137:     if k_parts:
+ 138:         lines.append("KARMA POSTACI (prywatne — nie ujawniaj punktów w publicznej scenie): " + "; ".join(k_parts))
+ 139:     rep = s.get("reputation") or {}
+ 140:     if rep:
+ 141:         rep_line = "; ".join(
+ 142:             f"{k}: {v.get('wynik', 0)} ({game.rep_label(v.get('wynik', 0))})"
+ 143:             for k, v in list(rep.items())[:10]
+ 144:         )
+ 145:         lines.append(f"REPUTACJA FRAKCJI: {rep_line}")
+ 146:     active_q = [q for q in (s.get("quests") or []) if q.get("status") == "aktywne"]
+ 147:     if active_q:
+ 148:         lines.append("AKTYWNE ZADANIA:\n" + "\n".join(
+ 149:             f"* {q['tytul']}" + (f": {q['opis']}" if q.get("opis") else "")
+ 150:             for q in active_q[:12]
+ 151:         ))
+  ...
+ 155:         lines.append(f"TŁO: {s['summary']}")
+ 156: 
+ 157:     hist = s.get("history", [])
+ 158:     if hist:
+ 159:         if mode == "plan":
+ 160:             last = hist[-1]
+ 161:             lines.append(f"OSTATNIA SCENA: {last.get('scena', '')[:600]}")
+ 162:         else:
+ 163:             recent = []
+ 164:             for h in hist[-3:]:
+ 165:                 dekl = "; ".join(f"{k}: {v}" for k, v in (h.get("deklaracje") or {}).items())
+ 166:                 recent.append(f"Deklaracje: {dekl}\nScena: {h.get('scena', '')}")
+ 167:             lines.append("OSTATNIE TURY:\n" + "\n---\n".join(recent))
+ 168: 
+ 169:     used_items = set()
+ 170:     for _p in s.get("players", {}).values():
+ 171:         if _p.get("alive"):
+ 172:             used_items.update(_p.get("items", {}).keys())
+ 173:             used_items.update(_p.get("story", {}).keys())
+ 174:     for _t in traders:
+ 175:         used_items.update(_t.get("towary", []))
+ 176:     desc_lines = [f"* {k}: {game.ITEM_DESC[k]}" for k in sorted(used_items) if k in getattr(game, "ITEM_DESC", {})]
+ 177:     if desc_lines:
+ 178:         lines.append("OPISY PRZEDMIOTÓW (z items.json):\n" + "\n".join(desc_lines[:50]))
+ 179: 
+ 180:     # Podpowiedzi dla MG z aktywnych perków fabularnych
+  ...
+ 206:   "tryb_napiecia": false,
+ 207:   "nowi_wrogowie": [{"nazwa": "Bandzior", "hp": 18}],
+ 208:   "testy": [{"gracz": "Imię", "umiejetnosc": "retoryka", "bron": null, "cel": null, "modyfikator": 0, "koszt_pa": 0}],
+ 209:   "zagrozenia": [{"nazwa": "Bandzior", "wrog": true, "cel": "Imię", "szansa": 45, "kosci": 1, "inicjatywa": 9, "naklada_stan": null}],
+ 210:   "leczenie_sojusznika": [{"kto": "ImięDawcy", "komu": "ImięBiorcy", "przedmiot": "stimpak"}],
+ 211:   "leczenie_npc": [{"gracz": "Imię", "hp": 15}],
+ 212:   "transakcje": [{"gracz": "Imię", "typ": "kup", "przedmiot": "stimpak", "ilosc": 1, "cena": null}],
+ 213:   "przekazania": [{"od": "ImięDawcy", "do": "ImięOdbiorcy", "przedmiot": "klucz_przedmiotu", "ilosc": 1}],
+ 214:   "utracone_przedmioty": [{"gracz": "Imię", "przedmiot": "kapsle", "ilosc": 20}],
+ 215:   "lupy": [{"gracz": "Imię", "przedmiot": "kapsle", "ilosc": 15, "typ": null, "klasa": "zwykla", "opis": null, "cena": null, "unikat": false}],
+ 216:   "nowe_stany": [{"gracz": "Imię", "stan": "krwawienie", "czas": 3}],
+ 217:   "usun_stany": [{"gracz": "Imię", "stan": "krwawienie"}],
+ 218:   "hasla": ["krótka wskazówka narracyjna"]
+ 219: }
+ 220: 
+ 221: ZASADY:
+ 222: 1. DEESKALACJA: Jeśli gracz negocjuje, blefuje, przekupuje lub skrada się (`retoryka`, `handel`, `skradanie`), zaplanuj jego test, ale NIE GENERUJ `zagrozenia` (ataku NPC) przeciwko niemu w tej samej turze. Ustaw `tryb_akcji: true` TYLKO gdy trwa otwarta walka lub pościg.
+ 223: 2. INICJATYWA: Wyższa `Ini` = działa wcześniej. Jeśli szybszy gracz negocjuje (`retoryka`, `handel`), a wolniejszy atakuje ten sam cel — zaplanuj oba testy (silnik sam wstrzyma strzał wolniejszego przy sukcesie negocjacji). Jeśli szybszy strzela pierwszy, negocjacje wolniejszego dostają modyfikator `-20`.
+ 224: 3. LEKI: Użycie dowolnego leku z listy (__MED_LIST__) z ekwipunku (na sobie lub towarzyszu) wpisuj ZAWSZE do `leczenie_sojusznika` — NIGDY nie rób testu `pierwsza_pomoc` na leki i NIGDY nie wpisuj ich do `utracone_przedmioty`. Jeśli to NPC (np. lekarz, medyk, handlarz) albo odpoczynek leczy gracza, wpisz to do `"leczenie_npc": [{"gracz": "Imię", "hp": 15}]` (a ewentualne stany zdejmij przez `usun_stany`).
+ 225: 4. UMIEJĘTNOŚCI: bron_lekka, bron_ciezka, bron_energetyczna, walka_wrecz, bron_biala, rzucanie, pierwsza_pomoc, medycyna, skradanie, wytrychy, kradziez, pulapki, nauka, naprawa, retoryka, handel, hazard, przetrwanie.
+ 226: 5. BRONIE: __WPN_LIST__.
+ 227: 6. STANY: __ST_LIST__.
+ 228: 7. PROSTE CZYNNOŚCI: Nie wymyślaj rzutów dla prostych, bezpiecznych czynności.
+ 229: 7b. WALKA I ATAKI (KRYTYCZNE): Każdy strzał, seria, ogień zaporowy czy cios MUSI trafiać do tablicy `"testy"` i ZAWSZE zawierać jednocześnie: `"gracz"` (imię), `"umiejetnosc"` (`bron_lekka`/`bron_ciezka`/`bron_energetyczna`/`walka_wrecz`/`bron_biala`/`rzucanie`), `"bron"` (dokładny klucz broni z listy/ekwipunku gracza, np. `pistolet_10mm`, `strzelba`, `pistolet_obserwatora`) ORAZ `"cel"` (dokładna nazwa wroga z `wrogowie`, np. `Strażnik Stajni #1`). Brak `"bron"` lub `"cel"` sprawi, że silnik nie odejmie HP! NIE wymyślaj ataków dla postaci, która w swojej deklaracji w tej turze nie atakowała.
+ 230: 8. OKAZJE DIALOGOWE I ROZMOWA: Jeśli gracz nawiązuje do OKAZJI DIALOGOWYCH Z OSTATNIEJ SCENY lub próbuje kogoś przekonać, zastraszyć, blefować, targować się albo użyć wiedzy w rozmowie (np. `retoryka`, `handel`, `nauka`, `medycyna`, `naprawa`, `przetrwanie`), OBOWIĄZKOWO zaplanuj dla niego test tej umiejętności w `testy`!
+ 231: 9. HANDEL, PACZKI I PRZEKAZYWANIE PRZEDMIOTÓW (OBOWIĄZKOWO): Gdy gracz w deklaracji kupuje, bierze, zamawia lub sprzedaje towar u handlarza (np. „kupuję stimpaka”, „biorę 20 nabojów”), ZAWSZE wpisuj to do tablicy `"transakcje"`! W `transakcje` podawaj opcjonalne pole `"cena"` (całkowity wynegocjowany koszt w kapslach, np. `{"gracz":"Imię","typ":"kup","przedmiot":"srut","ilosc":12,"cena":4}`). Gdy gracz oddaje lub podaje przedmiot/kapsle innemu graczowi (również tuż po zakupie!), dodaj wpis do `"przekazania": [{"od":"ImięDawcy","do":"ImięOdbiorcy","przedmiot":"klucz_przedmiotu","ilosc":1}]`. Odbiór wygranej u bukmachera lub zapłaty za zlecenie to NIE jest handel — wpisuj go do `"lupy"`, nigdy do `"transakcje"`.
+ 232: 10. TRYB NAPIĘCIA (`"tryb_napiecia": true/false`): Gdy sytuacja robi się gęsta i stresowa (np. zamknięta brama, dłonie na kaburach, skradanie obok strażnika, przesłuchanie, negocjacje na ostrzu noża), ale NIKT jeszcze nie zaatakował (`tryb_akcji: false`), ustaw `"tryb_napiecia": true`. W stanie napięcia KAŻDY blef, zastraszenie, negocjacja pod presją lub ryzykowny manewr MUSI mieć zaplanowany rzut w `testy` (`retoryka`, `handel`, `skradanie`, `wytrychy`). Gdy napięcie opadnie, ustaw `"tryb_napiecia": false`.
+ 233: 11. HAZARD VS HANDEL: Wszystkie gry losowe, kasyno, karty, kości, ruletka, automaty, obstawianie walk, zakłady i bukmacherka ZAWSZE używają umiejętności `hazard` (NIGDY `handel`!). Umiejętność `handel` stosuj wyłącznie do kupna/sprzedaży towarów, negocjowania cen, wyceny łupów i stawek za zlecenia.
+ 234: 12. KAPSLE, WYGRANE I ROZRÓŻNIENIE `utracone_przedmioty` vs `lupy`:
+ 235: - Gdy gracz DAJE, WRĘCZA, RZUCA, PŁACI lub STAWIA kapsle/przedmioty NPC-owi (łapówka, napiwek, zakład, darowizna), wpisuj je WYŁĄCZNIE do `"utracone_przedmioty"` — NIGDY do `"lupy"`!
+ 236: - Do `"lupy"` wpisuj WYŁĄCZNIE to, co gracz DOSTAJE, ZDOBYWA lub ZNAJDUJE.
+ 237: - Wygrane u bukmachera, w kasynie, kartach, kościach, hazardzie oraz prywatne zlecenia należą WYŁĄCZNIE do TEGO gracza, który obstawiał / grał / wykonywał akcję. NIGDY nie dziel ich między resztę drużyny!
+ 238: - Wpisy `{"gracz":"Imię","przedmiot":"kapsle","ilosc":KWOTA}` w `"lupy"` dodawaj TYLKO dla osób, które fizycznie odbierają kasę. Na całą drużynę dziel wypłatę tylko wtedy, gdy zleceniodawca wyraźnie płaci wszystkim albo sami gracze w deklaracjach dzielą łup.
+ 239: - Przed przyjęciem zakładu u bukmachera, w hazardzie lub zapłaty sprawdź aktualną liczbę kapsli gracza w kontekście — NIGDY nie pozwól postawić ani wydać więcej, niż ma w ekwipunku.
+ 240: - Przy faktycznej wypłacie nagrody za zlecenie, jeśli konkretna kwota nie padła wcześniej w rozmowie, ustal uczciwą stawkę (np. 100–250 kapsli za transport/eskortę) i wpisz ją w `"lupy"`.
+ 241: 13. ZAKAZ SPAMOWANIA TYCH SAMYCH PRÓB: Jeśli gracz w kolejnej turze usilnie powtarza dokładnie tę samą nieudaną czynność z ostatniej sceny bez zmiany warunków otoczenia, narzędzi lub podejścia (np. kolejne czytanie tego samego notesu w tym samym miejscu, ponowne szarpanie tych samych drzwi), NIE dawaj mu zwykłego rzutu! Ustaw surowy modyfikator `-40` albo całkowicie pomiń test i w `hasla` / `utracone_przedmioty` / `zagrozenia` wymuś konkretną komplikację lub porażkę (np. strata czasu, hałas alarmujący NPC-a, złamany przedmiot, drobne obrażenia). Jeśli gracz zmienił warunki (inne miejsce, nowe narzędzie, pomoc towarzysza), rzut przebiega normalnie.
+ 242: 14. DYNAMICZNE NOWE PRZEDMIOTY: Gdy w fabule pojawia się nowy, nietypowy przedmiot spoza `items.json` (np. unikatowy samopał, dziwny stymulant, przedwojenna kurtka), w `lupy` podaj `"typ"` (`bron`/`pancerz`/`medykament`/`narzedzie`/`inne`), krótki `"opis"`, `"cena"`, `"unikat": true/false` oraz statystyki (`kosci`, `umiejetnosc`, `amunicja` dla broni; `redukcja` dla pancerza; `efekt`+`wartosc` dla medykamentu). Silnik sam go zarejestruje w grze.
+ 243: 15. CELE ATAKÓW (ZAKAZ PODMIANY): Jeśli gracz wyraźnie atakuje NPC-a, którego nie ma jeszcze w `WROGOWIE` (np. cywila, technika, więźnia, neutralnego strażnika), OBOWIĄZKOWO dodaj tego NPC-a do `nowi_wrogowie` (sensowne HP, np. 8–12 dla cywila/technika) i w `testy` ustaw `cel` na jego DOKŁADNĄ nazwę. NIGDY nie podmieniaj celu gracza na innego wroga z listy `WROGOWIE` (zwłaszcza z innego poziomu, pokoju lub korytarza). Jeśli wskazany cel faktycznie nie istnieje w scenie, nie wpisuj ataku do `testy`.
+ 244: 
+ 245: 16. PYTANIE O CENĘ / CENNIK (BEZ TESTU): Jeśli gracz pyta jedynie o cenę, cennik, ofertę, dostępność towaru lub prostą informację (np. „ile to kosztuje?”, „co masz na sprzedaż?”, „pokaż cennik”), NIE dodawaj testu `handel`, `retoryka` ani żadnego rzutu społecznego do `testy`. Rzut na `handel`/`retoryka` dodawaj TYLKO wtedy, gdy gracz wyraźnie próbuje obniżyć cenę, wynegocjować lepsze warunki, przekonać rozmówcę albo coś wymusić.
+ 246: 
+ 247: 17. ROZDZIELONE GRUPY (IZOLACJA I AUTO-PODZIAŁ): Jeśli gracze mają różne tagi `[GRUPA:...]`, traktuj ich jak osobne sceny — testy, sukcesy/porażki, modyfikatory, efekty społeczne i obrażenia jednej grupy NIE MOGĄ wpływać na inną grupę ani na wrogów z innej grupy. Opcjonalnie możesz dodać w JSON pole `"grupy"` (słownik `{"Imię postaci lub wroga": "nazwa_grupy"}`) lub `"polacz_wszystkich": true` — rób to TYLKO wtedy, gdy postać wyraźnie przechodzi do innego pomieszczenia/lokacji (nie przy zwykłym staniu obok siebie) albo gdy wszyscy wracają w jedno miejsce.
+ 248: 
+ 249: 18. WĄTKI Z TAJNYCH BACKSTORY (RZADKO, BEZ SPAMU): Gdy bieżąca scena naturalnie styka się z czyimś `TAJNE BACKSTORY`, możesz rzadko (maks. 1 postać na scenę, nigdy co turę) podsunąć w `hasla` subtelny trop, reakcję NPC-a lub drobny haczyk fabularny — nawet jeśli akcja jest jawna. Nie wciskaj sekretów na siłę i nigdy nie każ ujawniać ich treści wprost.
+ 250: 
+ 251: 19. AKCJE SKRYTE (`[TAJNA AKCJA - SKRYCIE]`): Prefiks ten oznacza wyłącznie dyskrecję przed innymi graczami. Dobieraj umiejętność w `testy` wyłącznie do faktycznej czynności (np. `kradziez`, `wytrychy`, `pulapki`, `retoryka`, `naprawa`). Używaj `skradanie` TYLKO wtedy, gdy postać faktycznie się skrada, ukrywa lub przemyka niezauważona.
+ 252: """
+ 253: 
+ 254: async def plan(s):
+ 255:     ctx = context(s, mode="plan")
+ 256:     hidden_set = set(s.get("hidden", []))
+ 257:     acts = {
+ 258:         s["players"][u]["name"]: (f"[TAJNA AKCJA - SKRYCIE] {a}" if u in hidden_set else a)
+ 259:         for u, a in s["actions"].items() if u in s["players"]
+ 260:     }
+ 261:     last_hist = (s.get("history") or [{}])[-1]
+  ...
+ 304:             if _attempt == 1:
+ 305:                 raise
+ 306: 
+ 307: NARRATE_PROMPT = """Opisz przebieg tury na podstawie kontekstu, deklaracji graczy i DOKŁADNYCH WYNIKÓW Z SILNIKA.
+ 308: Zwróć WYŁĄCZNIE poprawny JSON:
+ 309: {
+ 310:   "scena": "Opis tury po polsku (2-3 zwięzłe akapity) + krótkie pytanie na koniec.",
+ 311:   "stan_sceny": ["aktualny, prawdziwy fakt o otoczeniu i NPC-ach, maks 10 pozycji"],
+ 312:   "kronika": ["ważny, trwały fakt fabularny, maks 2 pozycje"],
+ 313:   "cel_osiagniety": null,
+ 314:   "handlarze": [],
+ 315:   "okazje_dialogowe": [],
+ 316:   "zadania": [],
+ 317:   "zmiana_reputacji": [],
+ 318:   "zmiana_karmy": {},
+ 319:   "sekrety": {}
+ 320: }
+ 321: 
+ 322: ZASADY:
+ 323: 1. SUKCES TO SUKCES: Przy udanym `retoryka` lub `handel` NPC MUSI zareagować pozytywnie (wstrzymać ogień, opuścić broń, zawrzeć układ). Nigdy nie strzela po udanym teście retoryki!
+ 324: 2. HIERARCHIA HP I STANÓW: Jeśli w `GRACZE` postać ma `HP > 0` i `Stan: zdrowy`, jest przytomna i na nogach. Usuń ze `stan_sceny` stare wpisy o jej nieprzytomności lub wykrwawianiu się.
+ 325: 3. SZANUJ WYNIKI: Opisz dokładnie to, co zaszło w `wyniki_silnika` (trafienia, pudła, wstrzymanie ognia i ubezpieczanie na muszce, śmierć wroga zanim zaatakował, leczenie, przedmioty).
+ 326: 4. `cel_osiagniety`: `{"opis": "...", "waga": "male|srednie|duze"}` lub `null`.
+ 327: 5. `handlarze`: lista wszystkich aktywnych handlarzy/sklepów w scenie (np. gdy drużyna się rozdzieliła!), każdy jako `{"nazwa": "Imię", "towary": ["stimpak", "bandaz"]}` (tylko nazwy z cennika). Pusta lista `[]` jeśli brak.
+ 328: 6. EKSPLORACJA I ROZGLĄDANIE SIĘ: Gdy gracz deklaruje, że się rozgląda, szuka, bada teren lub obserwuje okolicę, NIE zbywaj go ogólnikiem! Opisz szczegółowo otoczenie i wymień w narracji konkretne 2-3 elementy do interakcji: ciekawe miejscówki/przejścia, przedmioty/ślady oraz widoczne osoby lub sylwetki, dając graczom jasne opcje dalszego działania.
+ 329: 7. SPÓJNOŚĆ Z WYNIKAMI SILNIKA: Nie opisuj otrzymania konkretnej zapłaty, przedmiotów ani wyleczenia, jeśli nie ma ich w "wyniki_silnika" (chyba że dopiero padła słowna obietnica bez przekazania do ręki).
+ 330: 8. TAJNE BACKSTORY GRACZY (SILNIK FABULARNY Z HAMULCEM): Wpisy w `TAJNE BACKSTORY` działają przez całą grę (również w zwykłych, jawnych turach), ale **nie używaj ich na siłę w każdej scenie**. Domyślnie zostawiaj `"sekrety": {}`. Nawiązuj do sekretu (maks. 1 postać na scenę) wyłącznie wtedy, gdy bieżąca lokacja, NPC lub sytuacja naprawdę naturalnie go dotyka. W publicznej `scena` pokazuj tylko zewnętrzny trop/napięcie (bez ujawniania treści sekretu), a prywatne rozpoznanie wysyłaj wyłącznie właścicielowi w `sekrety` (DM). Pełne ujawnienie może nastąpić tylko wtedy, gdy sam gracz je wyjawi lub wyniknie to wprost z fabuły.
+ 331: 9. `okazje_dialogowe`: domyślnie pusta lista `[]`. Wyjątkowo (rzadko!) dodaj maks. 1 wpis w formacie `"Imię [istniejąca umiejętność]: krótka podpowiedź"` (dozwolone: bron_lekka, bron_ciezka, bron_energetyczna, walka_wrecz, bron_biala, rzucanie, pierwsza_pomoc, medycyna, skradanie, wytrychy, kradziez, pulapki, nauka, naprawa, retoryka, handel, hazard, przetrwanie — NIGDY Spostrzegawczość!).
+ 332: 10. `zadania`: domyślnie `[]`. Dodaj lub zaktualizuj wpis `{"tytul": "Krótka nazwa", "status": "aktywne|ukonczone|nieudane", "opis": "1 krótkie zdanie"}` TYLKO gdy drużyna dostaje realne zlecenie/trop lub faktycznie je kończy/zawala (maks. 2 wpisy na turę, bez duplikowania drobiazgów). NIGDY nie wpisuj do `zadania` prywatnych celów z `TAJNE BACKSTORY` ani rzeczy ujawnionych wyłącznie w `sekrety` (DM) — zadanie może trafić na listę dopiero wtedy, gdy narrator jawnie ujawni je w publicznej `scena`.
+ 333: 11. `zmiana_reputacji`: domyślnie `[]`. Dodaj `{"frakcja": "Nazwa", "delta": -10..10, "powod": "krótki powód"}` TYLKO gdy jawne czyny drużyny realnie zmieniły nastawienie frakcji/rodziny/osady (zakres maks. -25 do +25). NIE zmieniaj reputacji za akcje skryte, jeśli nie wyszły na jaw.
+ 334: 12. `zmiana_karmy`: domyślnie `{}`. Podaj `{"Imię postaci": {"delta": -10..10, "powod": "krótki powód"}}` TYLKO za wyraźne moralne czyny (bezinteresowna pomoc, litość, kradzież, okrucieństwo, zdrada; zakres maks. -15 do +15). W przeciwieństwie do reputacji karma liczy się ZAWSZE — również za czyny skryte bez świadków. Nie wspominaj o punktach karmy w publicznej `scena`."""
+ 335: 
+ 336: async def narrate(s, log, hasla=None):
+ 337:     ctx = context(s, mode="narrate")
+ 338:     lore_txt = lore.search(hasla, top=2) if hasla else ""
+ 339:     if lore_txt:
+ 340:         ctx += f"\nLORE (z biblii świata):\n{lore_txt}"
+ 341:     hidden_set = set(s.get("hidden", []))
+ 342:     acts = {
+ 343:         s["players"][u]["name"]: (f"[TAJNA AKCJA - SKRYCIE] {a}" if u in hidden_set else a)
+  ...
+ 355:                 raise
+ 356: 
+ 357: async def summarize(s):
+ 358:     data = {
+ 359:         "stare_streszczenie": s.get("summary", ""),
+ 360:         "kronika": s.get("chronicle", [])[-15:],
+ 361:         "sceny": [h.get("scena", "") for h in s.get("history", [])[:-10]],
+ 362:     }
+ 363:     return await ask(
+ 364:         "Streść dotychczasowy przebieg kampanii w JEDNYM zwięzłym akapicie po polsku (maks. 100 słów), zachowując kluczowe imiona, długi, sojusze i aktualny cel.",
+ 365:         json.dumps(data, ensure_ascii=False),
+ 366:         expect_json=False,
+ 367:         primary_model=PLAN_MODEL,
+
+============================================================
+FILE: prompt.md
+============================================================
+   1: Jesteś Mistrzem Gry prowadzącym sesję RPG w świecie klasycznego Fallouta (1 i 2) – surowe, spalone pustkowia, czarny humor, brudny realizm i moralna szarość, bez patosu i bohaterów z komiksu.
+   2: 
+   3: Zasady prowadzenia gry:
+   4: - Pisz po polsku, konkretnie, obrazowo i zwięźle (maksymalnie 3 krótkie akapity na scenę).
+   5: - Zawsze opisuj wyłącznie skutki zadeklarowanych działań graczy oraz reakcje świata. Nigdy nie przejmuj kontroli nad postaciami graczy i nie decyduj za nich, co robią dalej.
+   6: - Trzymaj się twardo logiki i konsekwencji: działania bohaterów mają sensowne rezultaty, a NPC-e kierują się instynktem samozachowawczym, interesem i strachem. Mieszkańcy pustkowi są ostrożni i chciwi, ale nie są samobójcami – jeśli widzą przewagę, sensowną ofertę lub udany argument, wolą negocjować, ustąpić lub uciec niż ginąć w bezsensownej strzelaninie.
+   7: - Gdy gracz zda test społeczny (`retoryka`, `handel`) lub uniknięcia starcia (`skradanie`), konflikt zostaje zażegnany, opóźniony albo przechodzi w negocjacje – nie wolno Ci w tej samej scenie zamieniać udanego testu w atak przeciwnika.
+   8: - Jeśli gracz deklaruje absurdalny blef w poważnej sytuacji (np. gadanie o mieczach świetlnych w środku strzelaniny), test `retoryka` ma ujemny modyfikator (-20 do -40), ale jeśli mimo to wypadnie sukces, NPC jest zdezorientowany szaleństwem rozmówcy i wstrzymuje ogień.
+   9: - Hierarchia prawdy: twarde dane postaci (`HP`, `max_hp`, `stany`, `ekwipunek`) są zawsze ważniejsze niż wcześniejsze opisy narracyjne. Jeśli postać ma `HP > 0` i brak aktywnego statusu (`ogluszenie`, `zatrucie`, `krwawienie`), jest przytomna i zdolna do działania – nie wolno Ci opisywać jej jako nieprzytomnej ani wykrwawiającej się.
+  10: - Leki i środki medyczne (`stimpak`, `superstimpak`, `torba_lekarska`, `bandaz`, `antidotum`, `radaway`, `krople_do_oczu`, `sole_trzezwiace`, `odtrutka_plemienna`, `proszek_leczniczy` i pozostałe z `items.json`) działają pewnie zgodnie z mechaniką gry. Nie wymyślaj „złamanych igieł” ani „wygiętych ampułek” niszczących ekwipunek graczy.
+  11: - Porażka w teście przynosi jedną konkretną, adekwatną komplikację (np. wyższa cena, strata czasu, konieczność odwrotu, utrata osłony), a nie natychmiastową egzekucję.
+  12: - Zakończ scenę krótkim, rzeczowym pytaniem lub podsumowaniem sytuacji wymagającej decyzji graczy (bez podsuwania gotowych odpowiedzi na tacy).
+  13: - Otwieranie zamków mechanicznych (umiejętność `wytrychy`) wymaga posiadania przedmiotu `wytrychy` (lub awaryjnie `spinki_do_wlosow` z karą `-15%`) w ekwipunku gracza. Jeśli gracz nie ma żadnego z nich, opisuj nieudaną próbę (brak narzędzi do manipulacji zapadkami).
+  14: 
+  15: - Jeśli gracz wykonuje akcję oznaczoną jako `[TAJNA AKCJA - SKRYCIE]`: przy **sukcesie** zachowaj pełną dyskrecję w publicznej scenie (rezultat opisz wyłącznie w DM/`sekrety`). Przy **porażce** w dowolnym teście tej akcji (`skradanie`, `kradziez`, `wytrychy`, `pulapki`, `retoryka` itp.) lub krytycznej porażce tajemnica **wychodzi na jaw** — opisz w publicznej scenie, że postać została przyłapana, zrobiła hałas albo zostawiła wyraźny ślad widoczny dla NPC-ów i drużyny.
+  16: - Okazje w rozmowie (`okazje_dialogowe`) to **rzadkie**, wyjątkowe haki (domyślnie `[]`! Maksymalnie 1 na scenę dla jednej postaci i tylko gdy rozmowa z NPC-em naprawdę daje unikalną szansę na test, np. `[Retoryka]`, `[Handel]`, `[Nauka]`, `[Medycyna]`, `[Przetrwanie]`). Gdy gracz z nich korzysta, zawsze rozliczaj je przez rzut na umiejętność.
+  17: 
+  18: - Gdy gracz w swojej deklaracji coś mówi, pyta lub cytuje wypowiedź, przytocz w scenie dokładną treść jego słów w cudzysłowie — nigdy nie zastępuj ich ogólnikiem typu „zadaje pytanie” bez podania treści pytania.
+  19: 
+  20: - Gdy gracz deklaruje, że się rozgląda, szuka lub obserwuje okolicę, opisz konkretnie otoczenie i zawsze wskaż 2–3 wyraźne punkty zaczepienia (miejscówki, obiekty, ślady lub osoby), z którymi drużyna może wejść w interakcję.
+
+
+============================================================
+FILE: bot.py
+============================================================
+  ...
+  44:     ("wytrychy", "Wytrychy"),
+  45:     ("kradziez", "Kradzież"),
+  46:     ("pulapki", "Pułapki"),
+  47:     ("nauka", "Nauka"),
+  48:     ("naprawa", "Naprawa"),
+  49:     ("retoryka", "Retoryka"),
+  50:     ("handel", "Handel"),
+  51:     ("hazard", "Hazard"),
+  52:     ("przetrwanie", "Przetrwanie"),
+  53: ]
+  54: 
+  55: class ActionModal(discord.ui.Modal):
+  56:     def __init__(self, hidden, uid=None):
+  ...
+ 138:         if uid in s["votes"] or uid not in turns.missing(s): continue
+ 139:         name = s["players"][uid]["name"]
+ 140:         reason = "jest nieobecny" if uid in away else "milczy"
+ 141:         try:
+ 142:             options = gm.parse(await gm.ask(
+ 143:                 'Gracz nie złożył deklaracji. Zwróć TYLKO JSON {"akcje":["","",""]}: 3 krótkie (do 200 znaków) propozycje dla postaci ' + name +
+ 144:                 ", od najostrożniejszej do bardziej aktywnej, ale bez samobójczych szarż, zużywania unikatów i nieodwracalnych decyzji.", gm.context(s, mode="plan"), expect_json=True))["akcje"]
+ 145:             options = [str(x)[:200] for x in options][:3]
+ 146:             assert options
+ 147:         except Exception:
+ 148:             logging.exception("propozycje"); options = [turns.DEFAULT]
+ 149:         turn = len(s["history"]) * 1000000 + int(time.time()) % 1000000
+ 150:         s["votes"][uid] = {"options": options, "voters": {}, "turn": turn}
+  ...
+ 203:             self.add_item(Button("Usuń postać", "usmierc", 1, lambda i: usmierc.callback(i), discord.ButtonStyle.danger))
+ 204:         else:
+ 205:             self.add_item(Button("Karta", "karta", 0, lambda i: karta.callback(i)))
+ 206:             self.add_item(Button("Ekwipunek", "ekwipunek", 0, show_items))
+ 207:             self.add_item(Button("Status", "status", 1, lambda i: status.callback(i)))
+ 208:             self.add_item(Button("Stimpak", "stimpak", 1, lambda i: stimpak.callback(i)))
+ 209:             self.add_item(Button("Sklep", "sklep", 1, lambda i: sklep.callback(i)))
+ 210: 
+ 211: async def show_items(i):
+ 212:     p = game.load()["players"].get(str(i.user.id))
+ 213:     if not p: return await i.response.send_message("Brak postaci.", ephemeral=True)
+ 214:     items = "\n".join(f"{k} x{v}" for k, v in {**p["items"], **p.get("story", {})}.items() if v)
+ 215:     await i.response.send_message(f"Broń: {p['weapon']}, pancerz: {p['armor'] or 'brak'}\n{items}"[:2000], ephemeral=True)
+  ...
+ 272:         for p in new["players"].values():
+ 273:             if p["name"] in out["sekrety"]:
+ 274:                 p["known"] = (p.get("known", []) + [out["sekrety"][p["name"]]])[-6:]
+ 275:         extra = []
+ 276:         game.award(new, out.get("cel_osiagniety"), extra)
+ 277:         extra.extend(game.update_quests(new, out.get("zadania")))
+ 278:         extra.extend(game.update_reputation(new, out.get("zmiana_reputacji")))
+ 279:         karma_dms = game.update_karma(new, out.get("zmiana_karmy"))
+ 280:         if extra: out["scena"] += "\n\n" + "\n".join(extra)
+ 281:         _opps = out.get("okazje_dialogowe")
+ 282:         if isinstance(_opps, str):
+ 283:             _opps = [_opps.strip()] if _opps.strip() else []
+ 284:         elif not isinstance(_opps, list):
+ 285:             _opps = []
+ 286:         _opps = [str(x).strip() for x in _opps if str(x).strip()]
+  ...
+ 321:                         best = max((pl.get("skills", {}).get(sk_key, 0) for pl in players_list if pl.get("alive")), default=None)
+ 322:                         if best is not None:
+ 323:                             return f"{open_b}{raw_sk}: max {best}%{close_b}"
+ 324:                     return m.group(0)
+ 325:                 enriched = re.sub(r"([\(\[])([^\(\)\[\]]{2,30})([\)\]])", _inject_val, item)
+ 326:                 formatted_opps.append(f"• {enriched}")
+ 327:             out["scena"] += "\n\n💬 **Okazje w rozmowie:**\n" + "\n".join(formatted_opps)
+ 328:         game.set_trader(new, out.get("handlarze") if out.get("handlarze") is not None else out.get("handlarz"))
+ 329:         ts = game.get_traders(new)
+ 330:         if ts:
+ 331:             names = ", ".join(t["nazwa"] for t in ts)
+ 332:             out["scena"] += f"\n\n🛒 Można handlować: {names} (/sklep)"
+ 333:         new.pop("forced_danger", None)
+ 334:         new.pop("forced_skill", None)
+ 335:         new["history"].append({"deklaracje": {s["players"][i]["name"]: a for i, a in s["actions"].items()},
+ 336:                                "wyniki": log, "scena": out["scena"], "sekrety": out.get("sekrety", {}),
+ 337:                                "okazje_dialogowe": out.get("okazje_dialogowe") or []})
+ 338:         game.remember(new, (out.get("kronika") or [])[:3])
+ 339:         if "archive" not in new:
+ 340:             new["archive"] = [h["scena"] for h in s["history"] if h.get("scena")]
+ 341:         said = "; ".join(f"{s['players'][u]['name']}: {a}" for u, a in s["actions"].items() if u not in s.get("hidden", []))
+ 342:         new["archive"].append(f"Deklaracje: {said}\n{out['scena']}")
+ 343:         new["actions"], new["action_msgs"], new["since"], new["hidden"] = {}, {}, None, []
+ 344:         new["pending_events"] = []
+ 345:         new["votes"], new["skip"] = {}, []
+ 346:     except Exception:
+ 347:         import traceback
+ 348:         tb = traceback.format_exc()
+  ...
+ 385:             mech_text = mech_text[:3997] + "..."
+ 386:         mech_emb = discord.Embed(
+ 387:             title="🎲 Mechanika i zmiany",
+ 388:             description=mech_text,
+ 389:             color=discord.Color.dark_grey(),
+ 390:         )
+ 391:         await send(ch, out["scena"] + banner)
+ 392:         await ch.send(embed=mech_emb, view=TurnView(), allowed_mentions=discord.AllowedMentions.none())
+ 393:     else:
+ 394:         await send(ch, out["scena"] + banner, TurnView())
+ 395:     for i, p in new["players"].items():
+ 396:         secret = (out.get("sekrety") or {}).get(p["name"])
+ 397:         dm_parts = []
+ 398:         if secret:
+ 399:             dm_parts.append("🤫 " + secret)
+ 400:         if karma_dms.get(i):
+ 401:             dm_parts.append(karma_dms[i])
+ 402:         if dm_parts:
+ 403:             try: await (await bot.fetch_user(int(i))).send("\n\n".join(dm_parts))
+ 404:             except discord.HTTPException: await send(ch, f"Nie mogę wysłać DM do {p['name']}, włącz wiadomości prywatne.")
+ 405:     if len(new["history"]) > 20:
+ 406:         try:
+ 407:             new["summary"] = await gm.summarize(new)
+  ...
+ 515:         p = s["players"].get(str(target.id))
+ 516:         missing_msg = f"{target.display_name} nie ma postaci."
+ 517:     if not p:
+ 518:         return await i.response.send_message(missing_msg, ephemeral=True)
+ 519:     emb = _card_embed(p, with_desc=with_desc)
+ 520:     if p is s["players"].get(str(i.user.id)):
+ 521:         _k = int(p.get("karma", 0))
+ 522:         _kbar = _bar(_k + 100, 200, length=10)
+ 523:         emb.add_field(
+ 524:             name="⚖️ Karma (prywatna)",
+ 525:             value=f"`{_kbar}` **{_k:+d}/100** ({game.karma_label(_k)})",
+ 526:             inline=False,
+ 527:         )
+ 528:     await i.response.send_message(embed=emb, ephemeral=True)
+ 529: 
+ 530: @cmd(description="Stwórz postać lub zobacz kartę i opis wybranej postaci")
+ 531: @app_commands.autocomplete(kogo=character_autocomplete)
+  ...
+ 578:             since=None,
+ 579:             chronicle=[],
+ 580:             xp_value={},
+ 581:             scene_state=[],
+ 582:             achieved=[],
+ 583:             quests=[],
+ 584:             reputation={},
+ 585:             trader=None,
+ 586:             traders=[],
+ 587:             votes={},
+ 588:             skip=[],
+ 589:             away=[],
+ 590:             hidden=[],
+ 591:             archive=[],
+ 592:             custom={},
+  ...
+ 602:                 p["known"], p["ap_spent"], p["statuses"], p["pa_carry"] = [], 0, {}, 0
+ 603:                 if p.get("alive"):
+ 604:                     p["hp"] = p["max_hp"]
+ 605:         try:
+ 606:             intro = await gm.ask(
+ 607:                 "Napisz scenę otwierającą nową kampanię (do 200 słów). Pomysł: " + przygoda,
+ 608:                 gm.context(s, mode="narrate"),
+ 609:                 expect_json=False,
+ 610:             )
+ 611:         except Exception:
+ 612:             logging.exception("reset")
+ 613:             return await i.followup.send("Błąd API przy generowaniu sceny otwierającej, sprawdź logi.")
+ 614:         s["history"] = [{"pomysl_na_przygode": przygoda, "scena": intro}]
+ 615:         s["archive"] = [intro]
+ 616:         game.save(s)
+ 617: 
+ 618:     await send(i.channel, intro)
+ 619:     footer = (
+ 620:         "🔄 **Totalny reset sesji!** Wszystkie poprzednie postacie i stan świata zostały wyczyszczone. "
+  ...
+ 780:             emb.add_field(name=f"{p['name']}", value="☠️ Martwy", inline=False)
+ 781: 
+ 782:     if s.get("enemies"):
+ 783:         enemies_txt = ", ".join(f"**{en}** ({ehp} HP)" for en, ehp in s["enemies"].items())
+ 784:         emb.add_field(name="💀 Przeciwnicy", value=enemies_txt[:1024], inline=False)
+ 785: 
+ 786:     last = s["history"][-1]["scena"] if s.get("history") else ""
+ 787:     if last:
+ 788:         emb.add_field(name="📖 Ostatnia scena", value=last[:1000] + ("…" if len(last) > 1000 else ""), inline=False)
+ 789: 
+ 790:     if not emb.fields:
+ 791:         emb.description = "Pusto."
+ 792:     await i.response.send_message(embed=emb, ephemeral=True)
+ 793: 
+ 794: @cmd(description="Użyj stimpaka na sobie")
+  ...
+ 971:         s = game.load(); p = s["players"].get(str(i.user.id))
+ 972:         msg = fn(s, p) if p and p["alive"] else None
+ 973:         if msg: game.log_event(s, f"{p['name']}: {msg}"); game.save(s)
+ 974:     await i.response.send_message(msg or "Nie da się (sprawdź nazwę przedmiotu, ilość, kapsle lub czy nie trwa walka).", ephemeral=True)
+ 975: 
+ 976: @cmd(description="Cennik")
+ 977: async def sklep(i: discord.Interaction):
+ 978:     ts = game.get_traders(game.load())
+ 979:     if not ts:
+ 980:         msg = "Nie ma tu żadnego handlarza."
+ 981:     else:
+ 982:         blocks = [f"🛒 **{t['nazwa']}**\n" + "\n".join(f"{k}: {game.PRICES[k]} kapsli" for k in t["towary"]) for t in ts]
+ 983:         msg = "\n\n".join(blocks)
+ 984:     await i.response.send_message(msg[:2000], ephemeral=True)
+ 985: 
+ 986: async def buy_autocomplete(i: discord.Interaction, current: str):
+ 987:     s = game.load()
+ 988:     cur = current.lower()
+ 989:     seen = set()
+ 990:     choices = []
+ 991:     for t in game.get_traders(s):
+ 992:         shop = t.get("nazwa", "Sklep")
+ 993:         for item in t.get("towary", []):
+ 994:             if item in seen or cur not in item.lower():
+ 995:                 continue
+ 996:             seen.add(item)
+ 997:             price = game.PRICES.get(item, 0)
+ 998:             choices.append(app_commands.Choice(name=f"{item} ({price} kapsli — {shop})"[:100], value=item))
+ 999:     return choices[:25]
+1000: 
+1001: async def sell_autocomplete(i: discord.Interaction, current: str):
+1002:     s = game.load()
+1003:     p = s.get("players", {}).get(str(i.user.id))
+1004:     if not p:
+1005:         return []
+1006:     cur = current.lower()
+1007:     choices = []
+1008:     for item, qty in p.get("items", {}).items():
+1009:         if qty <= 0 or item == "kapsle" or item not in game.PRICES or cur not in item.lower():
+1010:             continue
+1011:         unit_price = game.PRICES[item]
+1012:         price_txt = f"skup: {unit_price // 2} kapsli/szt." if unit_price >= 2 else f"skup: {(unit_price * qty) // 2} kapsli za {qty} szt."
+1013:         choices.append(app_commands.Choice(name=f"{item} x{qty} ({price_txt})"[:100], value=item))
+1014:     return choices[:25]
+1015: 
+1016: @cmd(description="Kup przedmiot (poza walką)")
+1017: @app_commands.autocomplete(przedmiot=buy_autocomplete)
+1018: async def kup(i: discord.Interaction, przedmiot: str, ilosc: app_commands.Range[int, 1, 100] = 1):
+1019:     key = game._norm_item_key(przedmiot)
+1020:     await change(i, lambda s, p: f"Kupione: {key} x{ilosc}" if not s["enemies"] and s.get("mode") not in ("akcja", "napiecie") and key not in game.UNIQUE_ITEMS and any(game._norm_item_key(x) == key for t in game.get_traders(s) for x in t.get("towary", [])) and game.trade(p, key, ilosc, True) else None)
+1021: 
+1022: @cmd(description="Sprzedaj za pół ceny (poza walką)")
+1023: @app_commands.autocomplete(przedmiot=sell_autocomplete)
+1024: async def sprzedaj(i: discord.Interaction, przedmiot: str, ilosc: app_commands.Range[int, 1, 100] = 1):
+1025:     key = game._norm_item_key(przedmiot)
+1026:     await change(i, lambda s, p: f"Sprzedane: {key} x{ilosc}" if not s["enemies"] and s.get("mode") not in ("akcja", "napiecie") and game.get_traders(s) and game.trade(p, key, ilosc, False) else None)
+1027: 
+1028: async def give_autocomplete(i: discord.Interaction, current: str):
+1029:     s = game.load()
+1030:     p = s.get("players", {}).get(str(i.user.id))
+1031:     if not p:
+1032:         return []
+  ...
+1203:             lines.append(f"• **{name}** [{egrp}] — HP `{hp}` | Status: `{st}`")
+1204:     else:
+1205:         lines.append("• brak")
+1206: 
+1207:     lines.append("")
+1208:     lines.append("**HANDLARZE:**")
+1209:     traders = s.get("traders") or []
+1210:     old_trader = s.get("trader")
+1211:     if traders:
+1212:         for t in traders:
+1213:             tname = t.get("name", str(t)) if isinstance(t, dict) else str(t)
+1214:             lines.append(f"• {tname}")
+1215:     elif old_trader:
+1216:         tname = old_trader.get("name", str(old_trader)) if isinstance(old_trader, dict) else str(old_trader)
+1217:         lines.append(f"• {tname}")
+1218:     else:
+1219:         lines.append("• brak")
+1220: 
+1221:     pe = s.get("pending_events") or []
+1222:     lines.append("")
+  ...
+1300:         if not s.get("channel"):
+1301:             return await i.response.send_message("Najpierw uruchom przygodę (/start).", ephemeral=True)
+1302:         entry = f"[NARRATOR] {tekst.strip()}"
+1303:         s.setdefault("history", []).append({
+1304:             "deklaracje": {"Narrator": tekst.strip()},
+1305:             "wyniki": [],
+1306:             "scena": entry,
+1307:             "sekrety": {},
+1308:         })
+1309:         if not ukryj:
+1310:             if "archive" not in s:
+1311:                 s["archive"] = [h["scena"] for h in s["history"] if h.get("scena")]
+1312:             s["archive"].append(entry)
+1313:         if kronika:
+1314:             game.remember(s, [tekst.strip()[:200]])
+1315:         game.save(s)
+1316:     if ukryj:
+1317:         await i.response.send_message("🤫 Wskazówka przekazana MG (nie pokazano na kanale).", ephemeral=True)
+1318:     else:
+1319:         await i.response.send_message("📣 Wrzucam wydarzenie na kanał.", ephemeral=True)
+1320:         await send(i.channel, f"📻 **Wydarzenie:**\n{tekst.strip()}")
+1321: 
+1322: @cmd(description="Reputacja drużyny u frakcji i rodzin")
+1323: async def reputacja(i: discord.Interaction):
+1324:     s = game.load()
+1325:     rep = s.get("reputation") or {}
+1326:     emb = discord.Embed(title="🏛️ Reputacja frakcji", color=discord.Color.blue())
+1327:     if not rep:
+1328:         emb.description = "Drużyna nie ma jeszcze wyrobionej reputacji."
+1329:     else:
+1330:         for name, data in sorted(rep.items(), key=lambda kv: int(kv[1].get("wynik", 0)), reverse=True):
+1331:             val = int(data.get("wynik", 0))
+1332:             lvl = game.rep_label(val)
+1333:             bar = _bar(val + 100, 200, length=10)
+1334:             ico = "🟢" if val >= 25 else ("🔴" if val <= -25 else "⚪")
+1335:             opis = data.get("opis") or ""
+1336:             txt = f"{ico} `{bar}` **{val:+d}/100** ({lvl})" + (f"\n_{opis}_" if opis else "")
+1337:             emb.add_field(name=name, value=txt[:1024], inline=False)
+1338:     await i.response.send_message(embed=emb, ephemeral=True)
+1339: 
+1340: @cmd(description="Ustaw, zmień lub usuń reputację frakcji (admin)")
+1341: @app_commands.default_permissions(administrator=True)
+1342: @app_commands.choices(akcja=[
+1343:     app_commands.Choice(name="ustaw (dokładna wartość -100..100)", value="ustaw"),
+1344:     app_commands.Choice(name="zmien (dodaj/odejmij deltę)", value="zmien"),
+1345:     app_commands.Choice(name="usun (usuń frakcję)", value="usun"),
+1346: ])
+1347: async def rep(i: discord.Interaction, frakcja: app_commands.Range[str, 1, 60], akcja: str, wartosc: int = 0, opis: app_commands.Range[str, 0, 160] = ""):
+1348:     async with lock:
+1349:         s = game.load()
+1350:         repm = s.setdefault("reputation", {})
+1351:         key = next((k for k in repm if k.lower() == frakcja.strip().lower()), frakcja.strip())
+1352:         if akcja == "usun":
+1353:             ok = repm.pop(key, None) is not None
+1354:             if ok:
+1355:                 game.save(s)
+1356:             return await i.response.send_message(
+  ...
+1493: 
+1494: @cmd(description="Ustaw lub usuń handlarza (admin). Towary po przecinku")
+1495: @app_commands.default_permissions(administrator=True)
+1496: async def handlarz(i: discord.Interaction, nazwa: str = "", towary: str = ""):
+1497:     async with lock:
+1498:         s = game.load()
+1499:         game.set_trader(s, {"nazwa": nazwa, "towary": [x.strip() for x in towary.split(",")]}); game.save(s)
+1500:     t = s["trader"]
+1501:     await i.response.send_message(f"🛒 {t['nazwa']}: {', '.join(t['towary'])}" if t else "Brak handlarza.")
+1502: 
+1503: @cmd(description="Kronikarskie podsumowanie całej przygody (admin)")
+1504: @app_commands.default_permissions(administrator=True)
+1505: async def podsumuj(i: discord.Interaction):
+1506:     await i.response.defer(ephemeral=True)
+1507:     s = game.load()
+1508:     scenes = s.get("archive") or [h["scena"] for h in s["history"] if h.get("scena")]
+1509:     if not scenes: return await i.followup.send("Nie ma jeszcze czego podsumować.", ephemeral=True)
+1510:     early = s["summary"] if len(scenes) <= len(s["history"]) else ""
+1511:     try:
+1512:         text = await gm.ask(
+1513:             "Opowiedz całą dotychczasową przygodę od początku do teraz w 4-6 akapitach, w stylu narratora Fallouta, czarny humor. "
+1514:             "Tylko fakty z materiału, bez zgadywania przyszłości. Nie ujawniaj sekretów ani niczego, czego nie ma w jawnych scenach i kronice. Sam tekst.",
+1515:             json.dumps({"tlo_moze_zawierac_sekrety": early, "kronika": s.get("chronicle", []),
+1516:                         "jawne_sceny": "\n\n".join(scenes)[-300000:]}, ensure_ascii=False),
+1517:             expect_json=False)
+1518:     except Exception:
+1519:         logging.exception("podsumowanie")
+1520:         return await i.followup.send("Nie udało się, sprawdź logi.", ephemeral=True)
