@@ -667,14 +667,17 @@ def _norm_item_key(raw):
     aliases = {"srut": "srut_12", "pudelko_srutu": "srut_12", "paczka_srutu": "srut_12", "naboje_srut": "srut_12", "nozyk": "noz"}
     return aliases.get(t, t)
 
-def trade(p, item, qty, buy, custom_total=None):
+def trade(p, item, qty, buy, custom_total=None, price_mod=None):
     item = _norm_item_key(item)
     if item not in PRICES:
         return False
     price = PRICES[item]
     if buy:
         base_cost = max(0, int(custom_total)) if custom_total is not None else price * qty
-        cost = int(base_cost * 0.75) if "mistrz_handlu" in p.get("perks", []) else base_cost
+        if price_mod is None:
+            cost = int(base_cost * 0.75) if "mistrz_handlu" in p.get("perks", []) else base_cost
+        else:
+            cost = max(1, round(base_cost * price_mod)) if base_cost > 0 else 0
         if p["items"].get("kapsle", 0) < cost:
             return False
         p["items"]["kapsle"] = p["items"].get("kapsle", 0) - cost
@@ -981,8 +984,10 @@ def resolve_rolls(s, plan):
                 log.append(f"🛒 {n}: unikatu `{item}` nie można kupić u handlarza.")
             elif item not in all_goods or item not in PRICES:
                 log.append(f"🛒 {n}: żaden z handlarzy nie ma na sprzedaż: {item}.")
-            elif trade(p, item, qty, True, custom_total=custom_cost):
-                cost = custom_cost if custom_cost is not None else PRICES[item] * qty
+            elif trade(p, item, qty, True, custom_total=custom_cost, price_mod=get_price_modifier(s, p)[0]):
+                _mod, _ = get_price_modifier(s, p)
+                _base = custom_cost if custom_cost is not None else PRICES[item] * qty
+                cost = max(1, round(_base * _mod)) if _base > 0 else 0
                 log.append(f"🛒 {n} kupuje: {item} x{qty} (-{cost} kapsli, zostało {p['items'].get('kapsle', 0)})")
             else:
                 need = custom_cost if custom_cost is not None else PRICES.get(item, 0) * qty
@@ -1204,6 +1209,59 @@ def karma_label(score):
     if s > -60: return "Łajdak"
     return "Plaga Pustkowi"
 
+KARMA_HINTS = {
+    "Święty": "ludzie łatwo ci ufają i proszą o pomoc; dranie mogą cię lekceważyć",
+    "Obrońca": "wzbudzasz szacunek u zwykłych ludzi i ostrożną sympatię",
+    "Wędrowiec": "neutralne wrażenie — nikt nie zakłada z góry, kim jesteś",
+    "Łajdak": "strażnicy patrzą podejrzliwie, ale w półświatku łatwiej się dogadać",
+    "Plaga Pustkowi": "otwarta niechęć lub strach u cywilów; ryzyko zaczepki łowców nagród",
+}
+
+def karma_hint(score):
+    return KARMA_HINTS.get(karma_label(score), "")
+
+_KARMA_WHISPERS_UP = [
+    "Gdzieś pod żebrami zrobiło się odrobinę lżej.",
+    "Pustkowia rzadko pamiętają dobro — ale ty jeszcze pamiętasz.",
+    "Na moment poczułeś, że nie jesteś tu tylko kolejną hieną.",
+]
+_KARMA_WHISPERS_DOWN = [
+    "Sumienie milczy. To nawet bardziej niepokojące niż wyrzuty.",
+    "W New Reno za takie rzeczy płaci się później — i z odsetkami.",
+    "Zrobiłeś, co zrobiłeś. Pustynia nie zapomina.",
+]
+
+def get_price_modifier(s, p, trader_faction=None):
+    """Zwraca (mnożnik, krótki_opis) dla zakupów. Uwzględnia perk, karmę i opcjonalną reputację."""
+    mod = 1.0
+    reasons = []
+    if "mistrz_handlu" in p.get("perks", []):
+        mod *= 0.75
+        reasons.append("Mistrz Handlu")
+
+    k = int(p.get("karma", 0))
+    if k >= 60:
+        mod *= 0.92
+        reasons.append("dobra sława")
+    elif k <= -60:
+        mod *= 1.10
+        reasons.append("zła sława")
+
+    if trader_faction:
+        rep_entry = (s.get("reputation") or {}).get(trader_faction) or {}
+        r = int(rep_entry.get("wynik", 0))
+        if r >= 60:
+            mod *= 0.85; reasons.append(f"bohater: {trader_faction}")
+        elif r >= 25:
+            mod *= 0.92; reasons.append(f"znajomy: {trader_faction}")
+        elif r <= -60:
+            mod *= 1.25; reasons.append(f"wróg: {trader_faction}")
+        elif r <= -25:
+            mod *= 1.12; reasons.append(f"niechęć: {trader_faction}")
+
+    mod = max(0.65, min(1.40, round(mod, 2)))
+    return mod, ", ".join(reasons)
+
 def update_karma(s, items):
     """Aktualizuje prywatną karmę postaci (delta -15..+15). Zwraca {uid: tekst_DM}."""
     if not isinstance(items, dict) or not items:
@@ -1231,5 +1289,10 @@ def update_karma(s, items):
         p["karma"] = new_val
         sign = "+" if delta > 0 else ""
         ico = "✨" if delta > 0 else "🩸"
-        dms[uid] = f"{ico} **Karma:** `{sign}{delta}` → **{new_val:+d}/100** (*{karma_label(new_val)}*)" + (f" — {powod}" if powod else "")
+        whisper = random.choice(_KARMA_WHISPERS_UP if delta > 0 else _KARMA_WHISPERS_DOWN)
+        dms[uid] = (
+            f"{ico} **Karma:** `{sign}{delta}` → **{new_val:+d}/100** (*{karma_label(new_val)}*)"
+            + (f" — {powod}" if powod else "")
+            + f"\n_{whisper}_"
+        )
     return dms

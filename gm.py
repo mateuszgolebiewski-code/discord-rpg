@@ -90,6 +90,15 @@ def context(s, mode="narrate"):
     if traders:
         t_str = " | ".join(f"{t['nazwa']} [{', '.join(t.get('towary', []))}]" for t in traders)
         lines.append(f"HANDLARZE: {t_str}")
+        mod_parts = []
+        for _p in s.get("players", {}).values():
+            if not _p.get("alive"):
+                continue
+            _m, _r = game.get_price_modifier(s, _p)
+            if _m != 1.0:
+                mod_parts.append(f"{_p['name']}: x{_m:.2f} ({_r})")
+        if mod_parts:
+            lines.append("MNOŻNIKI CEN ZAKUPU (używaj przy wycenie w transakcje): " + "; ".join(mod_parts))
 
     lines.append("GRACZE:")
     for uid, p in s.get("players", {}).items():
@@ -131,11 +140,12 @@ def context(s, mode="narrate"):
     if s.get("scene_state"):
         lines.append("STAN SCENY:\n" + "\n".join(f"* {x}" for x in s["scene_state"][:10]))
     k_parts = [
-        f"{p['name']}: {int(p.get('karma', 0)):+d} ({game.karma_label(p.get('karma', 0))})"
+        f"{p['name']}: {int(p.get('karma', 0)):+d} ({game.karma_label(p.get('karma', 0))} — {game.karma_hint(p.get('karma', 0))})"
         for p in (s.get("players") or {}).values()
+        if p.get("alive")
     ]
     if k_parts:
-        lines.append("KARMA POSTACI (prywatne — nie ujawniaj punktów w publicznej scenie): " + "; ".join(k_parts))
+        lines.append("KARMA POSTACI (prywatne — nie ujawniaj punktów ani etykiet wprost w publicznej scenie): " + "; ".join(k_parts))
     rep = s.get("reputation") or {}
     if rep:
         rep_line = "; ".join(
@@ -331,7 +341,7 @@ ZASADY:
 9. `okazje_dialogowe`: domyślnie pusta lista `[]`. Wyjątkowo (rzadko!) dodaj maks. 1 wpis w formacie `"Imię [istniejąca umiejętność]: krótka podpowiedź"` (dozwolone: bron_lekka, bron_ciezka, bron_energetyczna, walka_wrecz, bron_biala, rzucanie, pierwsza_pomoc, medycyna, skradanie, wytrychy, kradziez, pulapki, nauka, naprawa, retoryka, handel, hazard, przetrwanie — NIGDY Spostrzegawczość!).
 10. `zadania`: domyślnie `[]`. Dodaj lub zaktualizuj wpis `{"tytul": "Krótka nazwa", "status": "aktywne|ukonczone|nieudane", "opis": "1 krótkie zdanie"}` TYLKO gdy drużyna dostaje realne zlecenie/trop lub faktycznie je kończy/zawala (maks. 2 wpisy na turę, bez duplikowania drobiazgów). NIGDY nie wpisuj do `zadania` prywatnych celów z `TAJNE BACKSTORY` ani rzeczy ujawnionych wyłącznie w `sekrety` (DM) — zadanie może trafić na listę dopiero wtedy, gdy narrator jawnie ujawni je w publicznej `scena`.
 11. `zmiana_reputacji`: domyślnie `[]`. Dodaj `{"frakcja": "Nazwa", "delta": -10..10, "powod": "krótki powód"}` TYLKO gdy jawne czyny drużyny realnie zmieniły nastawienie frakcji/rodziny/osady (zakres maks. -25 do +25). NIE zmieniaj reputacji za akcje skryte, jeśli nie wyszły na jaw.
-12. `zmiana_karmy`: domyślnie `{}`. Podaj `{"Imię postaci": {"delta": -10..10, "powod": "krótki powód"}}` TYLKO za wyraźne moralne czyny (bezinteresowna pomoc, litość, kradzież, okrucieństwo, zdrada; zakres maks. -15 do +15). W przeciwieństwie do reputacji karma liczy się ZAWSZE — również za czyny skryte bez świadków. Nie wspominaj o punktach karmy w publicznej `scena`."""
+12. `zmiana_karmy`: domyślnie `{}`. Podaj `{"Imię postaci": {"delta": -10..10, "powod": "krótki powód"}}` TYLKO za wyraźne moralne czyny (bezinteresowna pomoc, litość, kradzież, okrucieństwo, zdrada; zakres maks. -15 do +15). W przeciwieństwie do reputacji karma liczy się ZAWSZE — również za czyny skryte bez świadków. Nie wspominaj o punktach karmy w publicznej `scena`. NPC-e nie znają ukrytej karmy postaci — reagują na nią wyłącznie pośrednio (tonem, nieufnością lub szacunkiem) przy skrajnych wartościach albo gdy czyn miał świadków."""
 
 async def narrate(s, log, hasla=None):
     ctx = context(s, mode="narrate")

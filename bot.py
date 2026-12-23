@@ -975,11 +975,19 @@ async def change(i, fn):
 
 @cmd(description="Cennik")
 async def sklep(i: discord.Interaction):
-    ts = game.get_traders(game.load())
+    s = game.load()
+    ts = game.get_traders(s)
+    p = s.get("players", {}).get(str(i.user.id))
     if not ts:
         msg = "Nie ma tu żadnego handlarza."
     else:
-        blocks = [f"🛒 **{t['nazwa']}**\n" + "\n".join(f"{k}: {game.PRICES[k]} kapsli" for k in t["towary"]) for t in ts]
+        mod, reason = game.get_price_modifier(s, p) if p else (1.0, "")
+        note = f" *(twój mnożnik: x{mod:.2f} — {reason})*" if (p and mod != 1.0) else ""
+        blocks = [
+            f"🛒 **{t['nazwa']}**{note}\n"
+            + "\n".join(f"{k}: {max(1, round(game.PRICES[k] * mod))} kapsli" for k in t["towary"])
+            for t in ts
+        ]
         msg = "\n\n".join(blocks)
     await i.response.send_message(msg[:2000], ephemeral=True)
 
@@ -1017,7 +1025,15 @@ async def sell_autocomplete(i: discord.Interaction, current: str):
 @app_commands.autocomplete(przedmiot=buy_autocomplete)
 async def kup(i: discord.Interaction, przedmiot: str, ilosc: app_commands.Range[int, 1, 100] = 1):
     key = game._norm_item_key(przedmiot)
-    await change(i, lambda s, p: f"Kupione: {key} x{ilosc}" if not s["enemies"] and s.get("mode") not in ("akcja", "napiecie") and key not in game.UNIQUE_ITEMS and any(game._norm_item_key(x) == key for t in game.get_traders(s) for x in t.get("towary", [])) and game.trade(p, key, ilosc, True) else None)
+    def _do_buy(s, p):
+        if s["enemies"] or s.get("mode") in ("akcja", "napiecie") or key in game.UNIQUE_ITEMS:
+            return None
+        if not any(game._norm_item_key(x) == key for t in game.get_traders(s) for x in t.get("towary", [])):
+            return None
+        mod, _ = game.get_price_modifier(s, p)
+        cost = max(1, round(game.PRICES[key] * ilosc * mod))
+        return f"Kupione: {key} x{ilosc} (-{cost} kapsli)" if game.trade(p, key, ilosc, True, price_mod=mod) else None
+    await change(i, _do_buy)
 
 @cmd(description="Sprzedaj za pół ceny (poza walką)")
 @app_commands.autocomplete(przedmiot=sell_autocomplete)
@@ -1490,6 +1506,33 @@ async def xp(i: discord.Interaction, ile: app_commands.Range[int, 1, 5000], powo
         for p in game.living(s).values(): game.give_xp(p, ile, log)
         game.save(s)
     await i.response.send_message("\n".join(log)[:2000])
+
+@cmd(description="Podgląd lub ręczna korekta karmy postaci (admin)")
+@app_commands.default_permissions(administrator=True)
+@app_commands.choices(akcja=[
+    app_commands.Choice(name="podglad (pokaż wszystkich)", value="podglad"),
+    app_commands.Choice(name="ustaw (dokładna wartość -100..100)", value="ustaw"),
+    app_commands.Choice(name="zmien (dodaj/odejmij deltę)", value="zmien"),
+])
+async def karma(i: discord.Interaction, akcja: str = "podglad", gracz: str = "", wartosc: int = 0):
+    async with lock:
+        s = game.load()
+        players = s.get("players") or {}
+        if akcja == "podglad" or not gracz.strip():
+            lines = [
+                f"• **{p['name']}**: `{int(p.get('karma', 0)):+d}/100` (*{game.karma_label(p.get('karma', 0))}*)"
+                + ("" if p.get("alive") else " ☠️")
+                for p in players.values()
+            ]
+            return await i.response.send_message("⚖️ **Karma drużyny:**\n" + ("\n".join(lines) or "Brak postaci."), ephemeral=True)
+        target = next((p for p in players.values() if p.get("name", "").lower() == gracz.strip().lower()), None)
+        if not target:
+            return await i.response.send_message(f"Nie znaleziono postaci `{gracz}`.", ephemeral=True)
+        old = int(target.get("karma", 0))
+        new_val = max(-100, min(100, wartosc if akcja == "ustaw" else old + wartosc))
+        target["karma"] = new_val
+        game.save(s)
+    await i.response.send_message(f"⚖️ **{target['name']}**: `{old:+d}` → **`{new_val:+d}/100`** (*{game.karma_label(new_val)}*)", ephemeral=True)
 
 @cmd(description="Ustaw lub usuń handlarza (admin). Towary po przecinku")
 @app_commands.default_permissions(administrator=True)
