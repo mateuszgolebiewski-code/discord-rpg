@@ -677,7 +677,9 @@ def trade(p, item, qty, buy, custom_total=None):
         cost = int(base_cost * 0.75) if "mistrz_handlu" in p.get("perks", []) else base_cost
         if p["items"].get("kapsle", 0) < cost:
             return False
-        p["items"]["kapsle"] -= cost
+        p["items"]["kapsle"] = p["items"].get("kapsle", 0) - cost
+        if p["items"]["kapsle"] <= 0:
+            p["items"].pop("kapsle", None)
         give_item(p, item, qty)
         return True
     if p["items"].get(item, 0) < qty:
