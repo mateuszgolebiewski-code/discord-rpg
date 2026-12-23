@@ -341,9 +341,28 @@ async def resolve():
         new["pending_events"] = []
         new["votes"], new["skip"] = {}, []
     except Exception:
+        import traceback
+        tb = traceback.format_exc()
         logging.exception("Błąd tury")
         s["since"] = time.time(); game.save(s)
         await send(ch, "⚠️ MG się zaciął. Deklaracje zachowane, spróbujcie /tura.")
+        if bug_fixer.BUG_CHANNEL_ID:
+            try:
+                bug_ch = bot.get_channel(bug_fixer.BUG_CHANNEL_ID) or await bot.fetch_channel(bug_fixer.BUG_CHANNEL_ID)
+                dekl = "; ".join(
+                    f"{s['players'][u]['name']}: {a}"
+                    for u, a in (s.get("actions") or {}).items()
+                    if u in s.get("players", {})
+                )
+                report = (
+                    f"🚨 **Auto-raport: błąd w `resolve()` (`bot.py`)**\n"
+                    f"Tryb: `{s.get('mode', 'eksploracja')}` | Wrogowie: `{len(s.get('enemies') or {})}`\n"
+                    f"Deklaracje: {dekl[:400] or 'brak'}\n"
+                    f"```py\n{tb[-1200:]}\n```"
+                )
+                await bug_ch.send(report[:1950], allowed_mentions=discord.AllowedMentions.none())
+            except Exception:
+                logging.exception("Nie udało się wysłać auto-raportu na #bugi")
         return
     game.save(s, game.PATH + ".prev")
     game.save(new)
