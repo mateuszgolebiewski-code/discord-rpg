@@ -421,7 +421,8 @@ async def postac(i: discord.Interaction, kogo: str = None):
 
 async def resolve_if_ready():
     async with lock:
-        if turns.ready(game.load()): await resolve()
+        s = game.load()
+        if not s.get("paused") and turns.ready(s): await resolve()
 
 @cmd(description="Uśmierć swoją postać (nieodwracalne)")
 async def usmierc(i: discord.Interaction):
@@ -1308,6 +1309,24 @@ async def set_away(i, away):
                 await send(ch, f"🚫 {s['players'][uid]['name']} jest nieobecny. Obecni gotowi — głosujemy za ruch nieobecnych:")
                 await start_votes(only_uids=left_away)
 
+@cmd(description="Pauzuj grę (admin)")
+@app_commands.default_permissions(administrator=True)
+async def pauza(i: discord.Interaction):
+    async with lock:
+        s = game.load()
+        s["paused"] = True
+        game.save(s)
+    await i.response.send_message("⏸️ Gra została zapauzowana.")
+
+@cmd(description="Wznów zapauzowaną grę (admin)")
+@app_commands.default_permissions(administrator=True)
+async def wznow(i: discord.Interaction):
+    async with lock:
+        s = game.load()
+        s["paused"] = False
+        game.save(s)
+    await i.response.send_message("▶️ Gra została wznowiona.")
+
 @cmd(description="Pomijaj mnie w turach, aż wrócę")
 async def nieobecny(i: discord.Interaction):
     await set_away(i, True)
@@ -1321,6 +1340,8 @@ async def deadline():
     try:
         async with lock:
             s, now = game.load(), time.time()
+            if s.get("paused"):
+                return
             if s.get("votes"):
                 if turns.active_seconds(s["vote_since"], now) >= VOTE_MINUTES * 60:
                     for uid in list(s["votes"]): await close_vote(uid)
