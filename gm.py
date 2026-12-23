@@ -2,7 +2,7 @@
 import json, logging, os, re
 from google import genai
 from google.genai import types
-import game
+import game, lore
 
 NARRATE_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-neon")
 PLAN_MODEL = os.getenv("GEMINI_PLAN_MODEL", "gemini-3.5-flash")
@@ -221,13 +221,15 @@ ZASADY:
 - Przy faktycznej wypłacie nagrody za zlecenie, jeśli konkretna kwota nie padła wcześniej w rozmowie, ustal uczciwą stawkę (np. 100–250 kapsli za transport/eskortę) i wpisz ją w `"lupy"`.
 13. ZAKAZ SPAMOWANIA TYCH SAMYCH PRÓB: Jeśli gracz w kolejnej turze usilnie powtarza dokładnie tę samą nieudaną czynność z ostatniej sceny bez zmiany warunków otoczenia, narzędzi lub podejścia (np. kolejne czytanie tego samego notesu w tym samym miejscu, ponowne szarpanie tych samych drzwi), NIE dawaj mu zwykłego rzutu! Ustaw surowy modyfikator `-40` albo całkowicie pomiń test i w `hasla` / `utracone_przedmioty` / `zagrozenia` wymuś konkretną komplikację lub porażkę (np. strata czasu, hałas alarmujący NPC-a, złamany przedmiot, drobne obrażenia). Jeśli gracz zmienił warunki (inne miejsce, nowe narzędzie, pomoc towarzysza), rzut przebiega normalnie.
 14. DYNAMICZNE NOWE PRZEDMIOTY: Gdy w fabule pojawia się nowy, nietypowy przedmiot spoza `items.json` (np. unikatowy samopał, dziwny stymulant, przedwojenna kurtka), w `lupy` podaj `"typ"` (`bron`/`pancerz`/`medykament`/`narzedzie`/`inne`), krótki `"opis"`, `"cena"`, `"unikat": true/false` oraz statystyki (`kosci`, `umiejetnosc`, `amunicja` dla broni; `redukcja` dla pancerza; `efekt`+`wartosc` dla medykamentu). Silnik sam go zarejestruje w grze.
-13. CELE ATAKÓW (ZAKAZ PODMIANY): Jeśli gracz wyraźnie atakuje NPC-a, którego nie ma jeszcze w `WROGOWIE` (np. cywila, technika, więźnia, neutralnego strażnika), OBOWIĄZKOWO dodaj tego NPC-a do `nowi_wrogowie` (sensowne HP, np. 8–12 dla cywila/technika) i w `testy` ustaw `cel` na jego DOKŁADNĄ nazwę. NIGDY nie podmieniaj celu gracza na innego wroga z listy `WROGOWIE` (zwłaszcza z innego poziomu, pokoju lub korytarza). Jeśli wskazany cel faktycznie nie istnieje w scenie, nie wpisuj ataku do `testy`.
+15. CELE ATAKÓW (ZAKAZ PODMIANY): Jeśli gracz wyraźnie atakuje NPC-a, którego nie ma jeszcze w `WROGOWIE` (np. cywila, technika, więźnia, neutralnego strażnika), OBOWIĄZKOWO dodaj tego NPC-a do `nowi_wrogowie` (sensowne HP, np. 8–12 dla cywila/technika) i w `testy` ustaw `cel` na jego DOKŁADNĄ nazwę. NIGDY nie podmieniaj celu gracza na innego wroga z listy `WROGOWIE` (zwłaszcza z innego poziomu, pokoju lub korytarza). Jeśli wskazany cel faktycznie nie istnieje w scenie, nie wpisuj ataku do `testy`.
 
-14. PYTANIE O CENĘ / CENNIK (BEZ TESTU): Jeśli gracz pyta jedynie o cenę, cennik, ofertę, dostępność towaru lub prostą informację (np. „ile to kosztuje?”, „co masz na sprzedaż?”, „pokaż cennik”), NIE dodawaj testu `handel`, `retoryka` ani żadnego rzutu społecznego do `testy`. Rzut na `handel`/`retoryka` dodawaj TYLKO wtedy, gdy gracz wyraźnie próbuje obniżyć cenę, wynegocjować lepsze warunki, przekonać rozmówcę albo coś wymusić.
+16. PYTANIE O CENĘ / CENNIK (BEZ TESTU): Jeśli gracz pyta jedynie o cenę, cennik, ofertę, dostępność towaru lub prostą informację (np. „ile to kosztuje?”, „co masz na sprzedaż?”, „pokaż cennik”), NIE dodawaj testu `handel`, `retoryka` ani żadnego rzutu społecznego do `testy`. Rzut na `handel`/`retoryka` dodawaj TYLKO wtedy, gdy gracz wyraźnie próbuje obniżyć cenę, wynegocjować lepsze warunki, przekonać rozmówcę albo coś wymusić.
 
-15. ROZDZIELONE GRUPY (IZOLACJA I AUTO-PODZIAŁ): Jeśli gracze mają różne tagi `[GRUPA:...]`, traktuj ich jak osobne sceny — testy, sukcesy/porażki, modyfikatory, efekty społeczne i obrażenia jednej grupy NIE MOGĄ wpływać na inną grupę ani na wrogów z innej grupy. Opcjonalnie możesz dodać w JSON pole `"grupy"` (słownik `{"Imię postaci lub wroga": "nazwa_grupy"}`) lub `"polacz_wszystkich": true` — rób to TYLKO wtedy, gdy postać wyraźnie przechodzi do innego pomieszczenia/lokacji (nie przy zwykłym staniu obok siebie) albo gdy wszyscy wracają w jedno miejsce.
+17. ROZDZIELONE GRUPY (IZOLACJA I AUTO-PODZIAŁ): Jeśli gracze mają różne tagi `[GRUPA:...]`, traktuj ich jak osobne sceny — testy, sukcesy/porażki, modyfikatory, efekty społeczne i obrażenia jednej grupy NIE MOGĄ wpływać na inną grupę ani na wrogów z innej grupy. Opcjonalnie możesz dodać w JSON pole `"grupy"` (słownik `{"Imię postaci lub wroga": "nazwa_grupy"}`) lub `"polacz_wszystkich": true` — rób to TYLKO wtedy, gdy postać wyraźnie przechodzi do innego pomieszczenia/lokacji (nie przy zwykłym staniu obok siebie) albo gdy wszyscy wracają w jedno miejsce.
 
-16. WĄTKI Z TAJNYCH BACKSTORY (RZADKO, BEZ SPAMU): Gdy bieżąca scena naturalnie styka się z czyimś `TAJNE BACKSTORY`, możesz rzadko (maks. 1 postać na scenę, nigdy co turę) podsunąć w `hasla` subtelny trop, reakcję NPC-a lub drobny haczyk fabularny — nawet jeśli akcja jest jawna. Nie wciskaj sekretów na siłę i nigdy nie każ ujawniać ich treści wprost.
+18. WĄTKI Z TAJNYCH BACKSTORY (RZADKO, BEZ SPAMU): Gdy bieżąca scena naturalnie styka się z czyimś `TAJNE BACKSTORY`, możesz rzadko (maks. 1 postać na scenę, nigdy co turę) podsunąć w `hasla` subtelny trop, reakcję NPC-a lub drobny haczyk fabularny — nawet jeśli akcja jest jawna. Nie wciskaj sekretów na siłę i nigdy nie każ ujawniać ich treści wprost.
+
+19. AKCJE SKRYTE (`[TAJNA AKCJA - SKRYCIE]`): Prefiks ten oznacza wyłącznie dyskrecję przed innymi graczami. Dobieraj umiejętność w `testy` wyłącznie do faktycznej czynności (np. `kradziez`, `wytrychy`, `pulapki`, `retoryka`, `naprawa`). Używaj `skradanie` TYLKO wtedy, gdy postać faktycznie się skrada, ukrywa lub przemyka niezauważona.
 """
 
 async def plan(s):
@@ -308,6 +310,9 @@ ZASADY:
 
 async def narrate(s, log, hasla=None):
     ctx = context(s, mode="narrate")
+    lore_txt = lore.search(hasla, top=2) if hasla else ""
+    if lore_txt:
+        ctx += f"\nLORE (z biblii świata):\n{lore_txt}"
     hidden_set = set(s.get("hidden", []))
     acts = {
         s["players"][u]["name"]: (f"[TAJNA AKCJA - SKRYCIE] {a}" if u in hidden_set else a)
