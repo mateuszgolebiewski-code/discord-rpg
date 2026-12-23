@@ -276,6 +276,7 @@ async def resolve():
         game.award(new, out.get("cel_osiagniety"), extra)
         extra.extend(game.update_quests(new, out.get("zadania")))
         extra.extend(game.update_reputation(new, out.get("zmiana_reputacji")))
+        karma_dms = game.update_karma(new, out.get("zmiana_karmy"))
         if extra: out["scena"] += "\n\n" + "\n".join(extra)
         _opps = out.get("okazje_dialogowe")
         if isinstance(_opps, str):
@@ -393,8 +394,13 @@ async def resolve():
         await send(ch, out["scena"] + banner, TurnView())
     for i, p in new["players"].items():
         secret = (out.get("sekrety") or {}).get(p["name"])
+        dm_parts = []
         if secret:
-            try: await (await bot.fetch_user(int(i))).send("🤫 " + secret)
+            dm_parts.append("🤫 " + secret)
+        if karma_dms.get(i):
+            dm_parts.append(karma_dms[i])
+        if dm_parts:
+            try: await (await bot.fetch_user(int(i))).send("\n\n".join(dm_parts))
             except discord.HTTPException: await send(ch, f"Nie mogę wysłać DM do {p['name']}, włącz wiadomości prywatne.")
     if len(new["history"]) > 20:
         try:
@@ -510,7 +516,16 @@ async def show_card(i, target=None, with_desc=False):
         missing_msg = f"{target.display_name} nie ma postaci."
     if not p:
         return await i.response.send_message(missing_msg, ephemeral=True)
-    await i.response.send_message(embed=_card_embed(p, with_desc=with_desc), ephemeral=True)
+    emb = _card_embed(p, with_desc=with_desc)
+    if p is s["players"].get(str(i.user.id)):
+        _k = int(p.get("karma", 0))
+        _kbar = _bar(_k + 100, 200, length=10)
+        emb.add_field(
+            name="⚖️ Karma (prywatna)",
+            value=f"`{_kbar}` **{_k:+d}/100** ({game.karma_label(_k)})",
+            inline=False,
+        )
+    await i.response.send_message(embed=emb, ephemeral=True)
 
 @cmd(description="Stwórz postać lub zobacz kartę i opis wybranej postaci")
 @app_commands.autocomplete(kogo=character_autocomplete)

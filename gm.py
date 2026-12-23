@@ -130,6 +130,12 @@ def context(s, mode="narrate"):
 
     if s.get("scene_state"):
         lines.append("STAN SCENY:\n" + "\n".join(f"* {x}" for x in s["scene_state"][:10]))
+    k_parts = [
+        f"{p['name']}: {int(p.get('karma', 0)):+d} ({game.karma_label(p.get('karma', 0))})"
+        for p in (s.get("players") or {}).values()
+    ]
+    if k_parts:
+        lines.append("KARMA POSTACI (prywatne — nie ujawniaj punktów w publicznej scenie): " + "; ".join(k_parts))
     rep = s.get("reputation") or {}
     if rep:
         rep_line = "; ".join(
@@ -309,6 +315,7 @@ Zwróć WYŁĄCZNIE poprawny JSON:
   "okazje_dialogowe": [],
   "zadania": [],
   "zmiana_reputacji": [],
+  "zmiana_karmy": {},
   "sekrety": {}
 }
 
@@ -323,7 +330,8 @@ ZASADY:
 8. TAJNE BACKSTORY GRACZY (SILNIK FABULARNY Z HAMULCEM): Wpisy w `TAJNE BACKSTORY` działają przez całą grę (również w zwykłych, jawnych turach), ale **nie używaj ich na siłę w każdej scenie**. Domyślnie zostawiaj `"sekrety": {}`. Nawiązuj do sekretu (maks. 1 postać na scenę) wyłącznie wtedy, gdy bieżąca lokacja, NPC lub sytuacja naprawdę naturalnie go dotyka. W publicznej `scena` pokazuj tylko zewnętrzny trop/napięcie (bez ujawniania treści sekretu), a prywatne rozpoznanie wysyłaj wyłącznie właścicielowi w `sekrety` (DM). Pełne ujawnienie może nastąpić tylko wtedy, gdy sam gracz je wyjawi lub wyniknie to wprost z fabuły.
 9. `okazje_dialogowe`: domyślnie pusta lista `[]`. Wyjątkowo (rzadko!) dodaj maks. 1 wpis w formacie `"Imię [istniejąca umiejętność]: krótka podpowiedź"` (dozwolone: bron_lekka, bron_ciezka, bron_energetyczna, walka_wrecz, bron_biala, rzucanie, pierwsza_pomoc, medycyna, skradanie, wytrychy, kradziez, pulapki, nauka, naprawa, retoryka, handel, hazard, przetrwanie — NIGDY Spostrzegawczość!).
 10. `zadania`: domyślnie `[]`. Dodaj lub zaktualizuj wpis `{"tytul": "Krótka nazwa", "status": "aktywne|ukonczone|nieudane", "opis": "1 krótkie zdanie"}` TYLKO gdy drużyna dostaje realne zlecenie/trop lub faktycznie je kończy/zawala (maks. 2 wpisy na turę, bez duplikowania drobiazgów). NIGDY nie wpisuj do `zadania` prywatnych celów z `TAJNE BACKSTORY` ani rzeczy ujawnionych wyłącznie w `sekrety` (DM) — zadanie może trafić na listę dopiero wtedy, gdy narrator jawnie ujawni je w publicznej `scena`.
-11. `zmiana_reputacji`: domyślnie `[]`. Dodaj `{"frakcja": "Nazwa", "delta": -10..10, "powod": "krótki powód"}` TYLKO gdy jawne czyny drużyny realnie zmieniły nastawienie frakcji/rodziny/osady (zakres maks. -25 do +25). NIE zmieniaj reputacji za akcje skryte, jeśli nie wyszły na jaw."""
+11. `zmiana_reputacji`: domyślnie `[]`. Dodaj `{"frakcja": "Nazwa", "delta": -10..10, "powod": "krótki powód"}` TYLKO gdy jawne czyny drużyny realnie zmieniły nastawienie frakcji/rodziny/osady (zakres maks. -25 do +25). NIE zmieniaj reputacji za akcje skryte, jeśli nie wyszły na jaw.
+12. `zmiana_karmy`: domyślnie `{}`. Podaj `{"Imię postaci": {"delta": -10..10, "powod": "krótki powód"}}` TYLKO za wyraźne moralne czyny (bezinteresowna pomoc, litość, kradzież, okrucieństwo, zdrada; zakres maks. -15 do +15). W przeciwieństwie do reputacji karma liczy się ZAWSZE — również za czyny skryte bez świadków. Nie wspominaj o punktach karmy w publicznej `scena`."""
 
 async def narrate(s, log, hasla=None):
     ctx = context(s, mode="narrate")

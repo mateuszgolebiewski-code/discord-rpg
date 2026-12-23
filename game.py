@@ -1193,3 +1193,41 @@ def update_reputation(s, items):
             ico = "📈" if delta > 0 else "📉"
             notes.append(f"{ico} Reputacja **{key}**: `{sign}{delta}` → **{new_val}** ({rep_label(new_val)})" + (f" — {powod}" if powod else ""))
     return notes
+
+def karma_label(score):
+    s = int(score)
+    if s >= 60: return "Święty"
+    if s >= 25: return "Obrońca"
+    if s > -25: return "Wędrowiec"
+    if s > -60: return "Łajdak"
+    return "Plaga Pustkowi"
+
+def update_karma(s, items):
+    """Aktualizuje prywatną karmę postaci (delta -15..+15). Zwraca {uid: tekst_DM}."""
+    if not isinstance(items, dict) or not items:
+        return {}
+    dms = {}
+    players = s.get("players") or {}
+    for pname, raw in items.items():
+        if not pname:
+            continue
+        pl = str(pname).strip().lower()
+        target = next(((uid, p) for uid, p in players.items() if p.get("name", "").lower() == pl), None)
+        if not target:
+            continue
+        uid, p = target
+        if isinstance(raw, dict):
+            delta = _safe_int(raw.get("delta"), 0, -15, 15)
+            powod = str(raw.get("powod") or "").strip()[:160]
+        else:
+            delta = _safe_int(raw, 0, -15, 15)
+            powod = ""
+        if delta == 0:
+            continue
+        old_val = int(p.get("karma", 0))
+        new_val = max(-100, min(100, old_val + delta))
+        p["karma"] = new_val
+        sign = "+" if delta > 0 else ""
+        ico = "✨" if delta > 0 else "🩸"
+        dms[uid] = f"{ico} **Karma:** `{sign}{delta}` → **{new_val:+d}/100** (*{karma_label(new_val)}*)" + (f" — {powod}" if powod else "")
+    return dms
