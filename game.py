@@ -214,6 +214,7 @@ DEFAULT_STATE = {
     "scene_state": [],
     "achieved": [],
     "quests": [],
+    "reputation": {},
     "trader": None,
     "traders": [],
     "enemy_statuses": {},
@@ -1153,4 +1154,42 @@ def update_quests(s, items):
         active = [q for q in quests if q.get("status") == "aktywne"]
         done = [q for q in quests if q.get("status") != "aktywne"][-max(0, 40 - len(active)):]
         s["quests"] = active + done
+    return notes
+
+def rep_label(score):
+    s = int(score)
+    if s >= 60: return "Bohater"
+    if s >= 25: return "Lubiany"
+    if s > -25: return "Neutralny"
+    if s > -60: return "Nielubiany"
+    return "Wróg"
+
+def update_reputation(s, items):
+    """Aktualizuje reputację frakcji (delta ograniczona do -25..+25 na turę) i zwraca komunikaty."""
+    if not isinstance(items, list) or not items:
+        return []
+    rep = s.setdefault("reputation", {})
+    notes = []
+    for raw in items[:4]:
+        if not isinstance(raw, dict):
+            continue
+        name = str(raw.get("frakcja") or "").strip()[:60]
+        if not name:
+            continue
+        delta = _safe_int(raw.get("delta"), 0, -25, 25)
+        powod = str(raw.get("powod") or "").strip()[:160]
+        if delta == 0 and not powod:
+            continue
+        key = next((k for k in rep if k.lower() == name.lower()), name)
+        entry = rep.get(key) or {"wynik": 0, "opis": ""}
+        old_val = int(entry.get("wynik", 0))
+        new_val = max(-100, min(100, old_val + delta))
+        entry["wynik"] = new_val
+        if powod:
+            entry["opis"] = powod
+        rep[key] = entry
+        if delta != 0:
+            sign = "+" if delta > 0 else ""
+            ico = "📈" if delta > 0 else "📉"
+            notes.append(f"{ico} Reputacja **{key}**: `{sign}{delta}` → **{new_val}** ({rep_label(new_val)})" + (f" — {powod}" if powod else ""))
     return notes

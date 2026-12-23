@@ -275,6 +275,7 @@ async def resolve():
         extra = []
         game.award(new, out.get("cel_osiagniety"), extra)
         extra.extend(game.update_quests(new, out.get("zadania")))
+        extra.extend(game.update_reputation(new, out.get("zmiana_reputacji")))
         if extra: out["scena"] += "\n\n" + "\n".join(extra)
         _opps = out.get("okazje_dialogowe")
         if isinstance(_opps, str):
@@ -544,6 +545,7 @@ async def reset(i: discord.Interaction, przygoda: str, postacie: str = "usun", k
             scene_state=[],
             achieved=[],
             quests=[],
+            reputation={},
             trader=None,
             traders=[],
             votes={},
@@ -1280,6 +1282,58 @@ async def narrator(
     else:
         await i.response.send_message("📣 Wrzucam wydarzenie na kanał.", ephemeral=True)
         await send(i.channel, f"📻 **Wydarzenie:**\n{tekst.strip()}")
+
+@cmd(description="Reputacja drużyny u frakcji i rodzin")
+async def reputacja(i: discord.Interaction):
+    s = game.load()
+    rep = s.get("reputation") or {}
+    emb = discord.Embed(title="🏛️ Reputacja frakcji", color=discord.Color.blue())
+    if not rep:
+        emb.description = "Drużyna nie ma jeszcze wyrobionej reputacji."
+    else:
+        for name, data in sorted(rep.items(), key=lambda kv: int(kv[1].get("wynik", 0)), reverse=True):
+            val = int(data.get("wynik", 0))
+            lvl = game.rep_label(val)
+            bar = _bar(val + 100, 200, length=10)
+            ico = "🟢" if val >= 25 else ("🔴" if val <= -25 else "⚪")
+            opis = data.get("opis") or ""
+            txt = f"{ico} `{bar}` **{val:+d}/100** ({lvl})" + (f"\n_{opis}_" if opis else "")
+            emb.add_field(name=name, value=txt[:1024], inline=False)
+    await i.response.send_message(embed=emb, ephemeral=True)
+
+@cmd(description="Ustaw, zmień lub usuń reputację frakcji (admin)")
+@app_commands.default_permissions(administrator=True)
+@app_commands.choices(akcja=[
+    app_commands.Choice(name="ustaw (dokładna wartość -100..100)", value="ustaw"),
+    app_commands.Choice(name="zmien (dodaj/odejmij deltę)", value="zmien"),
+    app_commands.Choice(name="usun (usuń frakcję)", value="usun"),
+])
+async def rep(i: discord.Interaction, frakcja: app_commands.Range[str, 1, 60], akcja: str, wartosc: int = 0, opis: app_commands.Range[str, 0, 160] = ""):
+    async with lock:
+        s = game.load()
+        repm = s.setdefault("reputation", {})
+        key = next((k for k in repm if k.lower() == frakcja.strip().lower()), frakcja.strip())
+        if akcja == "usun":
+            ok = repm.pop(key, None) is not None
+            if ok:
+                game.save(s)
+            return await i.response.send_message(
+                f"🗑️ Usunięto frakcję: **{key}**" if ok else f"Nie znaleziono frakcji: `{frakcja}`",
+                ephemeral=True,
+            )
+        entry = repm.get(key) or {"wynik": 0, "opis": ""}
+        if akcja == "ustaw":
+            entry["wynik"] = max(-100, min(100, int(wartosc)))
+        else:
+            entry["wynik"] = max(-100, min(100, int(entry.get("wynik", 0)) + int(wartosc)))
+        if opis.strip():
+            entry["opis"] = opis.strip()
+        repm[key] = entry
+        game.save(s)
+    await i.response.send_message(
+        f"🏛️ **{key}**: **{entry['wynik']:+d}/100** ({game.rep_label(entry['wynik'])})",
+        ephemeral=True,
+    )
 
 @cmd(description="Dziennik aktywnych i ukończonych zadań")
 async def zadania(i: discord.Interaction):
