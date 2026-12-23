@@ -1613,6 +1613,11 @@ async def wznow(i: discord.Interaction):
     async with lock:
         s = game.load()
         s["paused"] = False
+        now = time.time()
+        if s.get("since"):
+            s["since"] = now
+        if s.get("votes") and s.get("vote_since"):
+            s["vote_since"] = now
         game.save(s)
     await i.response.send_message("▶️ Gra została wznowiona.")
 
