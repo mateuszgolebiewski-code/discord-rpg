@@ -130,6 +130,12 @@ def context(s, mode="narrate"):
 
     if s.get("scene_state"):
         lines.append("STAN SCENY:\n" + "\n".join(f"* {x}" for x in s["scene_state"][:10]))
+    active_q = [q for q in (s.get("quests") or []) if q.get("status") == "aktywne"]
+    if active_q:
+        lines.append("AKTYWNE ZADANIA:\n" + "\n".join(
+            f"* {q['tytul']}" + (f": {q['opis']}" if q.get("opis") else "")
+            for q in active_q[:12]
+        ))
     if s.get("chronicle"):
         lines.append("KRONIKA:\n" + "\n".join(f"* {x}" for x in s["chronicle"][-20:]))
     if s.get("summary"):
@@ -294,6 +300,7 @@ Zwróć WYŁĄCZNIE poprawny JSON:
   "cel_osiagniety": null,
   "handlarze": [],
   "okazje_dialogowe": [],
+  "zadania": [],
   "sekrety": {}
 }
 
@@ -306,7 +313,8 @@ ZASADY:
 6. EKSPLORACJA I ROZGLĄDANIE SIĘ: Gdy gracz deklaruje, że się rozgląda, szuka, bada teren lub obserwuje okolicę, NIE zbywaj go ogólnikiem! Opisz szczegółowo otoczenie i wymień w narracji konkretne 2-3 elementy do interakcji: ciekawe miejscówki/przejścia, przedmioty/ślady oraz widoczne osoby lub sylwetki, dając graczom jasne opcje dalszego działania.
 7. SPÓJNOŚĆ Z WYNIKAMI SILNIKA: Nie opisuj otrzymania konkretnej zapłaty, przedmiotów ani wyleczenia, jeśli nie ma ich w "wyniki_silnika" (chyba że dopiero padła słowna obietnica bez przekazania do ręki).
 8. TAJNE BACKSTORY GRACZY (SILNIK FABULARNY Z HAMULCEM): Wpisy w `TAJNE BACKSTORY` działają przez całą grę (również w zwykłych, jawnych turach), ale **nie używaj ich na siłę w każdej scenie**. Domyślnie zostawiaj `"sekrety": {}`. Nawiązuj do sekretu (maks. 1 postać na scenę) wyłącznie wtedy, gdy bieżąca lokacja, NPC lub sytuacja naprawdę naturalnie go dotyka. W publicznej `scena` pokazuj tylko zewnętrzny trop/napięcie (bez ujawniania treści sekretu), a prywatne rozpoznanie wysyłaj wyłącznie właścicielowi w `sekrety` (DM). Pełne ujawnienie może nastąpić tylko wtedy, gdy sam gracz je wyjawi lub wyniknie to wprost z fabuły.
-9. `okazje_dialogowe`: domyślnie pusta lista `[]`. Wyjątkowo (rzadko!) dodaj maks. 1 wpis w formacie `"Imię [istniejąca umiejętność]: krótka podpowiedź"` (dozwolone: bron_lekka, bron_ciezka, bron_energetyczna, walka_wrecz, bron_biala, rzucanie, pierwsza_pomoc, medycyna, skradanie, wytrychy, kradziez, pulapki, nauka, naprawa, retoryka, handel, hazard, przetrwanie — NIGDY Spostrzegawczość!)."""
+9. `okazje_dialogowe`: domyślnie pusta lista `[]`. Wyjątkowo (rzadko!) dodaj maks. 1 wpis w formacie `"Imię [istniejąca umiejętność]: krótka podpowiedź"` (dozwolone: bron_lekka, bron_ciezka, bron_energetyczna, walka_wrecz, bron_biala, rzucanie, pierwsza_pomoc, medycyna, skradanie, wytrychy, kradziez, pulapki, nauka, naprawa, retoryka, handel, hazard, przetrwanie — NIGDY Spostrzegawczość!).
+10. `zadania`: domyślnie `[]`. Dodaj lub zaktualizuj wpis `{"tytul": "Krótka nazwa", "status": "aktywne|ukonczone|nieudane", "opis": "1 krótkie zdanie"}` TYLKO gdy drużyna dostaje realne zlecenie/trop lub faktycznie je kończy/zawala (maks. 2 wpisy na turę, bez duplikowania drobiazgów)."""
 
 async def narrate(s, log, hasla=None):
     ctx = context(s, mode="narrate")

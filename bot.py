@@ -274,6 +274,7 @@ async def resolve():
                 p["known"] = (p.get("known", []) + [out["sekrety"][p["name"]]])[-6:]
         extra = []
         game.award(new, out.get("cel_osiagniety"), extra)
+        extra.extend(game.update_quests(new, out.get("zadania")))
         if extra: out["scena"] += "\n\n" + "\n".join(extra)
         _opps = out.get("okazje_dialogowe")
         if isinstance(_opps, str):
@@ -542,6 +543,7 @@ async def reset(i: discord.Interaction, przygoda: str, postacie: str = "usun", k
             xp_value={},
             scene_state=[],
             achieved=[],
+            quests=[],
             trader=None,
             traders=[],
             votes={},
@@ -1278,6 +1280,60 @@ async def narrator(
     else:
         await i.response.send_message("📣 Wrzucam wydarzenie na kanał.", ephemeral=True)
         await send(i.channel, f"📻 **Wydarzenie:**\n{tekst.strip()}")
+
+@cmd(description="Dziennik aktywnych i ukończonych zadań")
+async def zadania(i: discord.Interaction):
+    s = game.load()
+    quests = s.get("quests") or []
+    active = [q for q in quests if q.get("status") == "aktywne"]
+    done = [q for q in quests if q.get("status") == "ukonczone"]
+    failed = [q for q in quests if q.get("status") == "nieudane"]
+    emb = discord.Embed(
+        title="📜 Dziennik zadań",
+        color=discord.Color.gold() if active else discord.Color.dark_grey(),
+    )
+    if active:
+        val = "\n".join(
+            f"• **{q['tytul']}**" + (f" — {q['opis']}" if q.get("opis") else "")
+            for q in active[:15]
+        )
+        emb.add_field(name=f"🟢 Aktywne ({len(active)})", value=val[:1024], inline=False)
+    else:
+        emb.add_field(name="🟢 Aktywne (0)", value="Brak otwartych zleceń.", inline=False)
+    if done:
+        val = "\n".join(f"• ~~{q['tytul']}~~" for q in done[-5:])
+        emb.add_field(name=f"✅ Ukończone (ostatnie {min(5, len(done))}/{len(done)})", value=val[:1024], inline=False)
+    if failed:
+        val = "\n".join(f"• {q['tytul']}" for q in failed[-5:])
+        emb.add_field(name=f"❌ Nieudane (ostatnie {min(5, len(failed))}/{len(failed)})", value=val[:1024], inline=False)
+    await i.response.send_message(embed=emb, ephemeral=True)
+
+@cmd(description="Dodaj, zmień status lub usuń zadanie (admin)")
+@app_commands.default_permissions(administrator=True)
+@app_commands.choices(status=[
+    app_commands.Choice(name="aktywne", value="aktywne"),
+    app_commands.Choice(name="ukonczone", value="ukonczone"),
+    app_commands.Choice(name="nieudane", value="nieudane"),
+    app_commands.Choice(name="usun", value="usun"),
+])
+async def zadanie(i: discord.Interaction, tytul: app_commands.Range[str, 1, 80], status: str = "aktywne", opis: app_commands.Range[str, 0, 220] = ""):
+    async with lock:
+        s = game.load()
+        quests = s.setdefault("quests", [])
+        if status == "usun":
+            before = len(quests)
+            s["quests"] = [q for q in quests if q.get("tytul", "").lower() != tytul.strip().lower()]
+            ok = len(s["quests"]) < before
+            if ok:
+                game.save(s)
+            return await i.response.send_message(
+                f"🗑️ Usunięto zadanie: **{tytul}**" if ok else f"Nie znaleziono zadania: `{tytul}`",
+                ephemeral=True,
+            )
+        notes = game.update_quests(s, [{"tytul": tytul.strip(), "status": status, "opis": opis.strip()}])
+        game.save(s)
+    msg = notes[0] if notes else f"📜 Zaktualizowano zadanie: **{tytul}** (`{status}`)"
+    await i.response.send_message(msg, ephemeral=True)
 
 @cmd(description="Pokaż kronikę kampanii")
 async def kronika(i: discord.Interaction):

@@ -213,6 +213,7 @@ DEFAULT_STATE = {
     "chronicle": [],
     "scene_state": [],
     "achieved": [],
+    "quests": [],
     "trader": None,
     "traders": [],
     "enemy_statuses": {},
@@ -1111,3 +1112,45 @@ def log_event(s, text):
         ev.append(text)
     if len(ev) > 20:
         del ev[:-20]
+
+def update_quests(s, items):
+    """Aktualizuje listę zadań na podstawie JSON-a z narracji i zwraca komunikaty."""
+    if not isinstance(items, list) or not items:
+        return []
+    quests = s.setdefault("quests", [])
+    notes = []
+    valid_statuses = ("aktywne", "ukonczone", "nieudane")
+    for raw in items[:5]:
+        if not isinstance(raw, dict):
+            continue
+        title = str(raw.get("tytul") or "").strip()[:80]
+        if not title:
+            continue
+        status = str(raw.get("status") or "aktywne").strip().lower()
+        if status not in valid_statuses:
+            status = "aktywne"
+        opis = str(raw.get("opis") or "").strip()[:220]
+        found = next((q for q in quests if q.get("tytul", "").lower() == title.lower()), None)
+        if found:
+            old_status = found.get("status")
+            found["status"] = status
+            if opis:
+                found["opis"] = opis
+            if old_status != status:
+                if status == "ukonczone":
+                    notes.append(f"✅ Zadanie ukończone: **{found['tytul']}**")
+                elif status == "nieudane":
+                    notes.append(f"❌ Zadanie nieudane: **{found['tytul']}**")
+                else:
+                    notes.append(f"📜 Zadanie wznowione: **{found['tytul']}**")
+        else:
+            quests.append({"tytul": title, "status": status, "opis": opis})
+            if status == "aktywne":
+                notes.append(f"📜 Nowe zadanie: **{title}**" + (f" — {opis}" if opis else ""))
+            elif status == "ukonczone":
+                notes.append(f"✅ Zadanie ukończone: **{title}**")
+    if len(quests) > 40:
+        active = [q for q in quests if q.get("status") == "aktywne"]
+        done = [q for q in quests if q.get("status") != "aktywne"][-max(0, 40 - len(active)):]
+        s["quests"] = active + done
+    return notes
