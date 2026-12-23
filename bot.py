@@ -1361,5 +1361,20 @@ async def _wait(): await bot.wait_until_ready()
 async def on_raw_reaction_add(payload):
     await bug_fixer.handle_reaction(bot, payload)
 
+
+
+
+_changelog_checked = False
+
+@bot.event
+async def on_ready():
+    global _changelog_checked
+    if not _changelog_checked:
+        _changelog_checked = True
+        try:
+            await bug_fixer.check_merged_prs(bot)
+        except Exception:
+            logging.exception("on_ready changelog")
+
 if __name__ == "__main__":
     bot.run(os.environ["DISCORD_TOKEN"])

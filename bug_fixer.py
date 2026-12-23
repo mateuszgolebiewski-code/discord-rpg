@@ -18,6 +18,8 @@ ADMIN_ID = int(os.getenv("ADMIN_ID", "0") or "0")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 GITHUB_REPO = os.getenv("GITHUB_REPO", "").strip()
 GITHUB_BASE = os.getenv("GITHUB_BASE_BRANCH", "main").strip() or "main"
+CHANGELOG_CHANNEL_ID = int(os.getenv("CHANGELOG_CHANNEL_ID", "0") or "0")
+CHANGELOG_STATE_PATH = os.getenv("CHANGELOG_STATE_PATH", "data/changelog_state.json")
 
 DEV_API_KEY = (
     os.getenv("GEMINI_DEV_API_KEY", "").strip()
@@ -103,15 +105,23 @@ async def _ai_json(model: str, prompt: str, budget: int = 512):
 
 async def _pick_files(bug_text: str):
     prompt = (
-        "Na podstawie zgłoszenia błędu wskaż 1 lub maksymalnie 2 pliki z listy, które najbardziej "
-        "prawdopodobnie wymagają inspekcji/poprawki. Zwróć TYLKO JSON: {\"files\": [\"bot.py\"]}.\n"
+        "Na podstawie zgłoszenia błędu lub nowej funkcji wskaż od 1 do maksymalnie 4 plików z listy, "
+        "które wymagają inspekcji/poprawki. Zwróć TYLKO JSON: {\"files\": [\"bot.py\"]}.\n"
+        "MAPA PLIKÓW:\n"
+        "- bot.py: komendy slash Discorda, przyciski, modale, obsługa tur, pętla deadline() i pauza\n"
+        "- game.py: mechanika RPG, walka, rzuty, ekonomia, ekwipunek, statusy, zapis state.json\n"
+        "- gm.py: prompty AI (PLAN_PROMPT, NARRATE_PROMPT), kontekst i komunikacja z Gemini\n"
+        "- creator.py: kreator postaci i uśmiercanie\n"
+        "- turns.py: liczenie czasu tury (godziny nocne), obecność i głosowania\n"
+        "- lore.py: wyszukiwanie w data/biblia.txt\n"
+        "- items.json: baza przedmiotów i cen\n"
+        "- prompt.md: główne zasady prowadzenia sesji\n\n"
         f"DOSTĘPNE PLIKI: {', '.join(REPO_FILES)}\n\n"
         f"ZGŁOSZENIE:\n{bug_text[:2000]}"
     )
     data = await _ai_json(ROUTER_MODEL, prompt, budget=128)
-    picked = [f for f in (data.get("files") or []) if f in REPO_FILES][:2]
+    picked = [f for f in (data.get("files") or []) if f in REPO_FILES][:4]
     return picked or ["bot.py"]
-
 
 async def _propose_fix(bug_text: str, files_map: dict):
     blocks = "\n\n".join(f"=== PLIK: {name} ===\n{content}" for name, content in files_map.items())
@@ -128,10 +138,11 @@ async def _propose_fix(bug_text: str, files_map: dict):
         "}\n"
         "ZASADY:\n"
         "- Pole `search` musi być DOKŁADNYM, unikalnym wycinkiem z podanego pliku (z zachowaniem wcięć).\n"
-        "- Jeśli nie da się bezpiecznie naprawić błędu samą zmianą w tych plikach, zwróć `\"edits\": []` i wyjaśnij dlaczego w `summary`.\n\n"
+        "- Możesz śmiało dodawać nowe komendy @cmd(...) w bot.py oraz nowe flagi w state.json przez s.get('klucz', False) / s['klucz'] = ... — nie wymagaj do tego obecności game.py ani zmiany DEFAULT_STATE.\n"
+        "- Zwracaj `\"edits\": []` TYLKO wtedy, gdy zmiana jest faktycznie niemożliwa bez brakującego pliku.\n\n"
         f"ZGŁOSZENIE BŁĘDU:\n{bug_text[:2500]}\n\n{blocks}"
     )
-    return await _ai_json(DEV_MODEL, prompt, budget=1024)
+    return await _ai_json(DEV_MODEL, prompt, budget=2048)
 
 
 def _apply_edits(files_map: dict, edits: list):
@@ -286,3 +297,88 @@ async def handle_reaction(bot: discord.Client, payload: discord.RawReactionActio
     except Exception as e:
         logging.exception("Błąd bug_fixer")
         await status.edit(content=f"⚠️ Nie udało się przygotować poprawki: `{e}`")
+
+
+def _load_announced_prs():
+    if not os.path.exists(CHANGELOG_STATE_PATH):
+        return None
+    try:
+        with open(CHANGELOG_STATE_PATH, encoding="utf-8") as f:
+            data = json.load(f)
+        return set(int(x) for x in data.get("announced", []))
+    except Exception:
+        logging.exception("Błąd odczytu changelog_state.json")
+        return set()
+
+
+def _save_announced_prs(ids):
+    os.makedirs(os.path.dirname(CHANGELOG_STATE_PATH) or ".", exist_ok=True)
+    tmp = CHANGELOG_STATE_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"announced": sorted(ids)[-200:]}, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, CHANGELOG_STATE_PATH)
+
+
+async def _build_changelog(pr: dict):
+    num = pr.get("number")
+    title = (pr.get("title") or "").strip()
+    body = (pr.get("body") or "").strip()
+    url = pr.get("html_url") or ""
+    if _client:
+        try:
+            prompt = (
+                "Przeredaguj poniższy Pull Request na krótki, czytelny wpis do changelogu na Discordzie dla graczy RPG (po polsku). "
+                "Użyj maksymalnie 3–4 zwięzłych punktorów, bez technicznego żargonu (chyba że nazwa komendy). "
+                "Nie dodawaj nagłówka ani linku — sama treść.\n\n"
+                f"TYTUŁ PR #{num}: {title}\n"
+                f"OPIS:\n{body[:2000]}"
+            )
+            cfg = types.GenerateContentConfig(
+                temperature=0.3,
+                thinking_config=types.ThinkingConfig(thinking_budget=128),
+            )
+            resp = await _client.aio.models.generate_content(
+                model=ROUTER_MODEL, contents=prompt, config=cfg
+            )
+            if resp and resp.text and resp.text.strip():
+                text = resp.text.strip()
+                return f"🚀 **Aktualizacja — PR #{num}: {title}**\n{text}\n🔗 {url}"[:1950]
+        except Exception:
+            logging.exception("Błąd generowania changelogu AI dla PR #%s", num)
+    short_body = (body.split("_Wygenerowane automatycznie")[0]).strip()
+    return f"🚀 **Aktualizacja — PR #{num}: {title}**\n{short_body[:1200]}\n🔗 {url}"[:1950]
+
+
+async def check_merged_prs(bot: discord.Client):
+    if not (CHANGELOG_CHANNEL_ID and GITHUB_TOKEN and GITHUB_REPO):
+        return
+    try:
+        prs = await asyncio.to_thread(
+            _gh_request,
+            "GET",
+            f"/pulls?state=closed&base={GITHUB_BASE}&sort=updated&direction=desc&per_page=10",
+        )
+    except Exception:
+        logging.exception("Błąd sprawdzania zmergowanych PR-ów")
+        return
+
+    merged = [p for p in prs if p.get("merged_at")]
+    announced = _load_announced_prs()
+
+    # Pierwsze uruchomienie — oznacz istniejące jako już ogłoszone (bez spamu)
+    if announced is None:
+        _save_announced_prs({int(p["number"]) for p in merged})
+        logging.info("Zainicjalizowano changelog_state.json (%d PR-ów)", len(merged))
+        return
+
+    new_prs = [p for p in sorted(merged, key=lambda x: x["merged_at"]) if int(p["number"]) not in announced]
+    if not new_prs:
+        return
+
+    ch = bot.get_channel(CHANGELOG_CHANNEL_ID) or await bot.fetch_channel(CHANGELOG_CHANNEL_ID)
+    for pr in new_prs:
+        num = int(pr["number"])
+        msg = await _build_changelog(pr)
+        await ch.send(msg, allowed_mentions=discord.AllowedMentions.none())
+        announced.add(num)
+        _save_announced_prs(announced)
