@@ -369,7 +369,28 @@ async def resolve():
     game.save(s, game.PATH + ".prev")
     game.save(new)
     banner = turn_banner(new)
-    await send(ch, ("🎲 " + "\n🎲 ".join(log) + "\n\n" if log else "") + out["scena"] + banner, TurnView())
+    if log:
+        mech_lines = []
+        for entry in log:
+            e = str(entry).strip()
+            if not e:
+                continue
+            if e[0] in ("🎲", "📜", "✅", "❌", "📈", "📉", "⚠️", "💰", "🛒", "💀", "🩸", "🩹", "⭐", "🆙"):
+                mech_lines.append(e)
+            else:
+                mech_lines.append(f"🎲 {e}")
+        mech_text = "\n".join(mech_lines)
+        if len(mech_text) > 4000:
+            mech_text = mech_text[:3997] + "..."
+        mech_emb = discord.Embed(
+            title="🎲 Mechanika i zmiany",
+            description=mech_text,
+            color=discord.Color.dark_grey(),
+        )
+        await send(ch, out["scena"] + banner)
+        await ch.send(embed=mech_emb, view=TurnView(), allowed_mentions=discord.AllowedMentions.none())
+    else:
+        await send(ch, out["scena"] + banner, TurnView())
     for i, p in new["players"].items():
         secret = (out.get("sekrety") or {}).get(p["name"])
         if secret:
