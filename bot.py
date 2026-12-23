@@ -125,7 +125,7 @@ async def close_vote(uid):
         ch = await channel_of(s)
         await send(ch, f"🗳️ {s['players'][uid]['name']}: {s['actions'][uid]}")
     game.save(s)
-    if turns.ready(s) and not s["votes"]:
+    if not s.get("paused") and turns.ready(s) and not s["votes"]:
         await resolve()
 
 async def start_votes(only_uids=None):
@@ -385,6 +385,76 @@ async def character_autocomplete(i: discord.Interaction, current: str):
             choices.append(app_commands.Choice(name=f"{name}{status}"[:100], value=name))
     return choices[:25]
 
+
+def _bar(cur, total, length=10):
+    total = max(1, int(total or 1))
+    cur = max(0, min(total, int(cur or 0)))
+    filled = round((cur / total) * length)
+    return "█" * filled + "░" * (length - filled)
+
+def _mode_style(s):
+    m = s.get("mode", "eksploracja")
+    if s.get("paused"):
+        return "⏸️ PAUZA TECHNICZNA", discord.Color.dark_grey()
+    if m == "akcja":
+        return "⚔️ TRYB AKCJI", discord.Color.red()
+    if m == "napiecie":
+        return "⚠️ STAN NAPIĘCIA", discord.Color.orange()
+    return "🧭 EKSPLORACJA", discord.Color.green()
+
+def _card_embed(p, with_desc=False):
+    alive = p.get("alive", True)
+    hp, max_hp = p.get("hp", 0), p.get("max_hp", 1)
+    lvl = p.get("level", 1)
+    xp, xp_need = p.get("xp", 0), lvl * 500
+    if not alive:
+        color = discord.Color.dark_grey()
+    elif hp * 100 >= max_hp * 60:
+        color = discord.Color.green()
+    elif hp * 100 >= max_hp * 30:
+        color = discord.Color.orange()
+    else:
+        color = discord.Color.red()
+
+    title = f"🤠 {p['name']}" if alive else f"☠️ {p['name']} [MARTWY]"
+    desc = (
+        f"**Poziom {lvl}** | Wolne pkt: **{p.get('points', 0)}**\n"
+        f"❤️ HP `{_bar(hp, max_hp)}` **{hp}/{max_hp}**\n"
+        f"⭐ XP `{_bar(xp, xp_need)}` **{xp}/{xp_need}**"
+    )
+    emb = discord.Embed(title=title, description=desc, color=color)
+
+    sp = "  ".join(f"**{k}:** {p['special'][k]}" for k in game.SPECIAL)
+    carry = p.get("pa_carry", 0)
+    ini_txt = f"{game.initiative(p)} (+{carry} PA)" if carry else f"{game.initiative(p)}"
+    emb.add_field(name="📊 SPECIAL", value=sp, inline=False)
+    emb.add_field(
+        name="⚡ Bojowe",
+        value=f"PA: **{game.max_ap(p)}** | Inicjatywa: **{ini_txt}** | Stan: {game.format_statuses(p)}",
+        inline=False,
+    )
+
+    perks = ", ".join(p.get("perks", [])) or "brak"
+    w = p.get("weapon", "piesci")
+    ammo_type = game.WEAPONS.get(w, (None,) * 6)[5]
+    ammo_txt = f" ({p['items'].get(ammo_type, 0)} {ammo_type})" if ammo_type else ""
+    emb.add_field(
+        name="🔫 Wyposażenie",
+        value=f"Broń: `{w}`{ammo_txt} | Pancerz: `{p.get('armor') or 'brak'}`\nPerki: {perks}"[:1024],
+        inline=False,
+    )
+
+    items = ", ".join(f"{k} x{v}" for k, v in {**p.get("items", {}), **p.get("story", {})}.items() if v) or "brak"
+    emb.add_field(name="🎒 Ekwipunek", value=items[:1024], inline=False)
+
+    sk = ", ".join(f"{k}: {v}%" for k, v in sorted(p.get("skills", {}).items()) if v >= 30 or k in p.get("tagged", [])) or "brak"
+    emb.add_field(name="🛠️ Kluczowe umiejętności", value=sk[:1024], inline=False)
+
+    if with_desc:
+        opis_txt = (p.get("opis") or "").strip() or "Brak opisu postaci (możesz go dodać komendą /opis)."
+        emb.add_field(name="📜 Opis postaci", value=opis_txt[:1024], inline=False)
+    return emb
+
 async def show_card(i, target=None, with_desc=False):
     s = game.load()
     if target is None:
@@ -398,15 +468,7 @@ async def show_card(i, target=None, with_desc=False):
         missing_msg = f"{target.display_name} nie ma postaci."
     if not p:
         return await i.response.send_message(missing_msg, ephemeral=True)
-    text = game.card(p)
-    if not p.get("alive"):
-        text = "☠️ **[MARTWY]**\n" + text
-    if with_desc:
-        desc = (p.get("opis") or "").strip() or "Brak opisu postaci (możesz go dodać komendą /opis)."
-        text += f"\n\n📜 **Opis postaci:**\n{desc}"
-    await i.response.defer(ephemeral=True)
-    for x in range(0, len(text), 1900):
-        await i.followup.send(text[x:x+1900], ephemeral=True)
+    await i.response.send_message(embed=_card_embed(p, with_desc=with_desc), ephemeral=True)
 
 @cmd(description="Stwórz postać lub zobacz kartę i opis wybranej postaci")
 @app_commands.autocomplete(kogo=character_autocomplete)
@@ -535,6 +597,8 @@ async def akcja(i: discord.Interaction, tekst: app_commands.Range[str, 1, 1000],
         s, uid = game.load(), str(i.user.id)
         if uid not in game.living(s) or i.channel_id != s["channel"]:
             return await i.followup.send("Potrzebujesz żywej postaci i kanału gry.", ephemeral=True)
+        if s.get("paused") and i.user.id != bug_fixer.ADMIN_ID:
+            return await i.followup.send("⏸️ Gra jest tymczasowo wstrzymana (przerwa techniczna).", ephemeral=True)
 
         s["actions"][uid] = tekst
         s.get("votes", {}).pop(uid, None)
@@ -565,10 +629,15 @@ async def akcja(i: discord.Interaction, tekst: app_commands.Range[str, 1, 1000],
                 pass
 
         if not left_present and not left_away:
-            msgs = await send(i.channel, shown + "\n✅ Wszyscy gotowi. MG myśli...")
-            action_msgs[uid] = [m.id for m in msgs]
-            game.save(s)
-            await resolve()
+            if s.get("paused"):
+                msgs = await send(i.channel, shown + "\n⏸️ Gra jest zapauzowana — deklaracja zapisana, tura ruszy po /wznow.")
+                action_msgs[uid] = [m.id for m in msgs]
+                game.save(s)
+            else:
+                msgs = await send(i.channel, shown + "\n✅ Wszyscy gotowi. MG myśli...")
+                action_msgs[uid] = [m.id for m in msgs]
+                game.save(s)
+                await resolve()
         elif not left_present and left_away:
             msgs = await send(i.channel, shown + "\n✅ Obecni gotowi. Głosujemy za ruch nieobecnych:")
             action_msgs[uid] = [m.id for m in msgs]
@@ -620,36 +689,48 @@ async def tura(i: discord.Interaction):
 async def status(i: discord.Interaction):
     s = game.load()
     m = s.get("mode", "eksploracja")
-    mode_lbl = "⚔️ TRYB AKCJI" if m == "akcja" else ("⚠️ STAN NAPIĘCIA" if m == "napiecie" else "🧭 EKSPLORACJA")
-    lines = [f"**Tryb:** {mode_lbl}"]
+    mode_lbl, color = _mode_style(s)
+    emb = discord.Embed(title=f"Stan drużyny — {mode_lbl}", color=color)
+
     order = s.get("turn_order") if m in ("akcja", "napiecie") else list(s["players"].keys())
     away = set(s.get("away", []))
     seen = set()
     for k in list(order) + list(s["players"].keys()):
-        if k in seen or k not in s["players"]: continue
+        if k in seen or k not in s["players"]:
+            continue
         seen.add(k)
         p = s["players"][k]
         if p["alive"]:
             st_txt = game.format_statuses(p)
             mark = " ✅" if k in s["actions"] else (" 🚫" if k in away else "")
             w = p.get("weapon", "piesci")
-            ammo_type = game.WEAPONS.get(w, (None,)*6)[5]
+            ammo_type = game.WEAPONS.get(w, (None,) * 6)[5]
             ammo_txt = f" ({p['items'].get(ammo_type, 0)} {ammo_type})" if ammo_type else ""
             armor_txt = p.get("armor") or "brak"
             bag = ", ".join(f"{item} x{qty}" for item, qty in {**p.get("items", {}), **p.get("story", {})}.items() if qty) or "brak"
             carry = p.get("pa_carry", 0)
             ini_txt = f"{game.initiative(p)} (+{carry} PA)" if carry else f"{game.initiative(p)}"
-            lines.append(
-                f"**{p['name']}**: {p['hp']}/{p['max_hp']} HP | Ini: {ini_txt} | PA: {game.max_ap(p)} | Stan: {st_txt}{mark}\n"
-                f"└ 🔫 Broń: `{w}`{ammo_txt} | 🛡️ Pancerz: `{armor_txt}` | 🎒 Ekwipunek: {bag}"
+            hp, max_hp = p.get("hp", 0), p.get("max_hp", 1)
+            val = (
+                f"❤️ `{_bar(hp, max_hp)}` **{hp}/{max_hp}** | Ini: **{ini_txt}** | PA: **{game.max_ap(p)}** | Stan: {st_txt}\n"
+                f"🔫 `{w}`{ammo_txt} | 🛡️ `{armor_txt}`\n"
+                f"🎒 {bag}"
             )
+            emb.add_field(name=f"{p['name']}{mark}", value=val[:1024], inline=False)
         else:
-            lines.append(f"**{p['name']}**: ☠️")
-    last = s["history"][-1]["scena"] if s["history"] else ""
-    body = "\n".join(lines)
-    if last and len(body) + len(last) + 2 <= 1980:
-        body += "\n\n" + last
-    await i.response.send_message(body[:2000] or "Pusto.", ephemeral=True)
+            emb.add_field(name=f"{p['name']}", value="☠️ Martwy", inline=False)
+
+    if s.get("enemies"):
+        enemies_txt = ", ".join(f"**{en}** ({ehp} HP)" for en, ehp in s["enemies"].items())
+        emb.add_field(name="💀 Przeciwnicy", value=enemies_txt[:1024], inline=False)
+
+    last = s["history"][-1]["scena"] if s.get("history") else ""
+    if last:
+        emb.add_field(name="📖 Ostatnia scena", value=last[:1000] + ("…" if len(last) > 1000 else ""), inline=False)
+
+    if not emb.fields:
+        emb.description = "Pusto."
+    await i.response.send_message(embed=emb, ephemeral=True)
 
 @cmd(description="Użyj stimpaka na sobie")
 async def stimpak(i: discord.Interaction):
@@ -1300,7 +1381,7 @@ async def set_away(i, away):
             left_present = [k for k in turns.present(s) if k not in s["actions"]]
             away_set = set(s.get("away", []))
             left_away = []
-            if not left_present and not left_away and turns.ready(s) and not s.get("votes"):
+            if not s.get("paused") and not left_present and not left_away and turns.ready(s) and not s.get("votes"):
                 ch = await channel_of(s)
                 await send(ch, f"🚫 {s['players'][uid]['name']} jest nieobecny (deklaracja zachowana). Wszyscy gotowi — MG myśli...")
                 await resolve()
