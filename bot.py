@@ -1226,10 +1226,10 @@ async def panel(i: discord.Interaction):
     old_trader = s.get("trader")
     if traders:
         for t in traders:
-            tname = t.get("name", str(t)) if isinstance(t, dict) else str(t)
+            tname = (t.get("nazwa") or t.get("name") or str(t)) if isinstance(t, dict) else str(t)
             lines.append(f"• {tname}")
     elif old_trader:
-        tname = old_trader.get("name", str(old_trader)) if isinstance(old_trader, dict) else str(old_trader)
+        tname = (old_trader.get("nazwa") or old_trader.get("name") or str(old_trader)) if isinstance(old_trader, dict) else str(old_trader)
         lines.append(f"• {tname}")
     else:
         lines.append("• brak")
